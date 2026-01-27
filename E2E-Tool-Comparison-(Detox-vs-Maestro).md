@@ -1,14 +1,14 @@
-Detox
+## Detox
 - Pros: RN standard, stable sync.
 - Cons: heavier setup.
 - Link: https://wix.github.io/Detox/
 
-Maestro
+## Maestro
 - Pros: fastest setup, great demo, easy for team.
 - Cons: UI can be fragile if labels change.
 - Link: https://maestro.mobile.dev/
 
-Decision
+## Decision
 - Chosen tool: Detox
 - Why:
   - RN E2E standard; widely used
