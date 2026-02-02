@@ -28,15 +28,29 @@
 ### Release 1
 - [[Release 1 Overview]]
 
-#### Sprint 1
+### Sprint 1
 - [[Sprint 1 – Summary]]
-- [[Sprint 1 – Testing]]
+
+- **Testing**
+  - [[Sprint 1 – Unit Testing]]
+  - [[Sprint 1 – Test Code Coverage]]
+  - [[Sprint 1 – Acceptance Testing]]
+  - [[Sprint 1 – System & E2E Testing]]
+
 - [[Sprint 1 – Quality & Refactoring]]
 - [[Sprint 1 – Retrospective]]
 
-#### Sprint 2
+---
+
+### Sprint 2
 - [[Sprint 2 – Summary]]
-- [[Sprint 2 – Testing]]
+
+- **Testing**
+  - [[Sprint 2 – Unit Testing]]
+  - [[Sprint 2 – Test Code Coverage]]
+  - [[Sprint 2 – Acceptance Testing]]
+  - [[Sprint 2 – System & E2E Testing]]
+
 - [[Sprint 2 – Quality & Refactoring]]
 - [[Sprint 2 – Retrospective]]
 
