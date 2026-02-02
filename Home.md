@@ -1,10 +1,17 @@
-### Product Backlog
+# Project Documentation – SOEN 390
 
-All functional requirements of the Campus Guide application have been analyzed and expressed as
-user stories following the format “As a user, I want … so that …”.
-User stories are grouped into EPICs corresponding to the major features of the system.
+Welcome to the documentation wiki for the **Campus Guide** project developed as part of the SOEN 390 course- MakeSoft Team.
 
-The complete and up-to-date product backlog is maintained in GitHub Issues.
+This project aims to help students and visitors navigate the Concordia University campuses by providing outdoor and indoor directions, building information, and accessibility-related details.
 
-Link to product backlog (user stories):
-https://github.com/DaniK1001/SOEN-390-MakeSoft/issues?q=label%3Auser-story
+The documentation is organized according to the SOEN 390 documentation template and is structured by:
+- Project overview and requirements
+- Architecture and design decisions
+- User interface design
+- Release and sprint progress
+- Testing, quality, and refactoring activities
+- Professional ethics and accountability
+
+Each sprint includes its own summary, testing results, quality measurements, and retrospective to reflect the iterative development process.
+
+Please use the **sidebar** to navigate through the different sections of the documentation.
