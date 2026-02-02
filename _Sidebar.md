@@ -1,4 +1,4 @@
-### Project Documentation (SOEN 390 - MakeSoft)
+### Project Documentation (SOEN 390)
 
 - [[Home]]
 - [[Introduction]]
@@ -9,21 +9,19 @@
 ---
 
 ### Release 1
-- [[Release 1]]
-- [[Release 1 – Sprint 1]]
-- [[Release 1 – Sprint 2]]
+- [[Release 1 Overview]]
 
----
+  #### Sprint 1
+  - [[Sprint 1 – Summary]]
+  - [[Sprint 1 – Testing]]
+  - [[Sprint 1 – Quality & Refactoring]]
+  - [[Sprint 1 – Retrospective]]
 
-### Release 2
-- [[Release 2 – Sprint 3]]
-- [[Release 2 – Sprint 4]]
-
----
-
-### Testing & Quality
-- [[E2E Tool Comparison (Detox vs Maestro)]]
-- [[SonarQube Analysis]]
+  #### Sprint 2
+  - [[Sprint 2 – Summary]]
+  - [[Sprint 2 – Testing]]
+  - [[Sprint 2 – Quality & Refactoring]]
+  - [[Sprint 2 – Retrospective]]
 
 ---
 
@@ -33,4 +31,6 @@
 ---
 
 ### Appendix
+- [[E2E Tool Comparison (Detox vs Maestro)]]
+- [[SonarQube Analysis]]
 - [[Appendix]]
