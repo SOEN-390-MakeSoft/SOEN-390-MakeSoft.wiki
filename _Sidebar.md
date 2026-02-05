@@ -1,4 +1,4 @@
-### Project Documentation (SOEN 390)
+# Project Documentation (SOEN 390)
 
 - [[Home]]
 - [[Introduction]]
@@ -6,7 +6,7 @@
 
 ---
 
-### Architecture
+## Architecture
 - [[Architecture Overview]]
 - [[Domain Model]]
 - [[Component Diagram]]
@@ -17,7 +17,7 @@
 
 ---
 
-### UI Design
+## UI Design
 - [[UI Design Overview]]
 - [[Personas]]
 - [[Equity & Accessibility]]
@@ -25,7 +25,9 @@
 
 ---
 
-### Release 1
+## Releases
+
+## Release 1
 - [[Release 1 Overview]]
 
 ### Sprint 1
@@ -39,8 +41,6 @@
 
 - [[Sprint 1 – Quality & Refactoring]]
 - [[Sprint 1 – Retrospective]]
-
----
 
 ### Sprint 2
 - [[Sprint 2 – Summary]]
@@ -56,12 +56,12 @@
 
 ---
 
-### Ethics
+## Ethics
 - [[Professional Ethics and Accountability]]
 
 ---
 
-### Appendix
+## Appendix
 - [[E2E Tool Comparison (Detox vs Maestro)]]
 - [[SonarQube Analysis]]
 - [[Appendix]]
