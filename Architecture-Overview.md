@@ -8,10 +8,10 @@ The project requirements span multiple domains, such as map visualization, routi
 - **Presentation Layer**  
   Handles map rendering and user interactions, such as campus toggling, building pop-ups, and point-of-interest selection.
 
-- **Application Layer**  
+- **Api Layer**  
   Coordinates communication between the frontend and backend using controllers and Data Transfer Objects (DTOs) to send and receive responses.
 
-- **Service Layer**  
+- **Application Layer**  
   Encapsulates the core business logic of the system, including route generation, indoor navigation logic, accessibility-aware routing, and coordination between domain entities.
 
 - **Domain Layer**  
