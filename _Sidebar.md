@@ -13,6 +13,7 @@
 - [[ER Diagram]]
 - [[Class Diagram]]
 - [[Design Patterns]]
+- [[Indoor Mapping & Data Strategy]]
 - [[External Libraries]]
 
 ---
