@@ -33,14 +33,6 @@
 
 ### Sprint 1
 - [[Sprint 1 – Summary]]
-
-- **Testing**
-  - [[Sprint 1 – Unit Testing]]
-  - [[Sprint 1 – Test Code Coverage]]
-  - [[Sprint 1 – Acceptance Testing]]
-  - [[Sprint 1 – System & E2E Testing]]
-
-- [[Sprint 1 – Quality & Refactoring]]
 - [[Sprint 1 – Retrospective]]
 
 ### Sprint 2
