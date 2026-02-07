@@ -16,6 +16,11 @@ No user stories were pushed to Sprint 2 or removed from the backlog. All foundat
 
 Project velocity after 1 sprint: 37 USPs completed out of 37 planned (100% completion rate)
 
+## Burndown chart
+This chart was generated using [The Hale's GitHub Projects Burndown Chart tool](https://github.com/thehale/github-projects-burndown-chart).
+The flat line during the first week (January 12-16) is a data artifact caused by transferring repository ownership to a GitHub organization. Issues created before the transfer date are reflected in the chart even though the sprint officially started January 12, 2026. This technical limitation does not reflect actual work patterns during that period.
+Once past this initial plateau, the chart shows steady progress from January 17-21 as team members completed setup and planning tasks.
+While the actual progress line stayed above the ideal line for most of the sprint, the team successfully completed all 37 story points by the deadline. The strong finish demonstrates effective time management and team coordination.
 
 
 ## Research
