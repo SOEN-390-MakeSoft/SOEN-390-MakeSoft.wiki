@@ -37,6 +37,7 @@
 
 ### Sprint 2
 - [[Sprint 2 – Summary]]
+- [[Sprint 2 – Retrospective]]
 
 - **Testing**
   - [[Sprint 2 – Unit Testing]]
