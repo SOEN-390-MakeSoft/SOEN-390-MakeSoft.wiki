@@ -28,14 +28,6 @@
 
 **Purpose:** Used for map visualization and supporting map-related features through Google services. **Alternatives Researched:** Mapbox, OpenStreetMap, Apple Maps. **Pros:** Reliable, accurate, and widely supported mapping platform. Strong ecosystem and tooling support. Familiar to most users. Comprehensive geographic data. **Cons / Risks:** API usage limits and possible costs. Dependency on third-party service availability and terms. **Design Justification:** Chosen due to reliability, accuracy, and alignment with outdoor map requirements. The free tier covers development and expected usage levels.
 
-## Google Directions API (Routing)
-
-**Purpose:** Generates outdoor directions between buildings (route + time + transportation modes). Supports SGW ↔ Loyola travel planning. **Alternatives Researched:** Mapbox Directions API, OpenRouteService. **Pros:** Supports multiple transport modes. Time-aware routing features. Mature and accurate routing engine. Integration with Google Maps ecosystem. **Cons / Risks:** Quota/cost limits. Vendor lock-in risk. Requires internet connectivity. **Design Justification:** Chosen because it meets routing requirements with minimal custom implementation risk and integrates seamlessly with Google Maps API already in use.
-
-## Google Calendar API (Next Class Feature)
-
-**Purpose:** Fetches the user’s next upcoming class event and extracts its location so the app can generate directions. **Alternatives Researched:** Custom schedule management system, iCal parsing. **Pros:** Real-time schedule syncing. Time-aware features. User-centric workflow. OAuth2 security standards. **Cons / Risks:** Requires user permissions. Depends on consistent event formatting. Google ecosystem dependency. **Design Justification:** Chosen because it provides a straightforward way to obtain next-class data without building a full schedule system.
-
 ---
 
 # Backend Technology Decisions
