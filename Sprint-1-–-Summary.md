@@ -15,6 +15,7 @@ No user stories were pushed to Sprint 2 or removed from the backlog. All foundat
 | US-0.5   | 7           | DONE   |
 | US-0.6   | 6           | DONE   |
 | **Total**| **37**      | **37** |
+
 Project velocity after 1 sprint: 37 USPs completed out of 37 planned (100% completion rate)
 
 
