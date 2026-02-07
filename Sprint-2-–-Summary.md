@@ -14,7 +14,7 @@ No user stories were pushed to Sprint 3 or removed from the backlog. All planned
 | T-4.1.1 | 11          | DONE   |
 | **Total**| **69**      | **69** |
 
-Project velocity after 2 sprints: 58 USPs completed out of 58 planned (100% completion rate). Cumulative velocity: 95 USPs across both sprints.
+Project velocity after 2 sprints: 69 USPs completed out of 69 planned (100% completion rate). Cumulative velocity: 106 SPs across both sprints.
 
 The burndown chart clearly reflects the sprint's progression. The chart shows a relatively flat period during the first few days (January 26-28) as the team worked through the initial learning curve and coordination phase. This plateau represents the time spent familiarizing with React Native, Google Maps integration, and establishing development workflows.
 
