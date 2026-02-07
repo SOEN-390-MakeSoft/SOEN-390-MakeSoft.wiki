@@ -1,5 +1,3 @@
-SPRINT 1 SUMMARY, TO BE COMPLETED
-
 This sprint focused on delivering ES-0: Application Readiness & Foundations, establishing the core infrastructure and development environment necessary for building the Campus Guide application. The team successfully set up the full-stack architecture including Spring Boot backend, React Native frontend, PostgreSQL database, and CI/CD pipelines. We also completed foundational planning work including comprehensive persona development, complete project backlog structuring, architectural diagrams, and burndown chart configuration.
 
 The sprint went smoothly overall. The team discussed and agreed on the technology stack (React Native, Spring Boot, PostgreSQL) early on, as documented in the team bidding document. The setup process was straightforward and completed without issues. The team maintained strong communication and successfully delivered all planned work.
