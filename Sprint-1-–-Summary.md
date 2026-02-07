@@ -1,5 +1,24 @@
 SPRINT 1 SUMMARY, TO BE COMPLETED
 
+This sprint focused on delivering ES-0: Application Readiness & Foundations, establishing the core infrastructure and development environment necessary for building the Campus Guide application. The team successfully set up the full-stack architecture including Spring Boot backend, React Native frontend, PostgreSQL database, and CI/CD pipelines. We also completed foundational planning work including comprehensive persona development, complete project backlog structuring, architectural diagrams, and burndown chart configuration.
+
+The sprint went smoothly overall. The team discussed and agreed on the technology stack (React Native, Spring Boot, PostgreSQL) early on, as documented in the team bidding document. The setup process was straightforward and completed without issues. The team maintained strong communication and successfully delivered all planned work.
+
+No user stories were pushed to Sprint 2 or removed from the backlog. All foundational work was completed as planned, positioning the team well for feature development in subsequent sprints.
+
+| Story ID | Planned USP | Status |
+|----------|-------------|--------|
+| US-0.1   | 10          | DONE   |
+| US-0.2   | 3           | DONE   |
+| US-0.3   | 6           | DONE   |
+| US-0.4   | 5           | DONE   |
+| US-0.5   | 7           | DONE   |
+| US-0.6   | 6           | DONE   |
+| **Total**| **37**      | **37** |
+Project velocity after 1 sprint: 37 USPs completed out of 37 planned (100% completion rate)
+
+
+
 ## Research
 
 As indoor navigation was a new domain for the team, Sprint 1 focused on a comprehensive evaluation of rendering engines and data pipelines. The goal was to identify a stack that supports multi-floor spatial awareness without proprietary licensing constraints.
