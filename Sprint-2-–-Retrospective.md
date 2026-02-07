@@ -1,1 +1,1 @@
-https://www.reetro.app/board/697ba614d680939f7b66057e/69814e279d8c660b7bdb6a5a
+[View the full Sprint 2 Retrospective](https://www.reetro.app/board/697ba614d680939f7b66057e/69814e279d8c660b7bdb6a5a)
