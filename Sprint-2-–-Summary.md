@@ -1,4 +1,20 @@
-SPRINT 2 SUMMARY, TO BE COMPLETED
+This sprint focused on delivering ES-1: Explore the Campus Map, implementing the core map navigation features for the Campus Guide application. The team successfully delivered interactive campus map viewing, building identification and visualization with distinguishing colors, campus switching functionality between SGW and Loyola, GPS-based location services to identify the user's current building, and building information panels displaying details when tapped. We also established comprehensive testing infrastructure including unit tests, end-to-end testing with Detox, and SonarQube integration for code quality monitoring.
+
+The sprint started slower than anticipated due to the learning curve of working with new technologies and coordinating to get everyone on the same page. However, the pace kept picking up as team members became more familiar with the codebase and development workflows. Initial research on indoor floor plans provided valuable insights for future development. Several minor bugs were identified and fixed during the sprint, including UI issues on physical devices, color rendering problems, and data inconsistencies in building entries. The backend architecture was also refactored to follow proper layered conventions, improving code maintainability.
+
+No user stories were pushed to Sprint 3 or removed from the backlog. All planned work for ES-1 was completed successfully, delivering a fully functional interactive campus map experience.
+
+| Story ID | Planned USP | Status |
+|----------|-------------|--------|
+| US-1.1   | 12          | DONE   |
+| US-1.2   | 18          | DONE   |
+| US-1.3   | 7           | DONE   |
+| US-1.4   | 9           | DONE   |
+| US-1.5   | 12          | DONE   |
+| **Total**| **58**      | **58** |
+
+Project velocity after 2 sprints: 58 USPs completed out of 58 planned (100% completion rate). Cumulative velocity: 95 USPs across both sprints.
+
 
 ## Data Workflow Establishment
 To bridge the gap between static architectural blueprints and a dynamic navigation system, we established a robust three-stage data pipeline. This workflow ensures that every floorplan is not just a picture, but a geolocated dataset capable of supporting pathfinding and interactive UI elements.
