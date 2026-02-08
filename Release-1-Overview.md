@@ -85,7 +85,9 @@ Across these PRs, reviews and approvals include **multiple distinct team members
 
 ## Sprint 2 – Refactoring Report
 
+## Sprint 2 – Refactoring Report
+
 | # | Issue | Refactoring Type | Commit | Reason |
 |---|------|------------------|--------|--------|
-| 1 | #105 | Extract Duplicate Code | 4b7d9be | SonarQube detected duplicated code in layout files. Removed unused files and consolidated common patterns to improve maintainability. |
-| 2 | #116 | Replace Magic Number with Constant | 37cd8de | Hardcoded values 4 (min polygon points) and 120 (API timeout) in extractLoyola.js lack context. Extracted into named constants for clarity. |
+| 1 | [#105](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/105) | Extract Duplicate Code | [4b7d9be](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/commit/4b7d9beb8d10df3cf094d555f15343118e44c933) | SonarQube detected duplicated code in layout files. Removed unused files and consolidated common patterns to improve maintainability. |
+| 2 | [#116](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/116) | Replace Magic Number with Constant | [37cd8de](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/commit/37cd8de7a499772a012eb5c9fb4eed2538528cb7) | Hardcoded values 4 (min polygon points) and 120 (API timeout) in extractLoyola.js lack context. Extracted into named constants for clarity. |
