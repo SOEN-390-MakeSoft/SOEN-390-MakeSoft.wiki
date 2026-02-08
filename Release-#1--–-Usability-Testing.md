@@ -10,8 +10,6 @@ At this early stage, we focused mainly on **quantitative usability testing** in 
 
 The following metrics were selected to evaluate the usability of our application:
 
-## Metrics
-
 The usability evaluation for this release relied primarily on **quantitative metrics** collected through Maze in order to objectively assess user performance when interacting with the prototype. These metrics were selected because they directly measure user behavior during navigation tasks and provide actionable insights at an early stage of development. Limited qualitative feedback was also gathered to contextualize the quantitative findings.
 
 ### Effectiveness
@@ -63,7 +61,7 @@ After comparing available remote usability testing platforms, **Maze** was selec
   - Misclick rate
 - Direct integration with **Figma prototypes**, which aligns with our workflow since all mockups are designed in Figma, significantly reducing setup time and effort
 
-These features allow us to efficiently conduct usability testing and collect meaningful data to evaluate and improve the user experience.
+- These features allow us to efficiently conduct usability testing and collect meaningful data to evaluate and improve the user experience.
 We also followed a remote, unmoderated approach, where there was no direct interaction with the participant [1]
 ---
 
