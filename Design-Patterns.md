@@ -30,6 +30,17 @@ Our backend stores and serves campus data (buildings, accessibility info, etc.) 
 
 In our codebase, repository interfaces define the operations the core code needs, while the actual database access is handled elsewhere (see Adapter Pattern).
 
+### Extension mechanisms we will use as the software evolves
+
+Repository interfaces allow us to extend functionality by:
+
+* adding new query operations (for ex: “find buildings near X”, “find accessible buildings”) without changing service contracts elsewhere,
+
+* switching implementation strategies (caching, read-optimized queries, pagination) while keeping the same interface,
+
+* supporting additional data sources (for ex: remote campus data API) behind the same repository contract.
+
+
 ## 2. Adapter Pattern
 
 ###  Intent
@@ -58,6 +69,15 @@ We use Spring Boot and persistence libraries that are very convenient, but we do
 * keep unit tests focused on application logic by mocking the repository interface.
 
 In our codebase, a class like `BuildingRepositoryAdapter` implements `BuildingRepository` and delegates to Spring Data / persistence components while handling any necessary mapping. By combining the Repository and Adapter patterns, the system ensures that high-level application logic depends on abstractions instead of concrete persistence details, thus enforcing the Dependency Inversion Principle.
+
+### Extension mechanisms we will use as the software evolves
+Adapters provide a controlled point of change where we can:
+
+* replace or augment persistence (move from one DB provider to another, add caching, add logging),
+
+* introduce alternative implementations (in-memory adapter for tests or offline mode),
+
+* change underlying query approaches without forcing changes in services/controllers.
 
 
 ## 3. Data Mapper Pattern
@@ -93,6 +113,16 @@ Our API is consumed by a mobile frontend, while our persistence layer uses datab
 
 This is reflected in the dedicated mapper package and mapping between entity/domain/DTO types.
 
+### Extension mechanisms we will use as the software evolves
+Mappers let us evolve models independently by:
+
+* changing API response formats (DTOs) without touching persistence entities,
+
+* changing persistence schemas/entities without rewriting domain logic,
+
+* adding computed fields or aggregations in DTOs without polluting the domain model.
+
+
 ## 4. Builder Pattern
 ###  Intent
 The Builder pattern constructs objects step-by-step, making it easier to create complex objects with many fields. When primarily used in tests, it’s often called the Test Data Builder pattern and it's uesd tobprovide default values and override only what a specific test cares about.
@@ -107,4 +137,14 @@ The Builder pattern constructs objects step-by-step, making it easier to create 
 
 ### Usage In This Project
 Our unit tests need realistic domain and persistent entity objects. To prevent the use of long constructors with many parameters that become noisy and less maintainable, the builder pattern keeps the test code clean and focused on behavior rather than setup. 
+
+### Extension mechanisms we will use as the software evolves
+Builders support test scalability by:
+
+* absorbing future domain-model changes (new fields get defaults in one place),
+
+* enabling reusable “object presets” (accessible building, building with missing fields, edge cases),
+
+* making it easy to add new test scenarios as features grow (directions, amenities, schedules).
+
 
