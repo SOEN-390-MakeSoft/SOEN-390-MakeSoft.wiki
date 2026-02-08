@@ -85,8 +85,6 @@ Across these PRs, reviews and approvals include **multiple distinct team members
 
 ## Sprint 2 – Refactoring Report
 
-## Sprint 2 – Refactoring Report
-
 | # | Issue | Refactoring Type | Commit | Reason |
 |---|------|------------------|--------|--------|
 | 1 | [#105](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/105) | Extract Duplicate Code | [4b7d9be](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/commit/4b7d9beb8d10df3cf094d555f15343118e44c933) | SonarQube detected duplicated code in layout files. Removed unused files and consolidated common patterns to improve maintainability. |
