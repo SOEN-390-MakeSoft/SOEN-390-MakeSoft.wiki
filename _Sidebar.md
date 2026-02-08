@@ -43,7 +43,7 @@
   - [[Sprint 2 – Unit Testing]]
   - [[Sprint 2 – Test Code Coverage]]
   - [[Sprint 2 – Acceptance Testing]]
-  - [[Sprint 2 – System & E2E Testing]]
+  - [[Sprint 2 – System Testing]]
 
 - [[Sprint 2 – Quality & Refactoring]]
 - [[Sprint 2 – Retrospective]]
