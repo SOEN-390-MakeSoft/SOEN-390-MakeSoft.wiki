@@ -26,7 +26,7 @@ This workflow allowed continuous quality control while respecting tooling constr
 - Common patterns were consolidated and redundant files removed.
 
 Addressed in:
-- Issue #105 (commit `4b7d9be`)
+- [Issue #105](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/105) ([commit `4b7d9be`](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/commit/4b7d9beb8d10df3cf094d555f15343118e44c933))
 
 Result:
 ✔ Reduced duplication  
@@ -42,9 +42,9 @@ Improved through:
 - Cleanup of redundant code paths  
 
 Addressed in:
-- Issue #116  
-- Issue #121 (PR #122)  
-- Issue #123 (PR #127)  
+- [Issue #116](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/116)  
+- [Issue #121](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/121) ([PR #122](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/122))  
+- [Issue #123](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/123) ([PR #127](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/127))  
 
 Result:
 ✔ Clearer intent  
@@ -61,8 +61,8 @@ Actions taken:
 - Simplified ternary expressions  
 
 Addressed in:
-- PR #118  
-- PR #127  
+- [PR #118](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/118)  
+- [PR #127](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/127)  
 
 Result:
 ✔ Reduced cognitive complexity  
@@ -72,11 +72,11 @@ Result:
 
 #### Technical Debt
 SonarQube for IDE initially reported ~42 issues across multiple files (unused variables, redundant assignments, long functions, outdated imports, unsafe operators).  
-All 42 IDE-reported issues were addressed in PR #118 before merging.
+All 42 IDE-reported issues were addressed in [PR #118](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/118) before merging.
 
 Additional cleanup was performed in:
-- PR #122  
-- PR #127  
+- [PR #122](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/122)  
+- [PR #127](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/127)  
 
 Result:
 ✔ Significant reduction in code smells  
@@ -88,7 +88,7 @@ Result:
 One security vulnerability was reported by SonarQube during Sprint 2.
 
 Fixed in:
-- PR #118 (commit `f35947f`)
+- [PR #118](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/118) ([commit `f35947f`](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/commit/f35947f045d51e3a8d6cde7856b64c9a9a314411))
 
 After this fix:
 ✔ No remaining security hotspots  
@@ -105,8 +105,8 @@ Multiple violations were corrected, including:
 - Removing unused variables  
 
 Addressed in:
-- PR #118  
-- PR #127  
+- [PR #118](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/118)  
+- [PR #127](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/127)  
 
 Result:
 ✔ Improved consistency  
@@ -118,12 +118,12 @@ Result:
 
 | Area | Related Issues / PRs |
 |------|----------------------|
-| Duplicate Code | Issue #105 |
-| Magic Numbers | Issue #116 |
-| Readability / Logic Cleanup | Issue #121 (PR #122) |
-| Dead Code Removal | Issue #123 (PR #127) |
-| Cognitive Complexity | PR #118, PR #127 |
-| Security Vulnerability | PR #118 (commit f35947f) |
+| Duplicate Code | [Issue #105](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/105) |
+| Magic Numbers | [Issue #116](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/116) |
+| Readability / Logic Cleanup | [Issue #121](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/121) ([PR #122](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/122)) |
+| Dead Code Removal | [Issue #123](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/123) ([PR #127](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/127)) |
+| Cognitive Complexity | [PR #118](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/118), [PR #127](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/127) |
+| Security Vulnerability | [PR #118](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/118) ([commit f35947f](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/commit/f35947f045d51e3a8d6cde7856b64c9a9a314411)) |
 
 All refactoring actions are documented in the Sprint 2 Refactoring Report.
 
@@ -142,7 +142,7 @@ SonarQube for IDE initially reported 42 issues in PR #118, all of which were fix
 
 After merging to `main`, SonarCloud reported 28 remaining issues. These are planned to be addressed in future Sprints as part of continuous technical debt reduction.
 
-SonarCloud PR analysis for PR #118 reported:
+SonarCloud PR analysis for [PR #118](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/118) reported:
 
 - Quality Gate: Passed  
 - ~13k new lines analyzed  
@@ -179,12 +179,23 @@ These results reflect the post-refactoring baseline of the codebase.
 ✔ One security vulnerability resolved  
 ✔ Overall readability improved  
 
-These improvements were achieved through structured SonarQube-driven refactoring and quality-focused pull requests (#118, #122, #127).
+These improvements were achieved through structured SonarQube-driven refactoring and quality-focused pull requests ([#118](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/118), [#122](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/122), [#127](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/127)).
 
 ---
 
 ### Quick Reference Links
 
-Issues: #105, #116, #121, #123  
-Pull Requests: #118, #122, #127  
-Commits: 4b7d9be, f35947f
+**Issues:**
+- [#105](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/105)
+- [#116](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/116)
+- [#121](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/121)
+- [#123](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/123)
+
+**Pull Requests:**
+- [#118](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/118)
+- [#122](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/122)
+- [#127](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/127)
+
+**Commits:**
+- [4b7d9be](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/commit/4b7d9beb8d10df3cf094d555f15343118e44c933)
+- [f35947f](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/commit/f35947f045d51e3a8d6cde7856b64c9a9a314411)
