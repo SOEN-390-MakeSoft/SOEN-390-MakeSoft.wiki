@@ -44,6 +44,7 @@
   - [[Sprint 2 – Test Code Coverage]]
   - [[Sprint 2 – Acceptance Testing]]
   - [[Sprint 2 – System Testing]]
+  - [[Sprint 2 – Usability Testing]]
 
 - [[Sprint 2 – Quality & Refactoring]]
 - [[Sprint 2 – Retrospective]]
