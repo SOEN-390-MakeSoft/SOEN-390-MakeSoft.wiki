@@ -16,7 +16,6 @@ This process ensured traceability from defect discovery to resolution, providing
 
 Below are the **top 5 pull requests** in `SOEN-390-MakeSoft/SOEN-390-MakeSoft` that contain the most extensive / in-depth reviews (comments + approvals), including discussions around code quality, maintainability, CI stability, and tooling.
 
----
 
 ## 1) PR #102 — Integrate Distinguish campus buildings feature  
 **Link:** https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/102  
@@ -29,7 +28,6 @@ Below are the **top 5 pull requests** in `SOEN-390-MakeSoft/SOEN-390-MakeSoft` t
 - Updated the ERD image as requested, and addressed SonarQube-driven refactoring and warnings before merge.
 - Merged only after multiple approvals and requested changes were handled.
 
----
 
 ## 2) PR #101 — Implemented Layered Architecture Backend + Building Info Flow  
 **Link:** https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/101  
@@ -42,7 +40,6 @@ Below are the **top 5 pull requests** in `SOEN-390-MakeSoft/SOEN-390-MakeSoft` t
 **How it was resolved:**
 - Implemented the refactors + tests, and made the CI change explicit and temporary (documented in the PR description), then merged after approvals.
 
----
 
 ## 3) PR #99 — User Permission Request + Current Location Map Integration  
 **Link:** https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/99  
@@ -55,7 +52,6 @@ Below are the **top 5 pull requests** in `SOEN-390-MakeSoft/SOEN-390-MakeSoft` t
 **How it was resolved:**
 - Strengthened unit tests for permission scenarios + error handling, added proper mocks for map interactions, and merged after multiple approvals.
 
----
 
 ## 4) PR #113 — Integrate Switch between campuses feature  
 **Link:** https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/113  
@@ -67,7 +63,6 @@ Below are the **top 5 pull requests** in `SOEN-390-MakeSoft/SOEN-390-MakeSoft` t
 **How it was resolved:**
 - Conflicts were resolved, SonarQube warnings were addressed to prevent future issues, and the final state was validated by reviewers before merge.
 
----
 
 ## 5) PR #115 — Integrate full view building information feature  
 **Link:** https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/115  
@@ -80,7 +75,17 @@ Below are the **top 5 pull requests** in `SOEN-390-MakeSoft/SOEN-390-MakeSoft` t
 **How it was resolved:**
 - Refactors + exception handling + validation were included as part of the PR commit set, checks passed, and reviewers approved before merge.
 
----
-
 ## Team involvement confirmation
 Across these PRs, reviews and approvals include **multiple distinct team members** (e.g., DaniK1001, Anthony4044, Lemonada10, ammarranko, markantoun0, menaboulus, MassPaol, RyanCheung03, leonlolleonlol, Reuven01), satisfying the requirement that the team participates in code reviews (not just a single reviewer).
+
+
+
+---
+
+
+## Sprint 2 – Refactoring Report
+
+| # | Issue | Refactoring Type | Commit | Reason |
+|---|------|------------------|--------|--------|
+| 1 | #105 | Extract Duplicate Code | 4b7d9be | SonarQube detected duplicated code in layout files. Removed unused files and consolidated common patterns to improve maintainability. |
+| 2 | #116 | Replace Magic Number with Constant | 37cd8de | Hardcoded values 4 (min polygon points) and 120 (API timeout) in extractLoyola.js lack context. Extracted into named constants for clarity. |
