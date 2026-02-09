@@ -48,7 +48,6 @@
   - [[Release #1 – E2E Test]]
 
 - [[Sprint 2 – Quality & Refactoring]]
-- [[Sprint 2 – Retrospective]]
 
 ---
 
