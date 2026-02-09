@@ -22,4 +22,4 @@ Steps / Checks:
 6) Verify label updates to Loyola Campus
 Expected: Map loads and campus switch recenters/updates the map.
 Recording:
-Video/GIF: https://github.com/user-attachments/assets/034978bb-27be-4207-946a-abe166c81a12
+Video/GIF: https://github.com/user-attachments/assets/ca03db54-f817-44cc-bd7e-b0bd2a121573
