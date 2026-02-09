@@ -45,6 +45,7 @@
   - [[Sprint 2 – Acceptance Testing]]
   - [[Sprint 2 – System Testing]]
   - [[Release #1 – Usability Testing]]
+  - [[Release #1 – E2E Test]]
 
 - [[Sprint 2 – Quality & Refactoring]]
 - [[Sprint 2 – Retrospective]]
