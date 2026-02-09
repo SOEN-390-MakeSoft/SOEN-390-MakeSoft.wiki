@@ -14,6 +14,7 @@ npm run detox:test:android
 
 Steps / Checks:
 1) Launch app
+
 2) Open Map tab
 3) Verify map loads within 10 seconds
 4) Verify label shows SGW Campus
@@ -21,5 +22,4 @@ Steps / Checks:
 6) Verify label updates to Loyola Campus
 Expected: Map loads and campus switch recenters/updates the map.
 Recording:
-Video/GIF: https://github.com/user-attachments/assets/2895f084-51c1-49ea-9fd8-498ce98f51e9
-
+Video/GIF: https://github.com/user-attachments/assets/034978bb-27be-4207-946a-abe166c81a12
