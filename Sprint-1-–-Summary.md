@@ -21,7 +21,8 @@ This chart was generated using [The Hale's GitHub Projects Burndown Chart tool](
 The flat line during the first week (January 12-16) is a data artifact caused by transferring repository ownership to a GitHub organization. Issues created before the transfer date are reflected in the chart even though the sprint officially started January 12, 2026. This technical limitation does not reflect actual work patterns during that period.
 Once past this initial plateau, the chart shows steady progress from January 17-21 as team members completed setup and planning tasks.
 While the actual progress line stayed above the ideal line for most of the sprint, the team successfully completed all 37 story points by the deadline. The strong finish demonstrates effective time management and team coordination.
-<img width="2560" height="1327" alt="Burndown chart Sprint 1" src="https://github.com/user-attachments/assets/5b4f7394-9d0a-4887-b845-e089ffa89235" />
+
+<img alt="Burndown chart Sprint 1" src="https://github.com/user-attachments/assets/5b4f7394-9d0a-4887-b845-e089ffa89235" />
 
 
 
