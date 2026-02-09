@@ -3,6 +3,7 @@
 - [[Home]]
 - [[Introduction]]
 - [[Requirements]]
+- [[Rules]]
 
 ---
 
