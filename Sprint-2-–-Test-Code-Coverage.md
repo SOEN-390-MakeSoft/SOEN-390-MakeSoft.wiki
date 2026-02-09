@@ -19,11 +19,11 @@ The backend coverage report measures:
 The coverage report is generated using JaCoCo during backend test execution.
 
 ### Screenshot
-<img  alt="Backend coverage report" src="https://github.com/user-attachments/assets/8e520cd5-abfd-4ec4-83dc-b06303cf8132" />
+<img alt="Backend Coverage Report" src="https://github.com/user-attachments/assets/14570238-a32b-4194-8927-23e2dffb4a90" />
 
 ### Lower Coverage Areas and Rationale
 
-The small drop in backend method coverage comes from unused overloads in `BuildingNotFoundException`. Only the primary constructor is currently exercised by the application and tests. The additional constructors (custom message / message + cause) are kept for future extensibility and improved debugging, but are not called in the current code paths, so they appear as uncovered in the coverage report.
+No significant missing coverage.
 
 ## Frontend Coverage Report
 ### Metrics
