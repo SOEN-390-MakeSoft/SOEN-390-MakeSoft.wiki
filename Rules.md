@@ -1,11 +1,12 @@
 ## ✅ Definition of Done (DoD)
 
 A task is considered **Done** when:
-* All acceptance criteria are fully met  
-* Developer worked on the right branch following our branching strategy
-* Required functionality is implemented  
-* Unit tests have been written and executed for the task  
-* All tests pass successfully  
+* 🎯 All acceptance criteria are fully met  
+* 🌿 Developer worked on the right branch following our branching strategy  
+* 🛠️ Required functionality is implemented  
+* 🧪 Unit tests have been written and executed for the task  
+* ✅ All tests pass successfully  
+
 
 ---
 
