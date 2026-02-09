@@ -46,3 +46,7 @@ Finally, the layered architecture is well known for its **simplicity, clarity, a
 
 ---
 
+
+<img width="771" height="1151" alt="Package diagram drawio" src="https://github.com/user-attachments/assets/2e9dc1c7-c31c-4982-8739-9685be6f5294" />
+
+
