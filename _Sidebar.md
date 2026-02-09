@@ -60,4 +60,3 @@
 ## Appendix
 - [[E2E Tool Comparison (Detox vs Maestro)]]
 - [[SonarQube Analysis]]
-- [[Appendix]]
