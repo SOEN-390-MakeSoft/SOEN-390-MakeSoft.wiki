@@ -1,3 +1,85 @@
 ## Frontend Unit Testing Strategy
 
-For our mobile application built with React Native and Expo, we will conduct unit testing using Jest as our testing framework and React Native Testing Library (`@testing-library/react-native`) for component testing. We will configure Jest with `@testing-library/jest-native` for extended matchers specific to React Native components. Our unit testing will focus on relevant units that contain business logic and user interaction handlers, specifically: navigation configuration files (`app/(tabs)/_layout.tsx`, `app/_layout.tsx`), feature-specific screens (`app/(tabs)/Map.tsx`, `app/menu.tsx`, `app/index.tsx`), and interactive components (`components/CampusSwitch.tsx`, `components/MapScreen.tsx`, `components/SearchBar.tsx`). These components will be tested for correct rendering, state management, user interactions (button clicks, input changes), and conditional logic. However, certain components cannot be effectively unit tested and require alternative testing approaches. For instance, `components/parallax-scroll-view.tsx` contains complex animation logic using `react-native-reanimated`, which is better validated through snapshot testing to detect visual regressions or end-to-end (E2E) tests using Detox or Maestro to verify animations on actual devices. Similarly, `components/haptic-tab.tsx` relies on Expo's haptics API, which requires integration testing on physical devices or emulators since haptic feedback cannot be meaningfully tested in isolation. Simple presentational wrappers like `themed-text.tsx` and `themed-view.tsx` will be excluded from unit testing as they contain minimal logic and primarily test React Native's built-in components rather than our application logic.
+This document describes the unit testing strategy adopted for the **React Native + Expo** mobile application. It outlines the tools used, the scope of unit testing, intentional exclusions, and where to find detailed coverage information.
+
+---
+
+### Testing Tools
+
+The following tools are used for frontend unit testing:
+
+- **Jest** — primary test runner and assertion framework  
+- **React Native Testing Library** (`@testing-library/react-native`) — component rendering and interaction testing  
+- **@testing-library/jest-native** — extended matchers for React Native components  
+
+---
+
+### Unit Testing Scope
+
+Unit tests focus on components that contain **business logic**, **state management**, and **user interaction handling**.
+
+#### Files Covered by Unit Tests
+
+**Navigation & Layout**
+- `app/(tabs)/_layout.tsx`
+- `app/_layout.tsx`
+
+**Screens**
+- `app/(tabs)/Map.tsx`
+- `app/menu.tsx`
+- `app/index.tsx`
+
+**Interactive Components**
+- `components/CampusSwitch.tsx`
+- `components/MapScreen.tsx`
+- `components/SearchBar.tsx`
+
+These components are tested for:
+- Correct rendering
+- State updates
+- Conditional logic
+- User interactions (button presses, input changes)
+- Navigation-related behavior
+
+---
+
+### Components Excluded from Unit Testing
+
+Some components are intentionally excluded from unit testing due to technical or practical constraints.
+
+**Animation-Heavy Components**
+- `components/parallax-scroll-view.tsx`  
+  - Uses `react-native-reanimated`
+  - Better validated through snapshot testing or end-to-end (E2E) testing (e.g., Detox or Maestro)
+
+**Platform-Dependent Features**
+- `components/haptic-tab.tsx`  
+  - Relies on Expo’s haptics API
+  - Requires integration testing on physical devices or emulators
+
+**Simple Presentational Wrappers**
+- `themed-text.tsx`
+- `themed-view.tsx`  
+  - Contain minimal logic and primarily wrap built-in React Native components
+  - Excluded to avoid low-value tests
+
+---
+
+### Test Coverage & Reporting
+
+This document provides a **high-level overview** of the unit testing strategy only.
+
+For detailed information about:
+- Covered files
+- Covered functions
+- Line, branch, and statement coverage
+
+👉 Refer to the **Jest test coverage report**, which serves as the authoritative source for verifying the exact functions and code paths covered by tests.
+
+---
+
+### Summary
+
+- Unit tests prioritize logic-heavy and interactive components
+- Animation-based and hardware-dependent features are validated using alternative testing strategies
+- Detailed function coverage is documented in the test coverage report
