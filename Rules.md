@@ -1,4 +1,4 @@
-## ✅ Definition of Done (DoD)
+# ✅ Definition of Done (DoD)
 
 A task is considered **Done** when:
 * 🎯 All acceptance criteria are fully met  
@@ -10,7 +10,7 @@ A task is considered **Done** when:
 
 ---
 
-## 🔁 PR Rules:
+# 🔁 PR Rules:
 
 * 👨‍💻 Developers must open a PR when they finish their task and there’s another person assigned to the same user story  
 * 👥 Only the people assigned to that user story are reviewers (unless they decide additional input is needed)  
