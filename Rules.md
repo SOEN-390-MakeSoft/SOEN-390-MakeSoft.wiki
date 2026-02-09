@@ -5,8 +5,8 @@ A task is considered **Done** when:
 * 🌿 Developer worked on the right branch following our branching strategy  
 * 🛠️ Required functionality is implemented  
 * 🧪 Unit tests have been written and executed for the task  
+* 📊 Unit test code coverage is 80% or higher unless justified  
 * ✅ All tests pass successfully  
-
 
 ---
 
