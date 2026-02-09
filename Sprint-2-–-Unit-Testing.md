@@ -69,7 +69,7 @@ For detailed information about:
 - Covered functions
 - Line, branch, and statement coverage
 
-👉 Refer to the **[Jest test coverage report](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/wiki/Sprint-2-%E2%80%93-Test-Code-Coverage#frontend-coverage-report)**, which serves as the authoritative source for verifying the exact functions and code paths covered by tests.
+👉 Refer to the **Jest test coverage report ([[Sprint 2 – Test Code Coverage#frontend-coverage-report]])**, which serves as the authoritative source for verifying the exact functions and code paths covered by tests.
 
 ## Summary
 
@@ -164,7 +164,7 @@ For detailed information about:
 
 * Line, branch, and method coverage
 
-👉 Refer to the **[JaCoCo coverage report](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/wiki/Sprint-2-%E2%80%93-Test-Code-Coverage#backend-coverage-report)**, which serves as the authoritative source for backend test coverage.
+👉 Refer to the **JaCoCo coverage report ([[Sprint 2 – Test Code Coverage#backend-coverage-report]])**, which serves as the authoritative source for backend test coverage.
 
 ## Summary
 
