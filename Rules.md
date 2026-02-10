@@ -7,6 +7,7 @@ A task is considered **Done** when:
 * 🧪 Unit tests have been written and executed for the task  
 * 📊 Unit test code coverage is 80% or higher unless justified  
 * ✅ All tests pass successfully  
+Team members are responsible for putting their tasks to "In Progress" and "closed" when it's done
 
 ---
 
