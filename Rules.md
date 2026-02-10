@@ -17,7 +17,7 @@ A task is considered **Done** when:
 * 🧪 SonarQube comments must be considered and addressed  
 * 🐞 Bugs and refactoring tasks should emerge from PRs and be documented
 * 📦 Big PR: when merging from a US branch to an ES branch, everyone must be assigned as reviewers  
-* ⏱️ Big PRs: After __h with no response from a reviewer, the PR may be merged without their approval  
+* ⏱️ Big PRs: After 24h with no response from a reviewer, the PR may be merged without their approval  
 
 
 
