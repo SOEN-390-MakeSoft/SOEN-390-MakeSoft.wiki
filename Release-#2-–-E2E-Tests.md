@@ -6,6 +6,25 @@ Run:
 
 ---
 
+E2E Test — US‑2.1 Select Start and Destination Buildings
+Test file: mobile-app/e2e/map.start-destination.e2e.js
+
+Steps / Checks:
+1. Launch app and open Map screen.
+2. Use map search to find “Hall” and open Directions.
+3. Type “EV” in destination input; verify results appear and select one.
+4. Tap the map to choose a start building.
+5. Verify the directions button becomes available.
+
+Expected:
+- [x] Start and destination can be selected by tapping a building on the map.
+- [x] Start and destination can be selected by typing a building name.
+- [x] Search shows matching buildings and allows selection.
+
+Video: https://github.com/user-attachments/assets/d8135e0d-9f07-40ee-8167-e88376f45363
+
+---
+
 E2E Test — US‑2.2 Use My Location (Start)
 Test file: mobile-app/e2e/map.use-location.e2e.js
 
