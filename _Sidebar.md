@@ -46,6 +46,7 @@
   - [[Sprint 2 – Acceptance Testing]]
   - [[Sprint 2 – System Testing]]
   - [[Release #1 – E2E Test]]
+  - [[Release #2 – E2E Tests]]
 
 - [[Sprint 2 – Quality & Refactoring]]
 
