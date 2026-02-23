@@ -6,6 +6,26 @@ Run:
 
 ---
 
+E2E Test — US‑2.3 Outdoor Directions on Map
+Test file: mobile-app/e2e/map.directions.e2e.js
+
+Steps / Checks:
+1. Launch app and open Map screen.
+2. Search/select “Hall” (Henry F. Hall) and open Directions.
+3. Set start to “EV” (Engineering/EV Building).
+4. Verify loading state appears (may be brief).
+5. Verify route summary (distance + ETA) appears.
+6. Verify route is drawn on the map.
+7. Verify navigation steps list is visible.
+
+Expected:
+- [x] Route is fetched and displayed once start/destination are selected.
+- [x] A loading indicator appears while directions are being fetched.
+
+Video: https://github.com/user-attachments/assets/16be70d2-5704-4c49-b05e-c73ee8b85d20
+
+---
+
 E2E Test — US‑2.5 Transportation Mode Selector  
 Test file: mobile-app/e2e/transportation-mode.e2e.js  
 
