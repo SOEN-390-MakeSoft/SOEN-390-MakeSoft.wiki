@@ -1,10 +1,5 @@
 Tool: Detox (Android emulator)
 
-Prerequisites:\
-• JDK 17  \
-• Android SDK (ANDROID_SDK_ROOT set)  \
-• .env.local contains EXPO_PUBLIC_GOOGLE_MAPS_API_KEY_ANDROID 
-
 Run:  
 • npm run detox:build:android  
 • npm run detox:test:android  
