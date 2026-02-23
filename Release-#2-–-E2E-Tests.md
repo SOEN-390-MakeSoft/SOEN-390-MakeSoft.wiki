@@ -12,6 +12,7 @@ Run:
 ---
 
 E2E Test — US‑2.5 Transportation Mode Selector
+
 Test file: mobile-app/e2e/transportation-mode.e2e.js
 
 Steps / Checks:
@@ -26,4 +27,5 @@ Steps / Checks:
 Expected:
 - [x] Mode selector is visible.
 - [x] Changing the mode refreshes the route and ETA.
+
 Video: https://github.com/user-attachments/assets/0cfe205a-31c1-4718-933b-8194c65c0f75
