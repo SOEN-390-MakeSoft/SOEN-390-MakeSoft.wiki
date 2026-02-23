@@ -45,7 +45,6 @@
   - [[Sprint 2 – Test Code Coverage]]
   - [[Sprint 2 – Acceptance Testing]]
   - [[Sprint 2 – System Testing]]
-  - [[Release #1 – Usability Testing]]
   - [[Release #1 – E2E Test]]
 
 - [[Sprint 2 – Quality & Refactoring]]
@@ -57,6 +56,8 @@
 ### Sprint 3
 - [[Sprint 3 – Summary]]
 - [[Sprint 3 – Retrospective]]
+- [[Usability Testing]]
+
 
 ### Sprint 4
 - [[Sprint 4 – Summary]]
