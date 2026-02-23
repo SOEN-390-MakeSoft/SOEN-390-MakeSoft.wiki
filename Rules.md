@@ -29,7 +29,6 @@ A task is considered **Done** when:
 
 This document defines the **unit testing standards** for our project. The goal is to ensure **high code quality, reliability, maintainability, and team accountability**. Unit tests help us detect bugs early, prevent regressions, and enable confident refactoring.
 
----
 
 ## Core Principles
 
@@ -39,7 +38,6 @@ This document defines the **unit testing standards** for our project. The goal i
 - No feature or bug fix is considered **complete** until it includes appropriate unit tests.
 - If you modify existing code, you are responsible for **updating or adding tests** accordingly.
 
----
 
 ### 2. Mandatory Test File Creation
 
@@ -59,7 +57,6 @@ This ensures:
 - Consistent project structure
 - Clear ownership and traceability
 
----
 
 ## What Should Be Unit Tested?
 
@@ -79,7 +76,6 @@ Avoid:
 
 These belong to **integration or end-to-end testing**, not unit testing.
 
----
 
 ## Test Coverage Expectations
 
@@ -92,7 +88,6 @@ Each test file should include:
 Minimum expectation:
 > Every public function or method must have **at least one unit test**.
 
----
 
 ## Test Structure Guidelines
 
