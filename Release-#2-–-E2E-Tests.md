@@ -6,6 +6,25 @@ Run:
 
 ---
 
+E2E Test — US‑2.2 Use My Location (Start)
+Test file: mobile-app/e2e/map.use-location.e2e.js
+
+Steps / Checks:
+1. Launch app and open Map screen.
+2. Set emulator location to an on‑campus coordinate and grant location permission.
+3. Search/select “EV” and open Directions.
+4. Tap “Use your location” for the start field.
+5. Verify route steps appear.
+6. Close navigation to keep the map visible.
+
+Expected:
+- [x] “Use my location” is available for the start field when location is available.
+- [x] Selecting it sets the start point to the current building and enables routing.
+
+Video: https://github.com/user-attachments/assets/da0e8306-3b5b-43c4-a3bf-d2733e670d9e
+
+---
+
 E2E Test — US‑2.3 Outdoor Directions on Map
 Test file: mobile-app/e2e/map.directions.e2e.js
 
