@@ -45,6 +45,30 @@ Video: https://github.com/user-attachments/assets/16be70d2-5704-4c49-b05e-c73ee8
 
 ---
 
+E2E Test — US‑2.4 Shuttle Travel Between Campuses
+Test file: mobile-app/e2e/map.shuttle.e2e.js
+
+Steps / Checks:
+1. Launch app and open Map screen.
+2. Select SGW building (Hall) and Loyola building (Vanier) in Directions.
+3. Switch to Shuttle mode.
+4. Verify shuttle panel and departure hub text.
+5. Close navigation, switch campus to Loyola.
+6. Select Loyola building (Vanier) and SGW building (Hall).
+7. Switch to Shuttle mode.
+8. Verify shuttle panel and departure hub text.
+
+Expected:
+- [x] Cross‑campus routes (SGW ↔ Loyola) are supported.
+- [x] Shuttle mode displays a panel indicating where to board the shuttle.
+- [x] Shuttle schedule info appears when available (or weekend notice is shown).
+
+Video: https://github.com/user-attachments/assets/9619a713-e800-47f8-bb6f-9a1ec614b84b
+
+
+
+---
+
 E2E Test — US‑2.5 Transportation Mode Selector  
 Test file: mobile-app/e2e/transportation-mode.e2e.js  
 
