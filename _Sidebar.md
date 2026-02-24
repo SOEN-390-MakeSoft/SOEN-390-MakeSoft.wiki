@@ -58,11 +58,13 @@
 - [[Sprint 3 – Summary]]
 - [[Sprint 3 – Retrospective]]
 - [[Usability Testing]]
+- [[Sprint #3 – E2E Tests]]
 
 
 ### Sprint 4
 - [[Sprint 4 – Summary]]
 - [[Sprint 4 – Retrospective]]
+- [[Sprint 4 – E2E Tests]]
 
 ---
 
