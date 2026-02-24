@@ -5,7 +5,6 @@ The sprint started slower than anticipated due to the complexity of integrating 
 No user stories were pushed to Sprint 4 or removed from the backlog. All tracked Sprint 3 items were completed successfully, and the sprint closed with all planned Sprint 3 issues marked as **Done**.
 
 > **Note:** The backlog export stores most Sprint 3 estimates at the **task level**, so the user-story values below are aggregated from their corresponding Sprint 3 subtasks (e.g., `T-2.x.y`).  
-> **Note:** `BUG-10` was completed during the sprint but was **not part of the planned Sprint 3 scope**, so it is excluded from the planned sprint table and total.
 
 | Story ID / Task ID | Planned USP | Status |
 |--------------------|-------------|--------|
