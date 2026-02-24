@@ -56,6 +56,7 @@
 
 ### Sprint 3
 - [[Sprint 3 – Summary]]
+- [[Sprint 3 – Reports]]
 - [[Sprint 3 – Retrospective]]
 - [[Usability Testing]]
 - [[Sprint #3 – E2E Tests]]
