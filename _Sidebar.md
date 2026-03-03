@@ -58,6 +58,7 @@
 - [[Sprint 3 – Summary]]
 - [[Sprint 3 – Reports]]
 - [[Sprint 3 – Retrospective]]
+- [[Sprint 3 – Test Code Coverage]]
 - [[Usability Testing]]
 - [[Sprint #3 – E2E Tests]]
 
