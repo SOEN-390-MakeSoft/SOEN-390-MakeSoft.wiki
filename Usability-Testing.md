@@ -1,165 +1,116 @@
-# Usability Testing
+## Usability Testing
 
-The usability testing conducted during this sprint, which represents the **first release** of the application, primarily aims to ensure the usability of the **current prototype** and to identify areas for improvement related to the **user experience**. The insights gathered during this sprint will guide design and interaction improvements in subsequent sprints.
+To prepare for the full-scale usability testing planned for Release 3, our team researched different usability testing methods and tools, selected the most appropriate platform, and conducted a pilot usability test on the current prototype. The purpose of this pilot was both to evaluate the usability of the current release and to identify any issues in the interface or testing process before scaling up the evaluation.
 
-At this early stage, we focused mainly on **quantitative usability testing** in order to better understand user behavior, confusion points, and interaction patterns. However, **qualitative insights** were also collected to complement the analysis. Additional qualitative metrics will be further explored and expanded in future sprints to strengthen the evaluation.
+### Research on Usability Testing Tools
 
----
+Before selecting a tool, we explored several usability testing approaches commonly used in academic and professional settings.
 
-## Metrics
+One option considered was **in-person usability testing**. This method allows direct observation of participants and makes it possible to collect rich qualitative feedback in real time. However, it also requires more time, coordination, physical setup, and human resources [1]. Since our team consists of 11 full-time students and participants would need to be scheduled around academic commitments, this option was not practical for our project at this stage.
 
-The following metrics were selected to evaluate the usability of our application:
+We also considered **survey-based tools**, such as Google Forms. These tools are useful for collecting users’ opinions, comments, and general impressions. However, they do not capture behavioral usability data such as task completion time, misclicks, success rate, or the actual navigation paths users follow. Because our project is a campus navigation application, these behavioral metrics are essential for evaluating whether users can interact with the interface effectively and efficiently.
 
-The usability evaluation for this release relied primarily on **quantitative metrics** collected through Maze in order to objectively assess user performance when interacting with the prototype. These metrics were selected because they directly measure user behavior during navigation tasks and provide actionable insights at an early stage of development. Limited qualitative feedback was also gathered to contextualize the quantitative findings.
+As a result, we focused on **remote usability testing platforms** that support task-based testing and automatically collect quantitative usability data. These platforms were better aligned with our needs because they allow users to complete realistic tasks independently while still generating measurable results.
 
-### Effectiveness
-Effectiveness was measured using **task success rate**, which represents the percentage of users who successfully completed each task. This metric was used to determine whether users were able to achieve their intended goals, such as accessing the map, locating buildings, switching campuses, or enabling accessibility features. High task success rates indicate that the core functionality of the application is understandable and usable.
+### Selected Tool and Justification
 
-### Efficiency
-Efficiency was evaluated using **time on task** and **number of interactions**, which measure how quickly and smoothly users were able to complete navigation tasks. These metrics are particularly relevant for a campus navigation application, where users expect fast access to information. Longer completion times or unnecessary interactions highlight areas where the interface can be streamlined.
+After comparing the available options, we selected **Maze** as the main usability testing tool for this project.
 
-### Interaction Accuracy
-Interaction accuracy was assessed through **misclick rate**, which measures how often users clicked on unintended elements. Elevated misclick rates help identify unclear affordances, confusing layouts, or interaction elements that require better visual distinction. This metric was especially useful in detecting usability friction despite high task completion rates.
+Maze was chosen for several reasons. First, it supports **mobile usability testing**, which is important because our application is designed as a mobile solution. Second, it integrates directly with **Figma**, which fits naturally with our design workflow since our prototype was already created there. This reduced setup time and allowed us to test the prototype without rebuilding it in another tool.
 
-### Learnability
-Learnability was evaluated by observing **first-time user performance**, particularly through **first-click success** and task completion without external guidance. Since the application targets new users such as incoming students or visitors, ensuring that first-time interactions are intuitive is a key usability goal.
+Maze was also selected because it provides useful quantitative usability metrics, including:
 
-### Navigation Flow and Path Deviation
-Navigation flow was analyzed by comparing the **expected task path** with the **actual paths taken by users**. Deviations from the expected flow indicate moments of hesitation or misunderstanding and help identify areas where navigation logic or visual cues should be improved.
+- **task success rate**
+- **time on task**
+- **misclick rate**
+- **navigation path data**
 
+These metrics allow us to evaluate whether users can complete tasks, how efficiently they do so, and where they experience confusion or friction.
 
-Overall, these metrics provided a comprehensive view of the application’s usability at its current stage and helped identify both strengths and areas for improvement to be addressed in future sprints.
+Another important reason for selecting Maze is that it offers a **free plan**, making it suitable for an academic project with limited resources. In addition, it supports **remote unmoderated testing**, meaning participants can complete the test without requiring a live moderator [1]. This made the process more flexible and practical for both our team and our participants.
 
----
+For these reasons, Maze was the most appropriate tool for our pilot usability testing.
 
-## Tools
+### Pilot Usability Testing
 
-To evaluate the usability of our application, research was conducted on usability testing tools commonly used in academic contexts. The objective of this research was to identify a tool that supports usability testing, enables participation from multiple users, and is suitable for evaluating navigation tasks without complex setup requirements.
+After selecting the tool, we recruited a small group of representative users and conducted a **pilot usability test** on the current prototype. The goal of this pilot was not only to evaluate the prototype itself, but also to ensure that the testing process, tasks, and instructions would work properly before the full-scale usability testing in Release 3.
 
-Several tools were evaluated before selecting the most appropriate option.
+The participants included:
 
-### In-Person Testing
-In-person usability testing is a common method where users interact with the application in a controlled environment, allowing direct observation and real-time interaction. While this method provides rich feedback, it requires more time, setup, and financial resources[1]. Given that our team consists of 11 full-time students, this option was not practical. Additionally, remote usability testing is more commonly used for application testing due to its flexibility and efficiency. As a result, in-person testing was ruled out.
-
-### Survey Tools
-Survey-based tools, such as Google Forms, were considered as an alternative. These tools allow users to provide qualitative feedback through questions and screenshots. However, surveys do not capture **behavioral data** such as misclick rates, task completion time, or navigation paths. Since these metrics are essential for evaluating the usability of a navigation application, survey tools alone were insufficient.
-
-### Remote Usability Testing Platforms
-Dedicated remote usability testing platforms were explored to determine whether they could support **task-based testing**, **behavioral metrics**, and **mobile prototype evaluation**. These platforms aligned closely with our testing requirements, leading to the selection of Maze.
-
----
-
-## Tool Selection Justification: Maze
-
-After comparing available remote usability testing platforms, **Maze** was selected as the primary usability testing tool for this project for the following reasons:
-
-- Free plan suitable for a limited academic budget
-- Support for **mobile application usability testing**
-- Collection of **quantitative metrics**, including:
-  - Task success rate
-  - Time on task
-  - Misclick rate
-- Direct integration with **Figma prototypes**, which aligns with our workflow since all mockups are designed in Figma, significantly reducing setup time and effort
-
-- These features allow us to efficiently conduct usability testing and collect meaningful data to evaluate and improve the user experience.
-We also followed a remote, unmoderated approach, where there was no direct interaction with the participant [1]
----
-
-## User Group Characteristics
-
-The target users of our application are **current university and college students across Canada**, as well as **school personnel**. The age range of the participants typically falls between **18 and 40 years old**.
-
-The usability test participants consisted of:
 - Concordia University students
-- Students from other universities
-- A small number of college instructors
+- students from other universities
+- a small number of college instructors
 
-These participants represent potential end-users of the application. Their characteristics closely align with the intended user group in terms of age, technical familiarity, and academic environment, making them suitable representatives for evaluating the usability of the application.
+These participants were considered suitable because they closely match the intended user group of the application, which includes university and college students as well as school personnel.
 
-Although the application is designed to accommodate **color-blind users** through accessibility considerations, we were not able to specifically recruit participants with color-vision deficiencies during this release. We acknowledge the importance of this user group and plan to include them in future testing phases, as their feedback is essential to ensuring the application is fully accessible and inclusive.
+The pilot test covered the main features currently implemented in the prototype. The tested scenarios included:
 
----
+- accessing the map from the welcome screen
+- opening building information by clicking directly on a building
+- opening building information through shortcut cards
+- switching the campus to Loyola
+- activating color-blind mode
+- locating the user’s current position on the map
 
-## Test Scenarios
+These tasks were selected because they represent the core interactions of the application and reflect the main features users are expected to use.
 
-The usability test evaluated all functionalities currently implemented in the application. The tested scenarios included:
+### Pilot Results
 
-- Accessing the map from the welcome screen
-- Opening building information using two methods:
-  - Clicking directly on a building
-  - Selecting the building from shortcut cards
-- Switching the campus to Loyola
-- Activating color-blind mode
-- Locating the user’s current position on the map
+Overall, the pilot usability testing produced positive results. Task success rates were high across all missions, ranging from **94.7% to 100%**, which indicates that most participants were able to complete the assigned tasks successfully. Drop-off rates were also low, between **0% and 5.3%**, suggesting that users rarely abandoned tasks once they had started them.
 
----
+These results suggest that the prototype already performs well in terms of basic usability and that users are generally able to understand the main navigation flow of the application. The pilot also showed promising **learnability**, since first-time users were able to complete the tasks without external guidance.
 
-## Results and Analysis
+However, the pilot also revealed several important usability issues. Although most participants eventually completed the tasks, some tasks had relatively high **misclick rates**, indicating friction in the interaction design.
 
-### Overall Performance
+For example:
 
-The results show a **high task success rate across all missions**, ranging between **94.7% and 100%**, depending on the task. This indicates that most participants were able to complete the assigned navigation tasks and achieve their intended goals, demonstrating strong **effectiveness** of the current design.
+- the task involving **opening H Building information** had a success rate of **95.5%** but also showed a **misclick rate of 60.2%**
+- the task of **activating color-blind mode** showed a **misclick rate of 53.3%**, even though most users still completed it successfully
 
-Drop-off rates remained consistently low (between **0% and 5.3%**), suggesting that users rarely abandoned tasks once they had started them. This reinforces the conclusion that the application does not present major blocking usability issues at this stage, which is something positive. 
+These findings show that success rate alone does not fully reflect usability quality. Users were often able to recover from mistakes and eventually finish the task, but they did not always do so in an efficient or intuitive way. This suggests that while the application is functional, some interface elements are not yet sufficiently clear.
 
----
+The pilot also showed that users generally followed the expected navigation paths and that average task completion times were reasonable for most scenarios. However, tasks with higher time spent and higher misclick rates revealed moments of hesitation or confusion that should be improved before the next round of testing.
 
-### Efficiency and Interaction Analysis
+### Problems Identified During the Pilot
 
-Despite high success rates, the analysis highlights **elevated misclick rates** in several missions, particularly during more complex interactions:
+The pilot usability test helped identify both **interface issues** and **testing limitations** that need to be addressed before full-scale testing.
 
-- Opening H Building information showed a misclick rate of **60.2%**, despite a success rate of **95.5%**
-- Activating color-blind mode resulted in a misclick rate of **53.3%**, even though most users completed the task successfully
+One issue was that some users had difficulty identifying specific buildings directly on the map, especially when they were unfamiliar with the campus. This was especially visible in the H Building task, where many participants clicked on nearby buildings instead. This suggests that the map needs stronger visual cues to make target buildings easier to recognize.
 
-These findings suggest that while users are generally able to recover from mistakes and complete tasks, certain interface elements may lack clarity or strong affordances. High misclick rates combined with successful task completion indicate interaction inefficiencies rather than functional failures, pointing to opportunities for improving visual hierarchy, button placement, or labeling.
+Another issue was that some interface elements, especially the accessibility option, were not visually prominent enough. The high misclick rate for activating color-blind mode suggests that users may have hesitated because the option was not immediately visible or intuitive.
 
-We observed that users ultimately completed the tasks, but often required additional time to do so. This result was expected, as the task involved minimal guidance and allowed two different methods for accessing building information. However, the report shows that the elevated misclick rate was primarily caused by users having difficulty identifying the H Building directly on the map. Many participants clicked on adjacent buildings instead.
+A further limitation of the pilot involved participant recruitment. Although the application includes accessibility-related features such as a color-blind mode, we were not able to specifically recruit participants with color-vision deficiencies during this pilot phase. As a result, the feature was tested functionally, but its real accessibility effectiveness could not yet be properly validated with the intended user group.
 
-Although the building is clearly labeled in Google Maps, users who are unfamiliar with the university campus may still find it difficult to correctly identify the building, highlighting the need for clearer visual cues or enhanced map labeling within the application.  
+Finally, the pilot confirmed the usefulness of running a small test before the full evaluation. It helped us verify which tasks were clear, which interactions caused confusion, and which parts of the interface should be improved before Release 3.
 
----
+### Improvements for Full-Scale Usability Testing in Release 3
 
-### Learnability and Navigation Flow
+The issues identified during the pilot will guide the improvements made before the full-scale usability testing in Release 3.
 
-First-time users were generally able to understand the application flow, as evidenced by high completion rates and reasonable average task durations (approximately **6.5s to 12.6s** for most missions). This suggests good **learnability**, particularly for core navigation features such as locating buildings, switching campuses, and identifying the user’s current location.
+First, we plan to improve **map clarity** by adding stronger visual cues to buildings, such as clearer labels, more visible building short codes, or other indicators that help users distinguish buildings more easily.
 
-Path analysis shows that most participants followed the **expected navigation paths**, indicating alignment between intended user flows and actual user behavior. However, screens with higher time spent and misclick rates highlight moments of hesitation that should be refined in future sprints.
+Second, we will improve the **visibility and discoverability** of accessibility-related features, especially the color-blind mode, so that users can locate and activate them more easily.
 
----
+Third, we will refine the prototype in the areas where high misclick rates were observed in order to reduce unnecessary interactions and improve efficiency.
 
-### Accessibility Considerations
+Fourth, we will improve **participant recruitment** for the full-scale test by including a broader range of users, including participants with accessibility needs. This is important to ensure that accessibility-related design decisions are validated by the users they are intended to support.
 
-Although the application includes a color-blind mode and accessibility-aware design decisions, the lack of direct participation from users with color-vision deficiencies represents a limitation of this release. While the feature was functionally tested, its real-world accessibility effectiveness could not be fully validated.
-
-Future releases will explicitly include users with accessibility needs to ensure design decisions are validated by the intended audience and aligned with inclusive design principles.
-
----
-
-### Summary and Next Steps
-
-In summary, Release #1 usability testing demonstrates that the application is **effective, learnable, and functionally usable** for its core navigation tasks. However, elevated misclick rates reveal areas where interaction design can be improved to enhance efficiency and reduce user friction.
-
-Based on this analysis, the next sprint will focus on:
-- Reducing misclicks by adding visual cues to building layouts, such as clearly displaying the building short code directly on the map.
-- Expanding usability testing to include accessibility-focused user groups.
-
-These improvements will help strengthen the overall user experience and ensure the application is both efficient and inclusive.
+Overall, the pilot usability test confirmed that the application is usable for its core navigation tasks, while also revealing specific design and testing issues that must be addressed before the full-scale usability evaluation in Release 3.
 
 ---
 
 ## Maze test link
 
-- [Usability test - release #1 ](https://t.maze.co/498670761)
+- [Usability test - Pilot ](https://t.maze.co/498670761)
 
 ---
 
 ## Report
 
-- [Release 1 – Maze Usability Testing Report (PDF)](https://github.com/user-attachments/files/25170193/release-1_report.pdf)
+- [Pilot test – Maze Usability Testing Report (Maze)](https://app.maze.co/report/Pilot-test/e5j4f7mlbxzpzp/intro)
 
 ---
+### References
 
-## References
-
-- Nielsen, J. (2012). *Usability Testing 101*. Nielsen Norman Group.  
-  https://www.nngroup.com/articles/usability-testing-101/
+[1] Nielsen, J. (2012). *Usability Testing 101*. Nielsen Norman Group.  
+https://www.nngroup.com/articles/usability-testing-101/
