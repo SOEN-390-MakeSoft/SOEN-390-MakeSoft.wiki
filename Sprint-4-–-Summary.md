@@ -26,6 +26,6 @@ Sprint 4 focused on delivering **ES-3: Directions to My Next Class**, integratin
 | E2E-4 | 3 | IN PROGRESS |
 | **Total** | **61** | |
 
----
+
 
 **Cumulative planned velocity across 4 sprints:** ~231 Story Points
