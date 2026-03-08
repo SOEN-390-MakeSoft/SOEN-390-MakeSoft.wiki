@@ -61,14 +61,12 @@
 - [[Sprint 3 – Test Code Coverage]]
 - [[Sprint #3 – E2E Tests]]
 
-
 ### Sprint 4
 - [[Sprint 4 – Summary]]
 - [[Sprint 4 – Reports]]
 - [[Sprint 4 – Retrospective]]
 - [[Sprint 4 – E2E Tests]]
 - [[Sprint 4 – Test Code Coverage]]
-
 - [[Usability Testing]]
 
 ---
