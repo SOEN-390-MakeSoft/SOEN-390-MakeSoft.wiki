@@ -59,7 +59,7 @@
 - [[Sprint 3 – Reports]]
 - [[Sprint 3 – Retrospective]]
 - [[Sprint 3 – Test Code Coverage]]
-- [[Sprint #3 – E2E Tests]]
+- [[Sprint 3 – E2E Tests]]
 
 ### Sprint 4
 - [[Sprint 4 – Summary]]
