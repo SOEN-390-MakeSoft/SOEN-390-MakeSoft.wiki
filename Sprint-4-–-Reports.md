@@ -7,7 +7,7 @@ All Sprint 4 bug reports can be accessed using the following GitHub query link:
 🔗 **Sprint 4 Closed Bugs**  
 https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues?q=label%3Abug%20milestone%3A%22Sprint%204%22
 
-During Sprint 4, the defect identified related to **mobile keyboard behavior during Google Calendar URL input**, surfacing during integration testing of the new Google Calendar onboarding flow. The resolved bug includes the keyboard blocking the URL input field and app menu when pasting a calendar URL (BUG-232), discovered and fixed by @ammarranko during PR review.
+During Sprint 4, the defect identified related to **mobile keyboard behavior during Google Calendar URL input**, surfacing during integration testing of the new Google Calendar onboarding flow. The resolved bug includes the keyboard blocking the URL input field and app menu when pasting a calendar URL (BUG-232), discovered and fixed during PR review.
 
 The defect appeared during **feature integration and PR review**, as the Google Calendar authentication and setup flow became interactive with real device input. Issues were tracked using GitHub with milestone and label metadata, ensuring traceability from discovery to resolution and providing transparency throughout the sprint.
 
