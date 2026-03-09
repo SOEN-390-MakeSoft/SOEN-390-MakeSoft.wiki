@@ -84,6 +84,13 @@ These files depend on native focus/blur events, scroll geometry, or React Native
 
 These are build-time and development utility scripts, not runtime application code. They run outside the app process (Node.js scripts for data extraction, project reset, and Detox configuration) and are not part of the Jest test suite's scope.
 
+**Static Data Files**
+- `building-addresses.ts`
+- `buildingPolygons.ts`
+- `buildingPolygonsLoyola.ts`
+
+All files inside the `data` folder are excluded from unit testing since there is no value in testing static values. This was changed from Sprint 2 where these static data files were included in test coverage. 
+
 ## Test Coverage & Reporting
 
 This document provides a **high-level overview** of the unit testing strategy only.
