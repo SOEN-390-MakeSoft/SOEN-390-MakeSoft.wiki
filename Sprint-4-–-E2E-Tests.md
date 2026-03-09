@@ -78,25 +78,18 @@ E2E Test — US‑3.4 Generate Directions to Next Class
 Test file: mobile-app/e2e/us-3.4.next-class-directions.e2e.js
 
 Steps / Checks:
-1. Launch app and open the Classes Calendar required screen.
-2. Tap Connect to open the calendar modal.
-3. Paste the mock iCal URL and connect.
-4. Verify event “SOEN 390” and location “Hingston Hall (HB)” appear.
-5. Tap Directions to next class.
-6. Verify the next class card shows, then tap Go.
-7. Verify navigation steps appear and start is “Your location”.
-8. Verify destination is “Hingston Hall (HB)”.
-9. Verify arrival banner appears.
-10. Close navigation.
-11. Open calendar modal, disconnect, then connect with mock‑next URL.
-12. Verify event “SOEN 391” and location “Concordia Vanier Library (VL)” appear.
-13. Tap Directions to next class, verify card, then tap Go.
-14. Verify destination updates to “Concordia Vanier Library (VL)”.
+1. Launch the app and dismiss the welcome screen if it appears.
+2. On the “Classes Calendar Required” screen, tap Connect.
+3. In the calendar modal, paste the shared Classes iCal link and tap Connect Calendar.
+4. Close the calendar modal.
+5. Tap Directions to my next class.
+6. Verify the next‑class card shows SOEN 390.
+7. Tap Go on the next‑class card.
+8. Verify navigation opens (first step visible) and the destination label is either:
+  ◦  FG - Le Faubourg, or
+  ◦  Sir George Williams Campus - Faubourg Building (FG) C070.
 
 Expected: 
-- [x] Directions are generated from current location.
-- [x] Arrival is detected when near destination.
-- [x] Routes update when the next class changes.
-- [x] Next class is derived from Google Calendar events.
+- [x] The app opens next direction for SOEN 390 at Faubourg (FG).
 
-Video:
+Video: https://github.com/user-attachments/assets/b23c215d-81b9-4fff-a668-db1653b582e5
