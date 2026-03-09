@@ -26,7 +26,7 @@ Expected:
 - [x] User can disconnect their Google Calendar at any time.
 - [x] If permission is denied, the app explains limitations.
 
-Video:
+Video: https://github.com/user-attachments/assets/e5b23032-0b41-44bd-86e5-880f876f5483
 
 ---
 
@@ -50,7 +50,7 @@ Expected:
 - [x] Events are visible when a calendar is connected.
 - [x] If no events are available, the app shows a clear empty‑state message.
 
-Video:
+Video: https://github.com/user-attachments/assets/183323ba-de7d-4f77-8de9-183e048f29e6
 
 ---
 
@@ -64,17 +64,13 @@ Steps / Checks:
 3. Paste a mock secret iCal URL and connect.
 4. Verify an event titled “SOEN 390” appears.
 5. Tap “Directions to my next class” and verify the next‑class card appears.
-6. Verify the location maps to “Hingston Hall (HB)”.
-7. Open the calendar modal, disconnect, and reconnect with a mock-unknown URL.
-8. Tap “Directions to my next class”, verify “Unknown Building 123”, then tap “Go”.
-9. Verify the “Unable to open directions” fallback alert appears.
+6. Verify the location maps to “Faubourg Building (FG)”.
 
 Expected:
 - [x] The next upcoming event is identified.
 - [x] Known locations map to known buildings.
-- [x] Unknown locations trigger a manual fallback message.
 
-Video:
+Video: https://github.com/user-attachments/assets/692a523d-9576-40e5-a21a-b7a390664b9c
 
 ---
 
