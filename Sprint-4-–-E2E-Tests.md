@@ -20,14 +20,14 @@ Steps / Checks:
 7. Verify the permission‑denied error message is shown.
 
 Expected:
-[x] User can connect Google Calendar using a secret iCal link.
-[x] App can read calendar events.
-[x] User can disconnect their Google Calendar at any time.
-[x] If permission is denied, the app explains limitations.
+- [x] User can connect Google Calendar using a secret iCal link.
+- [x] App can read calendar events.
+- [x] User can disconnect their Google Calendar at any time.
+- [x] If permission is denied, the app explains limitations.
 
 Video:
 
-—-
+—--
 
 E2E Test — US‑3.2 Select Calendar
 Test file: mobile-app/e2e/us-3.2.calendar-selection.e2e.js
@@ -44,9 +44,9 @@ Steps / Checks:
 9.Verify the empty‑state message is shown.
 
 Expected:
-[x] Calendar connection is saved and reused across sessions.
-[x] Events are visible when a calendar is connected.
-[x] If no events are available, the app shows a clear empty‑state message.
+- [x] Calendar connection is saved and reused across sessions.
+- [x] Events are visible when a calendar is connected.
+- [x] If no events are available, the app shows a clear empty‑state message.
 
 Video:
 
@@ -66,13 +66,13 @@ Steps / Checks:
 9.Verify the “Unable to open directions” fallback alert appears.
 
 Expected:
-[x] The next upcoming event is identified.
-[x] Known locations map to known buildings.
-[x] Unknown locations trigger a manual fallback message.
+- [x] The next upcoming event is identified.
+- [x] Known locations map to known buildings.
+- [x] Unknown locations trigger a manual fallback message.
 
 Video:
 
-—-
+—--
 
 E2E Test — US‑3.4 Generate Directions to Next Class
 Test file: mobile-app/e2e/us-3.4.next-class-directions.e2e.js
@@ -93,9 +93,9 @@ Steps / Checks:
 14.Verify destination updates to “Concordia Vanier Library (VL)”.
 
 Expected: 
-[x] Directions are generated from current location.
-[x] Arrival is detected when near destination.
-[x] Routes update when the next class changes.
-[x] Next class is derived from Google Calendar events.
+- [x] Directions are generated from current location.
+- [x] Arrival is detected when near destination.
+- [x] Routes update when the next class changes.
+- [x] Next class is derived from Google Calendar events.
 
 Video:
