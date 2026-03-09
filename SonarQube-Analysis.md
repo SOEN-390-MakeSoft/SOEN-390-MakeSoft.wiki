@@ -10,5 +10,5 @@
 ## Report:
 
 
-<img width="983" height="778" alt="image" src="https://github.com/user-attachments/assets/f4d264a9-4dbd-486c-9ce3-d1f7ec5b28d1" />
-<img width="991" height="153" alt="image" src="https://github.com/user-attachments/assets/5916dc8b-9cc8-4dc0-af0e-3d8d4109d162" />
+<img alt="image" src="https://github.com/user-attachments/assets/f4d264a9-4dbd-486c-9ce3-d1f7ec5b28d1" />
+<img alt="image" src="https://github.com/user-attachments/assets/5916dc8b-9cc8-4dc0-af0e-3d8d4109d162" />
