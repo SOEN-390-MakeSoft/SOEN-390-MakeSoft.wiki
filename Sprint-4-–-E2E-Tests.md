@@ -1,9 +1,10 @@
-Sprint #4 - E2E Tests
+### Sprint #4 - E2E Tests
 
 Tool: Detox (Android emulator)
+
 Run:
-• npm run detox:build:android
-• npm run detox:test:android
+* npm run detox:build:android
+* npm run detox:test:android
 
 ---
 
