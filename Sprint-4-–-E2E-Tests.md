@@ -7,7 +7,8 @@ Run:
 
 ---
 
-E2E Test — US‑3.1 Connect Google Calendar\n
+E2E Test — US‑3.1 Connect Google Calendar
+
 Test file: mobile-app/e2e/us-3.1.google-calendar.e2e.js
 
 Steps / Checks:
@@ -30,6 +31,7 @@ Video:
 ---
 
 E2E Test — US‑3.2 Select Calendar
+
 Test file: mobile-app/e2e/us-3.2.calendar-selection.e2e.js
 
 Steps / Checks:
@@ -53,6 +55,7 @@ Video:
 ---
 
 E2E Test — US‑3.3 Identify Next Class Location
+
 Test file: mobile-app/e2e/us-3.3.next-class-location.e2e.js
 
 Steps / Checks:
