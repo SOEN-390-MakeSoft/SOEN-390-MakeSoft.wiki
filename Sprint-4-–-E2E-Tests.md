@@ -7,7 +7,7 @@ Run:
 
 ---
 
-E2E Test — US‑3.1 Connect Google Calendar
+E2E Test — US‑3.1 Connect Google Calendar/n
 Test file: mobile-app/e2e/us-3.1.google-calendar.e2e.js
 
 Steps / Checks:
