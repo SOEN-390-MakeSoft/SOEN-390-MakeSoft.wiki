@@ -75,6 +75,7 @@ Video: https://github.com/user-attachments/assets/692a523d-9576-40e5-a21a-b7a390
 ---
 
 E2E Test — US‑3.4 Generate Directions to Next Class
+
 Test file: mobile-app/e2e/us-3.4.next-class-directions.e2e.js
 
 Steps / Checks:
