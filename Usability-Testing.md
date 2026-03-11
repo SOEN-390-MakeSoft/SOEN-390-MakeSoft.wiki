@@ -35,7 +35,7 @@ For these reasons, Maze was the most appropriate tool for our pilot usability te
 
 After selecting the tool, we recruited a small group of representative users and conducted a **pilot usability test** on the current prototype. The goal of this pilot was not only to evaluate the prototype itself, but also to ensure that the testing process, tasks, and instructions would work properly before the full-scale usability testing in Release 3.
 
-The participants included:
+The participants ( N=23 ) included:
 
 - Concordia University students
 - students from other universities
