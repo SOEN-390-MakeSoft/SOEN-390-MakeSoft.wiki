@@ -28,4 +28,4 @@ Sprint 4 focused on delivering **ES-3: Directions to My Next Class**, integratin
 
 **Cumulative planned velocity across 4 sprints:** ~231 Story Points
 
-<img width="2558" height="1390" alt="image" src="https://github.com/user-attachments/assets/027f7331-9fba-43b7-96fe-2d26e60168b8" />
+<img width="1000" height="1000" alt="image" src="https://github.com/user-attachments/assets/027f7331-9fba-43b7-96fe-2d26e60168b8" />
