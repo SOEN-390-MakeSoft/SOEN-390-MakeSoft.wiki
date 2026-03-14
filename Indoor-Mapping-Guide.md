@@ -1,4 +1,4 @@
-# Indoor Mapping Guide
+# Overview
  
 This guide documents the full workflow for mapping a building floor for indoor navigation using Inkscape and JOSM. It is based on the Hall Building (H) at Concordia University as a reference, but applies to any building.
  
