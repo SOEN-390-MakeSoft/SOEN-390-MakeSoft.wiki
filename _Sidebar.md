@@ -81,3 +81,4 @@
 ## Appendix
 - [[E2E Tool Comparison (Detox vs Maestro)]]
 - [[SonarQube Analysis]]
+- [[Indoor Mapping Guide]]
