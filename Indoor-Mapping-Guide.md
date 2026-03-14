@@ -4,6 +4,33 @@ This guide documents the full workflow for mapping a building floor for indoor n
  
 ---
  
+## Table of Contents
+ 
+1. [Prerequisites](#prerequisites)
+   - [Required JOSM Plugins](#required-josm-plugins)
+2. [Naming Conventions](#naming-conventions)
+3. [Workflow](#workflow)
+   - [Step 0 — Prepare the Floor Plan SVG](#step-0--prepare-the-floor-plan-svg)
+   - [Step 1 — Map Pathways in Inkscape](#step-1--map-pathways-in-inkscape)
+   - [Step 2 — Set Up Layers in JOSM](#step-2--set-up-layers-in-josm)
+   - [Step 3 — Tag the Pathways Layer](#step-3--tag-the-pathways-layer)
+   - [Step 4 — Tag the Room Layout Layer](#step-4--tag-the-room-layout-layer)
+   - [Step 5 — Merge Layers and Add Intersection Nodes](#step-5--merge-layers-and-add-intersection-nodes)
+   - [Step 6 — Add Doors](#step-6--add-doors)
+   - [Step 7 — Connect Multiple Floors](#step-7--connect-multiple-floors)
+     - [7a — Staircase Connections](#7a--staircase-connections)
+     - [7b — Elevator Connections](#7b--elevator-connections)
+     - [7c — Escalator Connections](#7c--escalator-connections)
+     - [7d — Staircase Entrance Nodes](#7d--staircase-entrance-nodes)
+     - [Summary: Which Tag Goes Where](#summary-which-tag-goes-where)
+     - [Hall Building: Vertical Connection Map](#hall-building-vertical-connection-map)
+4. [Reference: Hall Building](#reference-hall-building)
+   - [Mapped Floors Summary](#mapped-floors-summary)
+   - [Multi-Floor Access](#multi-floor-access)
+5. [Checklist](#checklist)
+ 
+---
+ 
 ## Prerequisites
  
 Before starting, ensure you have the following tools installed and configured:
@@ -423,7 +450,7 @@ The Hall Building GeoJSON covers the following floors: **1, 2, 8, 9** (plus unde
  
 ### Multi-Floor Access
  
-Both elevators (`H-elevator-1` and `H-elevator-8`) serve all four mapped floors: `level=1;2;8;9`.
+The elevator (`H-elevator-1` and `H-elevator-8`) serves all four mapped floors: `level=1;2;8;9`.
  
 Staircases on floors 1 and 2 use `level=1;2;8;9` where they provide access across the full building. Escalators connect adjacent floors only (e.g. `level=1;2` or `level=8;9`).
  
