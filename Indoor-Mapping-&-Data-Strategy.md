@@ -80,6 +80,10 @@ The final implementation utilizes a three-layer approach in the application:
 
 # Tagging and Mapping Guidelines
 
+### **Please note that this is not the finalized guide on indoor mapping and has since been updated. The final one can be found [Here](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/wiki/Indoor-Mapping-Guide)**
+
+## Initial Strategy (Outdated)
+
 Tagging conventions for indoor floor plan mapping in GeoJSON format.
 
 ---
