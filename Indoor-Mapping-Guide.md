@@ -186,6 +186,7 @@ Switch to the room layout layer. Tag room polygons as follows:
 ```
 indoor = room
 ref    = [BUILDING_INITIAL-ROOM_NUMBER]
+level = [FLOOR_NUMBER]
 ```
  
 #### Staircases
@@ -194,6 +195,7 @@ ref    = [BUILDING_INITIAL-ROOM_NUMBER]
 indoor = room
 stairs = yes
 ref    = [BUILDING_INITIAL-stair-FLOOR_NUMBER-ID_NUM]
+level = [ALL_ACCESSIBLE_FLOORS]
 ```
  
 #### Elevators
