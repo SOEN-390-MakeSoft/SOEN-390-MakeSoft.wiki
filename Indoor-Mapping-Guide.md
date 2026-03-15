@@ -107,7 +107,7 @@ Open JOSM and prepare three separate layers:
 Select the pathways layer. Tag features as follows:
  
 #### All Pathway Lines
-Select all (`Ctrl + A`) and apply:
+Select all pathways (`Ctrl + F`, then "type:way") and apply:
  
 ```
 highway = footway
