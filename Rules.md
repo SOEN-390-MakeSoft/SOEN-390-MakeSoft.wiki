@@ -107,9 +107,12 @@ it("should return true for valid email", () => {
   // Assert
   expect(result).toBe(true);
 });
+```
+
+
 
 ---
-#Bug template
+# Bug template
 
 ## 🐛 Bug
 Destination field becomes locked after selecting a room in indoor navigation.
