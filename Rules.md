@@ -133,3 +133,15 @@ Might require enabling map tap listeners for both start and destination fields.
 Originally reported in PR #259 comment.
 
 when the bug is fixed and committed. Please comment the commit number on the bug issue itself
+
+---
+
+# 🔧 Refactoring Task
+
+| Field | Description |
+|------|-------------|
+| **Refactoring Type** | (e.g., Extract Method, Remove Duplicate Code, Replace Magic Number with Constant, Cleanup Dead Code) |
+| **Reason** | Why this refactor is needed (SonarQube warning, code review feedback, maintainability, readability, etc.) |
+| **Related PR** | # |
+| **Commit** | commit hash |
+| **Affected Area** | File/module/user story (optional) |
