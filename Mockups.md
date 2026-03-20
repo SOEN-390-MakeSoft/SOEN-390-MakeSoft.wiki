@@ -1,3 +1,5 @@
+https://www.figma.com/design/ZfUOrBCEXccy08jHc1ySlY/Concordia---Campus-Guide?node-id=0-1&t=xA06U6XoTwXCZTTi-1
+
 # Sprint 2
 ## Before PO Meeting
 <img alt="image" src="https://github.com/user-attachments/assets/5b93e6b8-1d78-47e8-9cfc-261e1cde104b" />
