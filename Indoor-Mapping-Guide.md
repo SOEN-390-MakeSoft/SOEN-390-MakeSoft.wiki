@@ -128,9 +128,11 @@ ref   = [BUILDING_INITIAL-ROOM_NUMBER]
 ```
 ref   = [BUILDING_INITIAL-stair-FLOOR_NUMBER-ID_NUM]
 level = [ALL_ACCESSIBLE_FLOORS]
+highway = steps
 ```
  
 > Example for Hall Building: `ref=H-stair-8-1`, `level=1;2;8;9`
+> Note that for emergency exit staircases `access=emergency` should be added
  
 #### Elevator Nodes
  
