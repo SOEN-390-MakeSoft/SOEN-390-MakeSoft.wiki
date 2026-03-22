@@ -73,6 +73,28 @@
 
 ---
 
+## Release 3
+- [[Release 3 Overview]]
+
+### Sprint 5
+- [[Sprint 5 – Summary]]
+- [[Sprint 5 – Reports]]
+- [[Sprint 5 – Retrospective]]
+- [[Sprint 5 – Unit Testing]]
+- [[Sprint 5 – Test Code Coverage]]
+- [[Sprint 5 – E2E Tests]]
+
+### Sprint 6
+- [[Sprint 6 – Summary]]
+- [[Sprint 6 – Reports]]
+- [[Sprint 6 – Retrospective]]
+- [[Sprint 6 – Unit Testing]]
+- [[Sprint 6 – Test Code Coverage]]
+- [[Sprint 6 – E2E Tests]]
+- [[Usability Testing]]
+
+---
+
 ## Ethics
 - [[Professional Ethics and Accountability]]
 
