@@ -123,8 +123,6 @@ Video: https://github.com/user-attachments/assets/4d56e91b-cbae-4800-a001-33e882
 
 
 
-https://github.com/user-attachments/assets/50e79b08-7727-4936-a8dc-2a8d02f0b4f4
-
 
 
 
