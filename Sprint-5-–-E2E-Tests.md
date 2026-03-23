@@ -94,5 +94,29 @@ Expected:
 - [ ] Room details card for the selected room may appear and can be closed.
 
 
+Video: https://github.com/user-attachments/assets/4d56e91b-cbae-4800-a001-33e8822af4c8  
+
+---  
+
+E2E Test — US‑4.5 Tunnel navigation
+
+Test file: mobile-app\e2e\tunnel-navigation.e2e.js
+
+Steps / Checks:
+1. Launch app and open the map
+2. Ensure Classes calendar is connected (if prompted)
+3. Tap the **Pavillon EV** quick-pick card
+4. Open **Directions**
+5. Select floor **8** and confirm **Yes** if prompted
+6. Select the **Underground** walking option
+7. Tap **Directions**
+
+Expected:
+- [ ] App opens successfully and displays the campus map.
+- [ ] User can click on a quick-pick card and open directions.
+- [ ] User can select a floor.
+- [ ] User can view and see directions to go to destination from underground.
+
+
 Video: https://github.com/user-attachments/assets/4d56e91b-cbae-4800-a001-33e8822af4c8
 
