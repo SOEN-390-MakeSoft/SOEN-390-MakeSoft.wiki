@@ -71,7 +71,7 @@ Video: https://github.com/user-attachments/assets/998c0ceb-ba01-44c0-a89b-b627c5
 
 E2E Test — US‑4.4 View indoor points of interest
 
-Test file: mobile-app\e2e\indoor-accessible.e2e.js
+Test file: mobile-app\e2e\indoor-poi.e2e.js
 
 Steps / Checks:
 1. Launch app
