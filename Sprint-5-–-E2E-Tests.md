@@ -21,7 +21,7 @@ Expected:
 - [ ] User can see the room info.
 - [ ] App shows Navigation button with label **Navigate here**.
 
-Video: https://github.com/user-attachments/assets/e5b23032-0b41-44bd-86e5-880f876f5483
+Video: https://github.com/user-attachments/assets/7989fb62-67c2-43ff-8f5e-d66e3d86cac6
 
 ---
 
@@ -44,4 +44,4 @@ Expected:
 - [ ] User can select floor number and confirm room number in indoor navigation.
 - [ ] User can see indoor route steps.
 
-Video: https://github.com/user-attachments/assets/183323ba-de7d-4f77-8de9-183e048f29e6
+Video: https://github.com/user-attachments/assets/39337368-5ae4-4f40-bd77-46414b3e5772
