@@ -65,8 +65,7 @@ Expected:
 - [ ] User can see indoor route steps when selecting a room.
 - [ ] User can click on **Accessible Route** and see an accessible route.
 
-Video: https://github.com/user-attachments/assets/39337368-5ae4-4f40-bd77-46414b3e5772  
-
+Video: https://github.com/user-attachments/assets/998c0ceb-ba01-44c0-a89b-b627c5573eea
 
 ---  
 
@@ -89,5 +88,5 @@ Expected:
 - [ ] User can select floor number and confirm room number in indoor navigation.
 - [ ] User can see indoor route steps.
 
-Video: https://github.com/user-attachments/assets/39337368-5ae4-4f40-bd77-46414b3e5772
+Video: https://github.com/user-attachments/assets/4d56e91b-cbae-4800-a001-33e8822af4c8
 
