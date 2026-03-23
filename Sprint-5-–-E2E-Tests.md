@@ -74,19 +74,25 @@ E2E Test — US‑4.4 View indoor points of interest
 Test file: mobile-app\e2e\indoor-poi.e2e.js
 
 Steps / Checks:
-1. Launch app
-2. Tap **Get Started** to open the map
-3. Set location in **H-811** (current location)
-4. Search for room **H-822** and select it
-5. Tap **Navigate here** to open indoor navigation
-6. Select **Floor 8** and confirm **H-811** if prompted
-7. Verify indoor route steps are shown
+1. Launch app.
+2. Tap Get Started to open the map.
+3. If the Classes calendar connection prompt appears, connect the calendar and close the modal.
+4. Wait until the campus map is visible.
+5. Tap the search input and search for H-822.
+6. Select the first search result to open indoor mode for H-822.
+7. Verify that indoor POI filter chips are displayed.
+8. If the room info card appears, close it.
+9. Tap the Washrooms filter.
+10. Tap the Elevators filter.
+11. Tap the Water fountains filter.
 
 Expected:
-- [ ] User can set their location at a specific room.
-- [ ] User can search, select specific room, and click on **Navigate here**.
-- [ ] User can select floor number and confirm room number in indoor navigation.
-- [ ] User can see indoor route steps.
+- [ ] App opens successfully and displays the campus map.
+- [ ] User can searching a room as it opens indoor mode.
+- [ ] Indoor POI filter chips are visible.
+- [ ] User can tap POI filters such as Washrooms, Elevators, and Water fountains.
+- [ ] Room details card for the selected room may appear and can be closed.
+
 
 Video: https://github.com/user-attachments/assets/4d56e91b-cbae-4800-a001-33e8822af4c8
 
