@@ -120,10 +120,36 @@ Expected:
 
 Video: https://github.com/user-attachments/assets/7821d807-9b62-4449-b290-6d960f4f0d8f
 
+---  
 
----
+E2E Test — US‑4.6 End-to-end navigation
 
-Video US-4.6:
-https://github.com/user-attachments/assets/5336387e-9acd-4141-a96d-f106dc22be11
+Test file: e2e/indoor-end-to-end.e2e.js
+
+Steps / Checks
+1. Launch the app and open the map.
+2. Ensure the **Classes** calendar is connected if prompted.
+3. Wait for the campus map to be visible.
+4. Search for **MB-S2.210** and select the first result.
+5. Verify the room info bubble appears.
+6. Tap **Navigate here**.
+7. Select **Floor 8** if prompted.
+8. Confirm your location by tapping **Yes** if the **Room Detected** prompt appears.
+9. Select **Walking** mode if available.
+10. Tap **Preview** to open the route preview.
+11. Go through all preview steps using **Next**.
+12. Finish or close the preview.
+
+Expected
+- [ ] App launches successfully and opens the map.
+- [ ] Classes calendar can be connected if required.
+- [ ] Searching for **MB-S2.210** opens the room details.
+- [ ] Tapping **Navigate here** starts the indoor navigation flow.
+- [ ] Floor selection and room confirmation are handled if prompted.
+- [ ] Walking mode can be selected if available.
+- [ ] Route preview opens successfully.
+- [ ] User can go through all preview steps and exit the preview.
+
+Video: https://github.com/user-attachments/assets/5336387e-9acd-4141-a96d-f106dc22be11
 
 
