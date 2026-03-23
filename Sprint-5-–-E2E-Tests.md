@@ -118,12 +118,10 @@ Expected:
 - [ ] User can view and see directions to go to destination from underground.
 
 
-Video: https://github.com/user-attachments/assets/4d56e91b-cbae-4800-a001-33e8822af4c8
+Video: https://github.com/user-attachments/assets/7821d807-9b62-4449-b290-6d960f4f0d8f
 
 
-
-
-
+---
 
 Video US-4.6:
 https://github.com/user-attachments/assets/5336387e-9acd-4141-a96d-f106dc22be11
