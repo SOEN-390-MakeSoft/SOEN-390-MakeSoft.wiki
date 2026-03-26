@@ -104,4 +104,5 @@
 - [[E2E Tool Comparison (Detox vs Maestro)]]
 - [[SonarQube Analysis]]
 - [[Indoor Mapping Guide]]
-- [MakeSoft Usability Testing PDF](https://github.com/user-attachments/files/26287642/MakeSoft_Usability_Testing.pdf)
+- [MakeSoft Usability Testing PDF]()
+- [MakeSoft_Usability_Testing_Guide.pdf](https://github.com/user-attachments/files/26287796/MakeSoft_Usability_Testing_Guide.pdf)
