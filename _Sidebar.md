@@ -69,7 +69,7 @@
 - [[Sprint 4 – Unit Testing]]
 - [[Sprint 4 – Test Code Coverage]]
 - [[Sprint 4 – E2E Tests]]
-- [[Usability Testing]]
+- [[Pilot Usability Testing]]
 
 ---
 
