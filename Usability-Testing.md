@@ -65,7 +65,7 @@ However, at this stage we needed runtime behavioral data from real app interacti
 
 ---
 
-### 4) Smartlook (Final Choice)
+### 4) Smartlook 
 
 **Pros**
 - Better compatibility with our Expo development build workflow.
@@ -79,17 +79,35 @@ However, at this stage we needed runtime behavioral data from real app interacti
 
 ---
 
-### Final Decision: Why We Chose Smartlook
+### Final Decision: Smartlook (Quantitative Data) + Google Forms (Qualitative Data)
 
-We selected **Smartlook** because it gave the best overall trade-off for Release 3:
+After investigating and comparing different options, we decided to use **Smartlook** for collecting quantitative usability data and **Google Forms** for collecting qualitative feedback.
 
-- It captures the **most important interactions** for our project (map navigation, taps, flow behavior).
-- It worked in our app-testing environment better than Clarity.
-- It supported runtime usability testing better than Maze for this phase.
-- It was available immediately, unlike UXCam which required approval wait time.
-- The **free plan** is enough for our planned round of **14 usability tests (14 users)**.
+We selected **Smartlook** because it offered the best overall trade-off for **Release 3**, for the following reasons:
+
+- It captures the **most important interactions** for our project, such as map navigation, taps, and user flow behavior.
+- It worked more reliably in our app-testing environment than **Microsoft Clarity**.
+- It was better suited for **runtime usability testing** at this stage than **Maze**, which is stronger for prototype-based testing.
+- It was available immediately, unlike **UXCam**, which required an approval waiting period.
+- Its **free plan** was sufficient for our planned round of **14 usability tests (14 users)**.
 
 Even with search-bar masking, Smartlook still provides enough actionable behavioral data for this release.
+
+To complement the quantitative data, we also included a **Google Form** that participants could access through a **QR code** included in the testing instructions shared with them. The purpose of this form was to collect **qualitative feedback** in order to better capture users’ feelings, thoughts, frustrations, and overall impressions while using the app.
+
+The Google Form included questions aimed at understanding:
+
+- how easy or difficult each task felt,
+- what participants found confusing,
+- what features felt intuitive,
+- what issues they encountered,
+- and what improvements they would suggest.
+
+This combination allowed us to collect both:
+- **quantitative behavioral data** from Smartlook, and
+- **qualitative user feedback** from Google Forms,
+
+which gave us a more complete understanding of the usability of our application during Release 3.
 
 ---
 
