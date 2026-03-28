@@ -29,6 +29,17 @@ https://www.figma.com/design/ZfUOrBCEXccy08jHc1ySlY/Concordia---Campus-Guide?nod
 
 <img alt="image" src="https://github.com/user-attachments/assets/090fa9d2-903b-4e31-9cf0-4ae4f2dd8f1e" />
 
+# Sprint 5
+
+<img  alt="image" src="https://github.com/user-attachments/assets/2ab5acba-a147-4949-94e8-598ac11e2ffb" />
+
+# Sprint 6
+
+<img  alt="image" src="https://github.com/user-attachments/assets/e50f4476-3559-445e-81ab-73fac5840b76" />
+
+## Colourblind mode 
+
+<img alt="image" src="https://github.com/user-attachments/assets/24c39810-2a72-4bde-b03b-bb732243f923" />
 
 
 Here is a link to our interactive Figma Prototype: https://www.figma.com/proto/ZfUOrBCEXccy08jHc1ySlY/Concordia---Campus-Guide?node-id=278-2408&p=f&t=VwkttvbMlAygZLpB-0&scaling=min-zoom&content-scaling=fixed&page-id=276%3A276&starting-point-node-id=278%3A2408
