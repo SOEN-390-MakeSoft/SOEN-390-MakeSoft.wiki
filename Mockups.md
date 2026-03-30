@@ -23,11 +23,11 @@ https://www.figma.com/design/ZfUOrBCEXccy08jHc1ySlY/Concordia---Campus-Guide?nod
 
 ## After PO Meeting
 
-<img alt="image" src="https://github.com/user-attachments/assets/5c10cd6a-5577-48f4-b423-6622288609a2" />
+<img alt="image" src="https://github.com/user-attachments/assets/3d53f0e0-46c3-46aa-9305-17100c597850" />
 
 ### Colourblind
 
-<img alt="image" src="https://github.com/user-attachments/assets/090fa9d2-903b-4e31-9cf0-4ae4f2dd8f1e" />
+<img  alt="image" src="https://github.com/user-attachments/assets/f5f641b5-399e-4a8a-8a35-b39999bd8b9f" />
 
 # Sprint 5
 
