@@ -33,6 +33,10 @@ https://www.figma.com/design/ZfUOrBCEXccy08jHc1ySlY/Concordia---Campus-Guide?nod
 
 <img  alt="image" src="https://github.com/user-attachments/assets/2ab5acba-a147-4949-94e8-598ac11e2ffb" />
 
+## Colourblind mode
+
+<img alt="image" src="https://github.com/user-attachments/assets/b01f7bbf-8cee-473e-ae19-d0ee1c9a7793" />
+
 # Sprint 6
 
 <img  alt="image" src="https://github.com/user-attachments/assets/e50f4476-3559-445e-81ab-73fac5840b76" />
