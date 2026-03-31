@@ -1,3 +1,51 @@
+# Release 3 Usability Testing Wiki
+
+## Table of Contents
+
+- [Overview of the Situation](#overview-of-the-situation)
+- [Usability Testing (Release 3)](#usability-testing-release-3)
+  - [Why We Revisited the Tool Choice](#why-we-revisited-the-tool-choice)
+  - [Tool Comparison](#tool-comparison)
+    - [1) Maze (Prototype Testing)](#1-maze-prototype-testing)
+    - [2) Microsoft Clarity](#2-microsoft-clarity)
+    - [3) UXCam](#3-uxcam)
+    - [4) Smartlook](#4-smartlook)
+  - [Final Decision: Smartlook (Quantitative Data) + Google Forms (Qualitative Data)](#final-decision-smartlook-quantitative-data--google-forms-qualitative-data)
+  - [Practical Impact for Release 3](#practical-impact-for-release-3)
+  - [Tool Links](#tool-links)
+  - [Experimentation](#experimentation)
+- [Usability Testing Analysis Report](#usability-testing-analysis-report)
+  - [1. Executive Summary](#1-executive-summary)
+  - [2. Methodology](#2-methodology)
+    - [2.1 Test Setup](#21-test-setup)
+    - [2.2 Data Sources](#22-data-sources)
+    - [2.3 How Metrics Are Calculated](#23-how-metrics-are-calculated)
+  - [3. Participant Overview](#3-participant-overview)
+  - [4. Tasks & Funnels Overview](#4-tasks--funnels-overview)
+  - [5. Quantitative Analysis](#5-quantitative-analysis)
+    - [5.1 Task Completion Rates](#51-task-completion-rates)
+    - [5.2 Funnel Drop-off Analysis](#52-funnel-drop-off-analysis)
+    - [5.3 Session Duration Analysis](#53-session-duration-analysis)
+    - [5.4 Per-User Performance Summary](#54-per-user-performance-summary)
+  - [6. User Behavior Analysis](#6-user-behavior-analysis)
+  - [7. Qualitative Feedback Analysis](#7-qualitative-feedback-analysis)
+    - [7.1 Most Confusing Tasks (Self-Reported)](#71-most-confusing-tasks-self-reported)
+    - [7.2 What Users Struggled With](#72-what-users-struggled-with)
+    - [7.3 Improvement Suggestions (Summary)](#73-improvement-suggestions-summary)
+  - [8. Key Findings](#8-key-findings)
+  - [9. User Stories](#9-user-stories)
+  - [10. Appendix: Behavioral Indicators](#10-appendix-behavioral-indicators)
+
+---
+
+## Overview of the Situation
+
+After the pilot usability testing feedback received by the teacher, it was signaled that the Maze tool we chose was not the most appropriate for this stage of usability testing, since it is more commonly used for early prototype testing. Even though Maze was eventually approved for the usability test, we decided to stay aligned with the initial feedback and go a step further in order to obtain more valuable and realistic results from the test.
+
+This document shows the new platform comparison that was conducted, the attempts made with different tools, and the final choice and combination selected for the test. In addition, it also includes the test results, the analysis, and the improvements identified based on the findings.
+
+---
+
 ## Usability Testing (Release 3)
 
 To prepare for full-scale usability testing in Release 3, we re-evaluated our tool choice based on one key requirement:  
@@ -131,3 +179,392 @@ Using Smartlook allows us to:
 
 - Clarity testing branch -> https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/tree/usability_testing_clarity
 - Smartlook testing branch -> https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/tree/smartlook-docs-update
+
+---
+
+# Usability Testing Analysis Report
+
+**Application:** Concordia Campus Navigation (React Native)  
+**Date:** March 27, 2026  
+**Participants:** 13  
+**Average Session Duration:** 11m 51s  
+**Platform:** Android (React Native / Expo)
+
+---
+
+## 1. Executive Summary
+
+Thirteen participants completed a moderated usability test of the Concordia Campus Navigation mobile application. Participants were asked to perform 10 sequential tasks covering core features across five epics: campus maps, outdoor navigation, Google Calendar integration, indoor navigation, and outdoor points of interest.
+
+**Key Findings:**
+- **Outdoor navigation tasks (walking directions, transport modes, shuttle) achieved near-perfect completion rates (100%)**, indicating the core navigation flow is solid.
+- **Outdoor POI search was the most problematic feature**, with only 23% completing the full search funnel and 38% never reaching outdoor POI directions at all.
+- **Indoor room navigation had high practical completion (92%)** but the formal route preview step was often skipped - users considered the task done once the path appeared on the indoor map.
+- **Calendar integration worked for most users (77-100%)** but the flow was non-obvious, with several users attempting to view their next class before connecting their calendar.
+- **Accessibility features were universally discovered** but frequently toggled on/off (3-6 times per user), suggesting confusion about whether the feature was active.
+- Session durations ranged from **7m 8s to 21m 43s**, with a median of **10m 28s**.
+
+---
+
+## 2. Methodology
+
+### 2.1 Test Setup
+
+Each participant was given a printed task guide with 10 scenario-based tasks to complete in sequence on an Android device running the Concordia Campus Navigation app. A prerequisite step (enabling color-blind mode) was included for participants who chose to test that feature. The simulated date/time was set to March 27 at 8:00 AM to ensure the calendar-based "next class" feature functioned consistently.  
+
+[📄 Download Task Guide](https://github.com/user-attachments/files/26391531/MakeSoft_Usability_Testing_Guide_Final_Version.pdf?raw=1)
+
+
+### 2.2 Data Sources
+
+| Source | Description |
+|--------|-------------|
+| **Smartlook Event Logs** (`1.txt` – `13.txt`) | Timestamped logs of every click and custom analytics event per user session. Custom events (prefixed `Custom`) are the task-specific events we instrumented; `Click` events capture raw taps; `URL` events indicate screen/activity changes. |
+| **Session Recordings** (`recordings.csv`) | Smartlook session metadata including session duration, device info, and recording URLs for video playback. |
+| **Post-Test Survey** (`form-responses.csv`) | Google Form responses collected immediately after each session, capturing demographics, color-blind mode usage, most confusing tasks, difficulties faced, and improvement suggestions. |
+
+### 2.3 How Metrics Are Calculated
+
+Smartlook records raw event logs - it does not provide pre-computed task completion rates or per-task durations. All metrics in this report are **derived from the event logs** as follows:
+
+| Metric | How It Is Calculated |
+|--------|---------------------|
+| **Funnel Completion Rate** | For each task, we defined an ordered sequence of custom events (a "funnel"). A user "completes" the funnel if all events in the sequence appear in their log in the correct order at any point during the session. Completion rate = users who completed / 13. |
+| **Step Drop-off Rate** | The percentage of users who triggered step N but did NOT trigger step N+1 afterward. |
+| **Practical Completion** | Whether the user achieved the task's real-world goal regardless of the exact funnel event sequence. For example, a user who found an indoor room by browsing instead of searching still practically completed "Find and navigate to an indoor room." |
+| **Session Duration** | Taken directly from `recordings.csv` `sessionDuration` field (in seconds), converted to minutes and seconds. |
+| **Confusing Task Frequency** | Count of how many participants selected each task as "most confusing" in the post-test survey. |
+| **Rage Clicks** | Detected automatically by Smartlook when a user taps the same area rapidly, indicating frustration. |
+
+---
+
+## 3. Participant Overview
+
+| UID | Role | Color-Blind Mode | Session Duration | Recording |
+|-----|------|-------------------|-----------------|-----------|
+| 1 | Student | No | 10m 28s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/3VvNH1BsZLNe1A5gHem8W/L_cNjtXC1ickubXDHan1C) |
+| 2 | Student | Yes | 10m 26s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/S9HEZ8LrQuSeg3h_xp9_y/kv1ZMBa7Pcz7y2gmhurpj) |
+| 3 | Student | No | 9m 54s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/FiUe-IZXDlNjOEMeWjfCA/4u-xSAVW1UcKXsjPVFNYa) |
+| 4 | Visitor | Yes | 9m 53s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/FiUe-IZXDlNjOEMeWjfCA/58y7AWfZhXKWjsnfln73M) |
+| 5 | Student | No | 11m 18s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/FiUe-IZXDlNjOEMeWjfCA/AyfCd6wwV0jG1ihPiYDDq) |
+| 6 | Student | No | 17m 20s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/3VvNH1BsZLNe1A5gHem8W/xvczNmFxg4XJe6Zc1JJtZ) |
+| 7 | Student | No | 11m 59s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/3VvNH1BsZLNe1A5gHem8W/4ij_xxGzQD_cLQUj0uJgg) |
+| 8 | Student | No | 14m 27s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/FiUe-IZXDlNjOEMeWjfCA/FEG_TxUd3eqf2bwOf291u) |
+| 9 | Student | No | 12m 30s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/YW9gW1GdMrrZ8km1iUdiz/8wBOKFLg_uvUE6FmcoSHa) |
+| 10 | Staff | No | 9m 23s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/FiUe-IZXDlNjOEMeWjfCA/6nFzv6arFaoMwud2lvjtb) |
+| 11 | Student | No | 21m 43s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/ebr9FEmCi1fhVVxjXGrEc/ZMplJRdAAV5VT0mkh1_lc) |
+| 12 | Student | No | 7m 8s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/OcxGioe0R4l0XZdCiMl_0/cs_5FAx_W8vJ5hIiy38gM) |
+| 13 | Student | Yes | 7m 38s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/l1yEQ9C2PFJGbZC1i6rdx/SFSll5wntKRgG_xA-c-vy) |
+
+**Demographics:** 11 Students (85%), 1 Staff (8%), 1 Visitor (8%), 1 Teacher (8% - note: Teacher is UID 12 per form self-identification). 3 participants (23%) enabled color-blind mode.
+
+---
+
+## 4. Tasks & Funnels Overview
+
+Each task corresponds to one Smartlook funnel. The funnel events are the custom analytics events that must fire in sequence for a task to be considered "completed" from a tracking perspective.
+
+| # | Task (Funnel) | Funnel Events |
+|---|---------------|---------------|
+| 1 | Start and orient yourself | `get_started_clicked` → `locate_me_clicked` |
+| 2 | Switch campuses and select a building | `campus_switched` → `building_selected` |
+| 3 | Get walking directions between two buildings | `building_selected` → `building_directions_tapped` → `navigation_opened` → `transport_mode_selected` → `route_preview_opened` |
+| 4 | Compare underground vs outdoor walking route | `navigation_opened` → `transport_mode_selected` → `walking_variant_selected` → `route_preview_opened` |
+| 5 | Cross-campus shuttle navigation | `navigation_opened` → `transport_mode_selected` → `route_preview_opened` |
+| 6 | Find and navigate to an indoor room | `indoor_room_searched` → `indoor_map_activated` → `indoor_room_selected` → `indoor_navigate_tapped` → `route_preview_opened` |
+| 7 | Find an accessible indoor route | `accessible_route_toggled` → `indoor_navigate_tapped` → `route_preview_opened` |
+| 8 | Find indoor points of interest | `indoor_poi_category_filtered` → `indoor_poi_tapped` |
+| 9 | Search for a nearby outdoor POI | `outdoor_poi_searched` → `outdoor_poi_selected` → `outdoor_poi_directions_tapped` |
+| 10 | Connect calendar and go to your next class | `calendar_modal_opened` → `calendar_connected` → `next_class_info_clicked` → `next_class_directions_tapped` → `next_class_go_tapped` |
+
+---
+
+## 5. Quantitative Analysis
+
+### 5.1 Task Completion Rates
+
+| # | Task (Funnel) | Funnel Completion | Practical Completion | Notes |
+|---|---------------|:-----------------:|:--------------------:|-------|
+| 1 | Start and orient yourself | **13/13 (100%)** | 13/13 (100%) | All users tapped "Get Started" and located themselves. |
+| 2 | Switch campuses and select a building | **5/13 (38%)** | 13/13 (100%) | `building_selected` only fires when tapping a building polygon for its info card. Most users interacted with buildings through other UI paths (e.g., direct directions), so the funnel under-counts. All 13 users successfully switched campuses and interacted with a building. |
+| 3 | Get walking directions between two buildings | **13/13 (100%)** | 13/13 (100%) | All users completed the full navigation flow from building selection through route preview. |
+| 4 | Compare underground vs outdoor walking route | **13/13 (100%)** | 13/13 (100%) | All users selected walking mode and explored underground/outdoor variants. |
+| 5 | Cross-campus shuttle navigation | **13/13 (100%)** | 13/13 (100%) | All users selected a transport mode and viewed a cross-campus route preview. |
+| 6 | Find and navigate to an indoor room | **6/13 (46%)** | 12/13 (92%) | 12 users searched for and navigated to an indoor room, but only 6 triggered `route_preview_opened` afterward - the rest saw the path on the indoor map and considered the task done. U3 found rooms by browsing instead of searching. |
+| 7 | Find an accessible indoor route | **3/13 (23%)** | 13/13 (100%) | All 13 users toggled the accessible route option. The strict funnel (toggle → navigate → route preview in that specific order) rarely matched because users toggled accessibility and navigated in separate task contexts. |
+| 8 | Find indoor points of interest | **11/13 (85%)** | 13/13 (100%) | U7 and U11 filtered POI categories but did not tap a specific POI after filtering. All 13 users interacted with indoor POIs in some form. |
+| 9 | Search for a nearby outdoor POI | **3/13 (23%)** | 8/13 (62%) | Only 7 users used the search bar for outdoor POIs; of those, only 3 completed the full search → select → directions flow. 5 additional users found outdoor POIs by browsing the map. 5 users never got outdoor POI directions at all. |
+| 10 | Connect calendar and go to your next class | **10/13 (77%)** | 13/13 (100%) | U3 and U4 had pre-connected calendars (skipping the `calendar_connected` event). U6 completed the goal but in a disorganized order. All 13 users ultimately reached `next_class_go_tapped`. |
+
+### 5.2 Funnel Drop-off Analysis
+
+#### Task 1 - Start and orient yourself (Funnel)
+
+| Step | Event | Users Reaching | Drop-off |
+|------|-------|:--------------:|:--------:|
+| 1 | `get_started_clicked` | 13 | - |
+| 2 | `locate_me_clicked` | 13 | 0% |
+
+No drop-off. All users completed onboarding and located themselves on the map.
+
+#### Task 2 - Switch campuses and select a building (Funnel)
+
+| Step | Event | Users Reaching | Drop-off |
+|------|-------|:--------------:|:--------:|
+| 1 | `campus_switched` | 13 | - |
+| 2 | `building_selected` | 5 | 62% |
+
+The 62% drop-off is a **tracking artifact**, not a usability failure. The `building_selected` event only fires when a user taps a building polygon to open the info card. Most users reached buildings through the search bar or other navigation flows that trigger `building_directions_tapped` directly. All 13 users successfully interacted with buildings after switching campuses.
+
+#### Task 6 - Find and navigate to an indoor room (Funnel)
+
+| Step | Event | Users Reaching | Drop-off |
+|------|-------|:--------------:|:--------:|
+| 1 | `indoor_room_searched` | 12 | 8% (U3 browsed) |
+| 2 | `indoor_map_activated` | 12 | 0% |
+| 3 | `indoor_room_selected` | 12 | 0% |
+| 4 | `indoor_navigate_tapped` | 12 | 0% |
+| 5 | `route_preview_opened` | 6 | **50%** |
+
+The 50% drop-off at the final step reveals a UX insight: after tapping "Navigate" on an indoor room, the path is drawn directly on the indoor map. Half the users considered the task complete at that point and did not proceed to open the formal route preview screen.
+
+#### Task 9 - Search for a nearby outdoor POI (Funnel)
+
+| Step | Event | Users Reaching | Drop-off |
+|------|-------|:--------------:|:--------:|
+| 1 | `outdoor_poi_searched` | 7 | **46% never searched** |
+| 2 | `outdoor_poi_selected` | 4 | 43% |
+| 3 | `outdoor_poi_directions_tapped` | 3 | 25% |
+
+This task had the **highest overall drop-off**. 6 users (46%) never used the search bar for outdoor POIs - some found POIs by browsing the map, others could not figure out the search. Of those who searched, many struggled with keyword matching (e.g., typing "restaurant nearby" instead of "restaurants").
+
+#### Task 10 - Connect calendar and go to your next class (Funnel)
+
+| Step | Event | Users Reaching | Drop-off |
+|------|-------|:--------------:|:--------:|
+| 1 | `calendar_modal_opened` | 13 | - |
+| 2 | `calendar_connected` | 11 | 15% (2 pre-connected) |
+| 3 | `next_class_info_clicked` | 11 | 0% |
+| 4 | `next_class_directions_tapped` | 11 | 0% |
+| 5 | `next_class_go_tapped` | 10 | 9% |
+
+The 15% drop at step 2 is because U3 and U4 had pre-connected calendars. U6 completed all steps but in a non-sequential order, causing the strict funnel to not register completion.
+
+### 5.3 Session Duration Analysis
+
+| Metric | Value |
+|--------|-------|
+| **Mean** | 11m 51s |
+| **Median** | 10m 28s |
+| **Shortest** | 7m 8s (U12) |
+| **Longest** | 21m 43s (U11) |
+| **Std. Deviation** | ~4m 5s |
+
+**Distribution:**
+
+| Duration Range | Users | UIDs |
+|---------------|:-----:|------|
+| Under 8m | 1 | U12 |
+| 8m – 10m | 3 | U13, U10, U4 |
+| 10m – 12m | 4 | U3, U2, U1, U5 |
+| 12m – 15m | 3 | U7, U9, U8 |
+| Over 15m | 2 | U6, U11 |
+
+Users who took significantly longer (U6: 17m 20s, U11: 21m 43s) exhibited extensive exploration behavior and struggled with multiple tasks. Users who finished fastest (U12: 7m 8s, U13: 7m 38s) followed a focused, efficient workflow.
+
+### 5.4 Per-User Performance Summary
+
+| UID | Role | CB | Session | T1 | T2 | T3 | T4 | T5 | T6 | T7 | T8 | T9 | T10 | Rage Clicks | Confusing Tasks (Self-Reported) |
+|-----|------|----|---------|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:---:|:-----------:|-------------------------------|
+| 1 | Student | No | 10m 28s | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0 | T3, T7 |
+| 2 | Student | Yes | 10m 26s | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 0 | T5 |
+| 3 | Student | No | 9m 54s | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | ~ | ~ | 0 | T6 |
+| 4 | Visitor | Yes | 9m 53s | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ~ | 0 | T2 |
+| 5 | Student | No | 11m 18s | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | 0 | T2, T10 |
+| 6 | Student | No | 17m 20s | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ~ | 0 | T2, T3, T6, T9, T10 |
+| 7 | Student | No | 11m 59s | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | ✓ | 0 | T9 |
+| 8 | Student | No | 14m 27s | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | 0 | T9 |
+| 9 | Student | No | 12m 30s | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | 0 | T3 |
+| 10 | Staff | No | 9m 23s | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ~ | ✓ | 1 | T3, T6 |
+| 11 | Student | No | 21m 43s | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✗ | ✓ | 0 | T9 |
+| 12 | Student | No | 7m 8s | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | 1 | T3 |
+| 13 | Student | Yes | 7m 38s | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✗ | ✓ | 1 | T10 |
+
+**Legend:** ✓ = Completed (goal achieved) | ~ = Partial (attempted but incomplete or used alternative path) | ✗ = Not completed
+
+**Completion totals (practical):**
+
+| Task | Completed (✓) | Partial (~) | Not Completed (✗) | Goal Achievement Rate |
+|------|:---------:|:------:|:--------------:|:-----:|
+| T1 - Start and orient | 13 | 0 | 0 | **100%** |
+| T2 - Switch campus & building | 13 | 0 | 0 | **100%** |
+| T3 - Walking directions | 13 | 0 | 0 | **100%** |
+| T4 - Underground vs outdoor | 13 | 0 | 0 | **100%** |
+| T5 - Shuttle navigation | 13 | 0 | 0 | **100%** |
+| T6 - Indoor room navigation | 11 | 2 | 0 | **85%** |
+| T7 - Accessible indoor route | 13 | 0 | 0 | **100%** |
+| T8 - Indoor POI | 11 | 2 | 0 | **85%** |
+| T9 - Outdoor POI | 3 | 5 | 5 | **62%** |
+| T10 - Calendar + next class | 11 | 2 | 0 | **85%** |
+
+---
+
+## 6. User Behavior Analysis
+
+This section summarizes each participant's session behavior based on their Smartlook event log. Observations focus on how users approached tasks, where they hesitated or explored, and any signs of frustration.
+
+### User 1 (Student, 10m 28s)
+Completed all 10 tasks. Started quickly (26s to orient). Showed careful exploration during walking directions - tried multiple walking variant switches (4+ times) before settling. During indoor navigation, explored many floors (7 floor changes) and toggled the accessible route 5 times, suggesting the toggle feedback was not clear. Outdoor POI search was efficient (search → select → directions in 16s). Calendar task was slightly out of order - tapped "Directions" before "Info" - but self-corrected.
+
+### User 2 (Student, 10m 26s, Color-Blind Mode)
+Efficient session with color-blind mode enabled from the start. Completed all tasks without restarts or rage clicks. Compared multiple walking variants. Indoor navigation included accessible route exploration with multiple toggles. Outdoor POI flow was well-executed. Calendar connection was smooth. Self-reported difficulty with the shuttle task (T5), noting confusion about the "cancel" prompt before shuttle activation.
+
+### User 3 (Student, 9m 54s)
+Very fast user - oriented in just 4s. Notably did NOT use the search bar for indoor rooms; instead browsed the indoor map, scrolled to the correct floor, and tapped rooms directly. This was efficient for this user but bypassed the search funnel. Similarly found outdoor POIs by browsing rather than searching. Calendar was pre-connected, so the connection step was skipped. Attempted to view next class info before opening the calendar modal, suggesting the expected flow was not intuitive.
+
+### User 4 (Visitor, 9m 53s, Color-Blind Mode)
+Non-Concordia visitor who self-reported difficulty identifying buildings. Navigated back to the welcome screen mid-task (get_started at 0:54), suggesting momentary disorientation. Good navigation flow once oriented. Indoor POI exploration was thorough (tapped 5 POIs across multiple categories). No outdoor POI search events - found POIs by browsing. Calendar was pre-connected. Toggled color-blind mode on and off during the session (8:11 and 8:44).
+
+### User 5 (Student, 11m 18s)
+Had a rough start - the app appeared unresponsive for the first 2 minutes, leading to 2 app restarts before productive testing began at ~2:15. Once restarted, completed tasks efficiently. Multiple color-blind toggles in quick succession (3 toggles in 18s). Struggled briefly with the campus switch task. Calendar flow required disconnecting and reconnecting. Self-reported T2 and T10 as confusing.
+
+### User 6 (Student, 17m 20s - Longest Session)
+This user had the most difficulty overall, self-reporting 5 of 10 tasks as confusing (T2, T3, T6, T9, T10). Spent significant time exploring - 8+ campus switches in the first few minutes. Walking variant comparison involved 4+ rapid variant switches without settling. Indoor room navigation included many extra steps. Outdoor POI: searched and selected a POI but never tapped directions - the only user to reach selection without completing directions. Calendar task was the most disorganized: opened modal, disconnected, reconnected, attempted next class in the wrong order, and repeated steps. Despite difficulties, eventually achieved most task goals.
+
+### User 7 (Student, 11m 59s)
+Fast start (30s to orient). Good overall navigation flow. Indoor room search and navigation completed efficiently. Spent considerable time filtering indoor POI categories (8:17–8:48, over 30s of continuous filtering) but **never tapped a POI after filtering**, indicating the filtered results may not have been clear or tappable. Outdoor POI search was successful (two search-select-directions cycles). Calendar required visiting the Google Calendar instructions page first, then completing the connection.
+
+### User 8 (Student, 14m 27s)
+Session was split by an unproductive first segment (0:00–7:10) filled with generic clicks and no custom events, followed by an app restart at 7:10 and productive testing from 7:11 onward. Effective testing time was approximately 7 minutes. After restart, completed tasks efficiently. Indoor navigation and POI exploration were smooth. No outdoor POI search - found directions by browsing. Calendar flow was straightforward.
+
+### User 9 (Student, 12m 30s)
+Thorough explorer - 6 campus switches in the first 3 minutes while getting oriented. Multiple building direction attempts before settling on a route. Indoor room navigation was successful with floor changes. Outdoor POI was the biggest struggle: searched 3 times but never selected or got directions, indicating the search results were confusing or unhelpful. Calendar was completed with minor repetition (connected twice).
+
+### User 10 (Staff, 9m 23s)
+Quick start (7s to orient). As a staff member, self-reported difficulty identifying buildings by their shapes on the map. Had a **rage click** at 5:20 during building/campus exploration - likely frustration finding the correct building. Indoor navigation was thorough with multiple room selections. Indoor POI completed. No outdoor POI search. Calendar completed efficiently. Toggled color-blind mode near the end of the session. Self-reported T3 and T6 as confusing.
+
+### User 11 (Student, 21m 43s - Second Longest)
+The longest session by a significant margin. Exhibited extensive exploration: 9+ campus switches in the first 2 minutes, 7+ indoor_map_activated events, and many building direction attempts across different buildings. Indoor room search happened early (3:09) but actual indoor navigation did not occur until 15:20 - a 12-minute gap filled with other exploration. Filtered indoor POI categories at 16:26 but **did not tap any POI**. Outdoor POI: searched twice (19:41, 19:45) but never selected or got directions. Calendar was completed successfully at the 20-minute mark. This user appeared to explore exhaustively before committing to actions.
+
+### User 12 (Student, 7m 8s - Fastest)
+Most efficient participant. Oriented in 19s. Completed walking directions, variants, shuttle, indoor room, accessible route, and indoor POI within the first 6 minutes. Had a **rage click** at 6:44 in the calendar area - brief frustration finding the next class button. Calendar was completed efficiently (6:14–6:54). Outdoor POI was the last task attempted (search at 7:05) but the session ended before completing it - the final event in the log.
+
+### User 13 (Student, 7m 38s, Color-Blind Mode)
+Second fastest. Enabled color-blind mode immediately (0:46). One of only 5 users who triggered `building_selected` (at 1:09), indicating they tapped a building polygon to view its info card - a complete funnel-2 flow. Efficient navigation. Multiple accessible route toggles (6 in 10s at 4:39–4:49) suggesting confusion about the toggle state. Had a **rage click** at 7:11 near the calendar/next class area. No outdoor POI events - this task was skipped entirely.
+
+---
+
+## 7. Qualitative Feedback Analysis
+
+### 7.1 Most Confusing Tasks (Self-Reported)
+
+| Task | # Users Who Found It Confusing | Percentage |
+|------|:-----:|:---------:|
+| T3 - Get walking directions | 5 | 38% |
+| T9 - Outdoor POI | 4 | 31% |
+| T6 - Indoor room navigation | 3 | 23% |
+| T10 - Calendar + next class | 3 | 23% |
+| T2 - Switch campus & building | 3 | 23% |
+| T7 - Accessible indoor route | 1 | 8% |
+
+### 7.2 What Users Struggled With
+
+From the open-ended survey responses, four common challenges stood out:
+
+**1. Finding buildings on the map (6 mentions)**  
+Users reported difficulty finding specific buildings because the map does not label most buildings. They had to guess and tap multiple buildings before finding the right one.  
+> *"It was hard to find the correct building when following the usability testing guide"* - U6  
+> *"I had to click on multiple buildings before finding the right one"* - U10  
+> *"I would find a way to make the buildings more visible on the map"* - U12
+
+**2. Unclear buttons and navigation flow (5 mentions)**  
+Several users found the app's buttons unclear, especially around the navigation start point selection, the indoor room discovery, and the next class feature.  
+> *"The application was not intuitive, some buttons are not very obvious"* - U5  
+> *"It was not clear which button I was supposed to click"* - U13  
+> *"It was hard to understand how to choose a starting position"* - U1
+
+**3. Outdoor POI search confusion (4 mentions)**  
+Users expected natural language search ("restaurant nearby") but the app required exact category keywords ("restaurants"). The distinction between searching via the search bar vs. browsing the map was also unclear.  
+> *"When I typed 'restaurant nearby' it did not give me the POI results I was expecting"* - U11  
+> *"I wasn't sure if that meant to enter in the search bar or by searching on the map"* - U7  
+> *"I was confusing if they were clickable or not"* - U8
+
+**4. Calendar and next class flow (3 mentions)**  
+The flow from calendar connection to viewing the next class and getting directions required multiple non-obvious steps. Users were unsure which button to press after seeing the class list.  
+> *"Once I clicked on the calendar connection, I could see the list of classes, but when I clicked on my next class, nothing happened"* - U13  
+> *"I didn't know I had to click on 'cancel' right before navigation"* - U2
+
+### 7.3 Improvement Suggestions (Summary)
+
+| Suggestion | Frequency |
+|------------|:---------:|
+| Add building labels/names on the map | 4 |
+| Make buttons and actions more intuitive | 3 |
+| Improve outdoor POI search (filters/checklist instead of keyword search) | 2 |
+| Add a quick-start guide or onboarding tutorial | 2 |
+| Improve indoor room visibility (contrast with building color) | 1 |
+| Fully adapt all UI elements for color-blind mode | 1 |
+
+---
+
+## 8. Key Findings
+
+### Finding 1: Core navigation is solid, but discovery is hard
+Tasks 1, 3, 4, and 5 all achieved 100% completion. Once users found the right building and opened the navigation flow, the direction-generation pipeline (transport mode selection, walking variant comparison, route preview, step-by-step directions) worked reliably. The difficulty lies in **getting to** the navigation flow - identifying and selecting the correct building on the map was the most commonly reported struggle.
+
+### Finding 2: Outdoor POI is the weakest feature
+Task 9 had the lowest completion rate across every metric: 23% funnel completion, 62% practical completion, and 31% self-reported confusion. The root causes are: (a) the search bar requires exact category keywords, (b) users expected natural-language or filter-based POI discovery, and (c) the POI markers on the map were not obviously interactive.
+
+### Finding 3: Indoor navigation works but the route preview step is unnecessary for most users
+92% of users successfully found and navigated to an indoor room, but only 46% opened the route preview screen afterward. The indoor map already showed the path, which most users found sufficient. The route preview adds an extra step that users don't feel they need for indoor navigation.
+
+### Finding 4: Accessible route toggle lacks clear feedback
+All 13 users found and toggled the accessible route option, proving excellent discoverability. However, the average user toggled it **3.5 times**, with some toggling up to 6 times in 10 seconds. This repeated toggling indicates users were unsure whether the feature was active or what changed visually when they toggled it.
+
+### Finding 5: Calendar-to-next-class flow needs stronger guidance
+While 100% of users ultimately reached the "Go" button for their next class, the path was often non-sequential. Multiple users tried to view next class info before connecting their calendar, attempted "Directions" before "Go", or needed to disconnect and reconnect their calendar. The 3 rage clicks in this area further confirm frustration.
+
+### Finding 6: Session length strongly correlates with difficulty
+The two longest sessions (U6: 17m 20s, U11: 21m 43s) came from users who self-reported the most confusion (5 and 1 confusing tasks respectively) and had the most exploration events (campus switches, building attempts, repeated indoor map activations). The two shortest sessions (U12: 7m 8s, U13: 7m 38s) came from users who followed a focused, sequential workflow.
+
+---
+
+## 9. User Stories
+
+The following four user stories represent the most impactful improvements identified through this analysis.
+
+### User Story 1: Add building labels or clearer building identification
+
+**As a** user trying to navigate on campus, **I want** buildings to be clearly labeled or easier to identify on the map **so that** I can quickly find the correct destination without randomly tapping multiple buildings.
+
+Finding buildings was the most frequently reported challenge in both the survey and the session analysis. Six users explicitly mentioned struggling to locate the correct building, and tasks involving building selection (especially T2 and T3) frequently involved repeated campus switching, map exploration, and trial-and-error tapping. Adding visible building labels, abbreviations, or a clearer selection/highlight state would make the navigation entry flow much easier.
+
+### User Story 2: Replace exact-keyword outdoor POI search with visible filter options
+
+**As a** user looking for nearby places, **I want** to choose POI categories from visible options instead of guessing the correct keyword **so that** I can find places like restaurants or cafes more easily.
+
+Outdoor POI (T9) had the lowest completion of any task: only 23% completed the full funnel and 38% of users never reached POI directions at all. The main problem is that the current search bar requires users to type exact category keywords (e.g., "restaurants"), but users naturally typed phrases like "restaurant nearby" and got no results. Many users did not even attempt the search and instead tried to find POIs by browsing the map. Replacing the keyword search with a toggle menu or checklist of supported categories (restaurants, cafes, pharmacies, etc.) would let users see what is available and select with a single tap.
+
+### User Story 3: Make it clear that zooming in reveals indoor details
+
+**As a** user exploring buildings, **I want** a visual indicator that I can zoom in to see room numbers and indoor details **so that** I do not miss this feature.
+
+Indoor room navigation (T6) had 92% practical completion, but several users struggled because they did not realize that room numbers and floor details only become visible when zooming into a building. U3 discovered this by accident and found rooms by browsing, while U10 noted they "only noticed labels on EV and Vanier Library." U11 spent over 12 minutes between first searching for a room and actually navigating to it. A tooltip, prompt, or subtle animation encouraging users to zoom in when they tap a building would help users discover the indoor map without confusion.
+
+### User Story 4: Add an onboarding guide to introduce app features
+
+**As a** first-time user, **I want** a brief walkthrough of the app's main features when I open it **so that** I understand how to use each functionality before starting.
+
+Several users showed signs of confusion in the first minutes of their session. U5 and U8 both had unproductive starts lasting over 2 minutes before restarting the app. U6, who had the longest session at 17m 20s, self-reported 5 out of 10 tasks as confusing. Multiple users attempted actions in the wrong order (e.g., checking next class before connecting the calendar) because they did not know the expected flow. A short "Get Started" setup screen, shown on first launch, that walks users through the key features (campus switching, navigation, indoor maps, calendar connection, POI search) would reduce initial confusion and help users complete tasks more efficiently from the beginning.
+
+---
+
+## 10. Appendix: Behavioral Indicators
+
+### Rage Clicks Detected
+
+| UID | Timestamp | Context |
+|-----|-----------|---------|
+| 10 | 5:20 | During campus/building exploration, frustrated finding the correct building |
+| 12 | 6:44 | In the calendar/next class area, frustrated finding the next class button |
+| 13 | 7:11 | In the calendar/next class area, similar frustration with next class flow |
