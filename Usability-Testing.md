@@ -242,19 +242,19 @@ Smartlook records raw event logs - it does not provide pre-computed task complet
 
 | UID | Role | Color-Blind Mode | Session Duration | Recording |
 |-----|------|-------------------|-----------------|-----------|
-| 1 | Student | No | 10m 28s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/3VvNH1BsZLNe1A5gHem8W/L_cNjtXC1ickubXDHan1C) |
-| 2 | Student | Yes | 10m 26s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/S9HEZ8LrQuSeg3h_xp9_y/kv1ZMBa7Pcz7y2gmhurpj) |
-| 3 | Student | No | 9m 54s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/FiUe-IZXDlNjOEMeWjfCA/4u-xSAVW1UcKXsjPVFNYa) |
-| 4 | Visitor | Yes | 9m 53s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/FiUe-IZXDlNjOEMeWjfCA/58y7AWfZhXKWjsnfln73M) |
-| 5 | Student | No | 11m 18s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/FiUe-IZXDlNjOEMeWjfCA/AyfCd6wwV0jG1ihPiYDDq) |
-| 6 | Student | No | 17m 20s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/3VvNH1BsZLNe1A5gHem8W/xvczNmFxg4XJe6Zc1JJtZ) |
-| 7 | Student | No | 11m 59s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/3VvNH1BsZLNe1A5gHem8W/4ij_xxGzQD_cLQUj0uJgg) |
-| 8 | Student | No | 14m 27s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/FiUe-IZXDlNjOEMeWjfCA/FEG_TxUd3eqf2bwOf291u) |
-| 9 | Student | No | 12m 30s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/YW9gW1GdMrrZ8km1iUdiz/8wBOKFLg_uvUE6FmcoSHa) |
-| 10 | Staff | No | 9m 23s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/FiUe-IZXDlNjOEMeWjfCA/6nFzv6arFaoMwud2lvjtb) |
-| 11 | Student | No | 21m 43s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/ebr9FEmCi1fhVVxjXGrEc/ZMplJRdAAV5VT0mkh1_lc) |
-| 12 | Student | No | 7m 8s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/OcxGioe0R4l0XZdCiMl_0/cs_5FAx_W8vJ5hIiy38gM) |
-| 13 | Student | Yes | 7m 38s | [View](https://app.smartlook.com/p4zgk08f3zi0da4suqpbsp01/recordings/player/l1yEQ9C2PFJGbZC1i6rdx/SFSll5wntKRgG_xA-c-vy) |
+| 1 | Student | No | 10m 28s | [View](https://app.smartlook.com/play/shared/d82841df83ec4c124f88ce9e7310f3e6a0413334?time=0) |
+| 2 | Student | Yes | 10m 26s | [View](https://app.smartlook.com/play/shared/bdbbb244d970b11c6b8ad9921932f193e70b4dec?time=0) |
+| 3 | Student | No | 9m 54s | [View](https://app.smartlook.com/play/shared/0a0ea54f6e1b035a0d6533c82ac3dc4006f982ac?time=0) |
+| 4 | Visitor | Yes | 9m 53s | [View](https://app.smartlook.com/play/shared/df51b16abf656cf728147992595d9ded50deef3e?time=0) |
+| 5 | Student | No | 11m 18s | [View](https://app.smartlook.com/play/shared/a6724545b968e3153c002c7f4169da7507d1b8e6?time=0) |
+| 6 | Student | No | 17m 20s | [View](https://app.smartlook.com/play/shared/db2b2087a646a4dc63b2a5240ada9516b35bec1d?time=0) |
+| 7 | Student | No | 11m 59s | [View](https://app.smartlook.com/play/shared/29fe899bf26ab2be7065dfac89607936528a9e1a?time=0) |
+| 8 | Student | No | 14m 27s | [View](https://app.smartlook.com/play/shared/48e58bccf1ccdbe49b986271b46ecbff2a325c9f?time=0) |
+| 9 | Student | No | 12m 30s | [View](https://app.smartlook.com/play/shared/22bd850dadb08d251285b2f621791436160c8be1?time=0) |
+| 10 | Staff | No | 9m 23s | [View](https://app.smartlook.com/play/shared/eda7b653450f720b6700717749f5e6b901484c16?time=0) |
+| 11 | Student | No | 21m 43s | [View](https://app.smartlook.com/play/shared/5efc203d9a5482efa9af956efeec18fb8a47be21?time=0) |
+| 12 | Student | No | 7m 8s | [View](https://app.smartlook.com/play/shared/000db92e3238bba396171de31e4a1eac21676675?time=0) |
+| 13 | Student | Yes | 7m 38s | [View](https://app.smartlook.com/play/shared/e9249a8b20f284e9f7be927db5349e4fcf35a853?time=0) |
 
 **Demographics:** 11 Students (85%), 1 Staff (8%), 1 Visitor (8%), 1 Teacher (8% - note: Teacher is UID 12 per form self-identification). 3 participants (23%) enabled color-blind mode.
 
