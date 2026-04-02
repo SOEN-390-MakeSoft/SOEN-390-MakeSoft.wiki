@@ -1,155 +1,195 @@
 # Frontend & External Service Technology Decisions
 
 ## React Native Maps (react-native-maps)
-**Purpose:** Used to render interactive maps inside the mobile app. Supports Google Maps visualization, drawing polygons (campus buildings), and adding markers (points of interest). **Alternatives Researched:** Mapbox, OpenStreetMap-based solutions. **Pros:** Widely used and considered an industry standard for mapping in React Native. Supports Google Maps rendering and typical map features (markers, overlays, polygons). Good cross-platform support for iOS and Android. Extensive documentation and community support. **Cons / Risks:** Requires platform-specific setup and configuration. Depends on Google Maps services → potential quota/cost issues and vendor dependency. Indoor navigation support may require additional custom logic (not "out of the box"). **Design Justification:** Chosen for its maturity, proven ability to support the required map interactions (buildings as shapes + POIs + integration with Google Maps), and team familiarity with the library.
+
+**Purpose:** Used to render interactive maps inside the mobile app. Supports Google Maps visualization, drawing polygons (campus buildings), and adding markers (points of interest).  
+**Alternatives Researched:** Mapbox, OpenStreetMap-based solutions.  
+**Pros:** Widely used and considered an industry standard for mapping in React Native. Supports Google Maps rendering and typical map features (markers, overlays, polygons). Good cross-platform support for iOS and Android. Extensive documentation and community support.  
+**Cons / Risks:** Requires platform-specific setup and configuration. Depends on Google Maps services → potential quota/cost issues and vendor dependency. Indoor navigation support may require additional custom logic (not “out of the box”).  
+**Design Justification:** Chosen for its maturity, proven ability to support the required map interactions and team familiarity.
+
+---
 
 ## React Navigation
-**Purpose:** Handles navigation between screens and app sections. Planned usage includes Stack Navigation (e.g., Map → Building Detail) and Bottom Tabs (e.g., Map / Schedule / Search). The `@react-navigation/native` package provides the core navigator, `@react-navigation/bottom-tabs` implements the tab bar UI, and `@react-navigation/elements` supplies shared primitive UI components (headers, back buttons) used across navigators. **Alternatives Researched:** React Native Navigation (Wix). **Pros:** Considered the "gold standard" for navigation in React Native apps. Supports common navigation patterns (stack, tabs) that match our app's UX needs. Large community and stable documentation. Easier to set up than native navigation solutions. **Cons / Risks:** Adds architecture complexity (navigation state, deep links, nested navigators). Requires consistent screen design patterns to avoid messy flows. **Design Justification:** Chosen because it cleanly supports the app's multi-screen flow and tab-based feature separation, improving maintainability as features grow. Its JavaScript-based approach makes it more accessible to the team.
+
+**Libraries Used:** `@react-navigation/native`, `@react-navigation/bottom-tabs`, `@react-navigation/elements`, `react-native-screens`, `react-native-safe-area-context`, `react-native-gesture-handler`  
+**Purpose:** Handles navigation between screens and app sections.  
+**Alternatives Researched:** React Native Navigation (Wix).  
+**Pros:** Industry standard. Supports complex navigation patterns. Strong ecosystem and documentation.  
+**Cons / Risks:** Adds architectural complexity (nested navigators, deep linking).  
+**Design Justification:** Chosen for flexibility, ecosystem maturity, and alignment with multi-screen architecture.
+
+---
 
 ## Axios
-**Purpose:** Performs REST API calls from the mobile app to the Java Spring Boot backend (controllers/endpoints). **Alternatives Researched:** Native fetch API, React Query. **Pros:** Reliable and widely used HTTP client. Cleaner API than raw fetch for JSON requests, headers, and error handling. Supports interceptors (useful later for auth tokens, logging, retry strategies). Better error handling and request/response transformation capabilities. **Cons / Risks:** Adds dependency when native fetch exists. Requires consistent error-handling patterns to avoid inconsistent user experience. **Design Justification:** Chosen for reliability, maintainability, and ease of use when integrating with a Spring Boot REST backend. Team familiarity with Axios also reduced development time.
+
+**Purpose:** Performs REST API calls from the mobile app to the backend.  
+**Alternatives Researched:** Native fetch API, React Query.  
+**Pros:** Cleaner API than fetch. Supports interceptors and better error handling.  
+**Cons / Risks:** Additional dependency.  
+**Design Justification:** Chosen for maintainability and ease of API integration.
+
+---
 
 ## Tamagui (UI Framework)
-**Purpose:** Used for reusable UI components and consistent styling across iOS and Android (e.g., separators and standardized UI elements). The `tamagui` package provides the core component and styling system; `@tamagui/config` provides the default theme/token configuration preset. **Alternatives Researched:** React Native Paper, NativeBase, styled-components. **Pros:** Helps maintain consistent design system across platforms. Speeds up UI development with reusable components. Encourages consistent spacing, typography, and layout patterns. Performance-optimized for React Native. **Cons / Risks:** Additional dependency and learning curve. Potential customization constraints depending on component limitations. **Design Justification:** Chosen to increase UI consistency and development speed, while keeping the front-end more maintainable. Its modern approach to styling aligned well with the team's goals.
+
+**Libraries Used:** `tamagui`, `@tamagui/config`  
+**Purpose:** Provides reusable UI components and consistent styling.  
+**Alternatives Researched:** React Native Paper, NativeBase.  
+**Pros:** High performance, design consistency, cross-platform styling.  
+**Cons / Risks:** Learning curve and abstraction overhead.  
+**Design Justification:** Improves UI consistency and development speed.
+
+---
 
 ## SVG Support (react-native-svg)
-**Purpose:** Used to display and manipulate SVG-based indoor floor plans. SVG layers can be accessed in React Native, enabling interactive indoor mapping. **Alternatives Researched:** Image-based floor plans, custom canvas rendering. **Pros:** Enables scalable, high-quality indoor maps (no pixelation like images). Layered SVGs allow structured rendering and potential interactivity. Matches indoor-direction feature goals. Vector format allows for dynamic styling and manipulation. **Cons / Risks:** Current floor plan SVGs contain room IDs rather than room numbers, which creates mapping ambiguity. Indoor routing logic is non-trivial; SVG rendering is only one part of the solution. Might require additional data source/mapping to link IDs → actual room numbers. **Design Justification:** Chosen because SVG is the most practical format for indoor map rendering and future interactive indoor navigation, even though room labeling remains a project risk.
 
-## React & React DOM (react, react-dom)
-**Purpose:** `react` is the core UI library providing the component model, hooks, and rendering lifecycle used throughout the entire frontend. `react-dom` provides the DOM-specific rendering target required by React Native Web (for web builds). Both are pinned at v19.1.0 to align with React Native 0.81.x. **Alternatives Researched:** No realistic alternative for a React Native project. **Pros:** Industry-standard declarative UI model. Large ecosystem, tooling, and community. Hooks API reduces boilerplate. Strong TypeScript support. **Cons / Risks:** Major version upgrades (e.g., React 18 → 19) can introduce breaking changes. Concurrent rendering features require careful async awareness. **Design Justification:** The foundational dependency of the entire frontend; no alternative is viable within the React Native stack.
-
-## React Native (react-native)
-**Purpose:** The core cross-platform mobile framework that bridges JavaScript/TypeScript logic to native iOS and Android UI components and device APIs. All other mobile-specific libraries in this project depend on it. **Alternatives Researched:** Flutter, Ionic/Capacitor, NativeScript. **Pros:** Single codebase for iOS and Android with near-native performance. Large ecosystem and corporate backing (Meta). Strong TypeScript support. Expo builds on top of React Native, making it the natural choice for this project. **Cons / Risks:** Native bridge can introduce performance overhead for highly animated UIs. Debugging native crashes requires platform tooling. Keeping up with major releases requires periodic migration effort. **Design Justification:** Chosen as the project's foundational mobile runtime because the entire team has React background and React Native is the most mature JavaScript-first mobile framework with the broadest ecosystem support.
-
-## React Native Gesture Handler (react-native-gesture-handler)
-**Purpose:** Provides a declarative gesture recognition system (swipe, pan, pinch, tap, long-press) backed by the native touch subsystem of each platform. It replaces React Native's built-in touch responder system for more fluid, jank-free gestures and is a required peer dependency of React Navigation and React Native Reanimated. **Alternatives Researched:** React Native's built-in PanResponder, react-native-touch-handler. **Pros:** Runs gesture logic on the native UI thread, preventing JS-thread bottlenecks. Required by React Navigation and Reanimated (integrated by default). Well-maintained and widely adopted. Declarative API is easier to reason about than PanResponder. **Cons / Risks:** Requires wrapping the app root in `<GestureHandlerRootView>`. Slight configuration overhead per platform. **Design Justification:** Chosen because it is a mandatory peer dependency of React Navigation and Reanimated, and its native-thread execution model ensures smooth gesture interactions across complex map and navigation flows.
-
-## React Native Reanimated (react-native-reanimated)
-**Purpose:** High-performance animation library that runs animations and gesture-driven transitions on the native UI thread rather than the JavaScript thread, eliminating frame drops during complex transitions. Used for smooth screen transitions, animated map elements, and fluid UI feedback. **Alternatives Researched:** React Native Animated (built-in), Moti. **Pros:** Native-thread execution eliminates JS-bridge bottlenecks for animations. Tight integration with Gesture Handler for gesture-driven animations. Worklet-based API enables complex animation logic without JS overhead. Essential for a polished UX in map/navigation contexts. **Cons / Risks:** Requires Babel plugin configuration (`babel-plugin-reanimated`). Worklet syntax has a learning curve. Debugging is harder than JS-based animation. **Design Justification:** Chosen because the app's map interactions and screen transitions demand smooth, responsive animations that the built-in Animated API cannot reliably deliver at high frame rates on lower-end devices.
-
-## React Native Worklets (react-native-worklets)
-**Purpose:** Provides the shared-value and worklet infrastructure that React Native Reanimated depends on for off-thread computation. Exposes the ability to run JavaScript functions ("worklets") synchronously on the UI thread without going through the JS bridge. **Alternatives Researched:** No direct alternative; it is a peer dependency of Reanimated v4+. **Pros:** Enables truly synchronous native-thread logic, unlocking the performance benefits of Reanimated v4. Low-level primitive that the team does not need to interact with directly. **Cons / Risks:** Adds a native module that must be linked and built. Version must be kept in lock-step with Reanimated. **Design Justification:** Included as a required peer dependency of `react-native-reanimated ~4.1.1`. Not evaluated independently; presence is dictated by the animation stack.
-
-## React Native Screens (react-native-screens)
-**Purpose:** Replaces React Native's JS-based screen container with native `UIViewController` (iOS) and `Fragment` (Android) implementations, significantly reducing memory usage and improving navigation performance, especially for large navigator stacks. Required by React Navigation. **Alternatives Researched:** React Native's default JS screen management (no alternative needed; this is a transparent optimization). **Pros:** Native memory management for screens (offscreen screens are fully released by the OS). Reduces the memory footprint of deeply nested navigators. Smooth native transitions (iOS swipe-back gesture, Android back animation). Automatically leveraged by React Navigation with minimal setup. **Cons / Risks:** Requires `enableScreens()` call at app root. Rare edge cases where native screen lifecycle differs from JS expectations. **Design Justification:** Chosen as a transparent performance improvement that is already the de-facto standard for React Navigation projects; its cost is near zero and the benefit is significant for navigation-heavy apps like ours.
-
-## React Native Safe Area Context (react-native-safe-area-context)
-**Purpose:** Provides access to device safe area insets (notch, home indicator, status bar, rounded corners) so that UI elements are never obscured by hardware cutouts or OS chrome. Used everywhere layouts need to account for screen edges. **Alternatives Researched:** React Native's built-in `SafeAreaView` (limited, no inset API). **Pros:** Exposes precise inset values via context, enabling precise layout calculations. Works correctly across notched iPhones, Android edge-to-edge displays, and tablets. Required peer dependency of React Navigation and Expo Router. Minimal bundle impact. **Cons / Risks:** Requires wrapping the app root in `<SafeAreaProvider>`. Inset values can be incorrect during splash screen transitions if not deferred. **Design Justification:** Chosen because it is a mandatory peer dependency of React Navigation and Expo Router, and correctly handling safe areas is a non-negotiable UX requirement on modern devices.
-
-## React Native Web (react-native-web)
-**Purpose:** Enables the React Native component tree to render in a standard web browser by mapping React Native primitives (`View`, `Text`, `Image`, etc.) to DOM elements. Used together with Expo's web target so the app can be previewed and tested in a browser. **Alternatives Researched:** Dedicated web codebase, Progressive Web App from scratch. **Pros:** Allows a single codebase to serve iOS, Android, and web with minimal platform-specific divergence. Supported natively by Expo's web build pipeline. Reduces duplicated code for web previews and potential future web deployment. **Cons / Risks:** Not all React Native APIs have web equivalents (e.g., some device APIs are no-ops). Visual fidelity may differ between mobile and web. Some third-party native libraries have no web fallback. **Design Justification:** Included because Expo's default web support depends on it, enabling the team to quickly test UI changes in a browser without launching an emulator. It future-proofs potential web deployment without requiring a parallel codebase.
-
-## Expo Router (expo-router)
-**Purpose:** File-system-based routing library built on top of React Navigation. Each file under the `app/` directory automatically becomes a navigable route, eliminating manual navigator configuration. It is the entry point of the application (`"main": "expo-router/entry"` in package.json). **Alternatives Researched:** Manual React Navigation configuration, React Native Navigation (Wix). **Pros:** Convention-over-configuration approach reduces boilerplate. Automatic deep-link generation from file paths. Layouts and nested routes are handled declaratively. Strong TypeScript route typing. First-class Expo integration. **Cons / Risks:** Less flexibility than manually configured navigators for unusual navigation flows. Opinionated file structure requires team alignment. Still relatively newer than hand-rolled React Navigation setups. **Design Justification:** Chosen to reduce navigation boilerplate and standardize routing conventions across the team. The file-based approach makes it immediately clear where each screen lives in the codebase, which is especially valuable during rapid feature development.
-
-## Expo Vector Icons (@expo/vector-icons)
-**Purpose:** Provides a wide collection of icon sets (Ionicons, FontAwesome, MaterialIcons, Feather, AntDesign, and more) as React Native components that render natively as fonts, with zero additional asset bundling overhead. Used throughout the app's UI for navigation icons, action buttons, and status indicators. **Alternatives Researched:** react-native-vector-icons, custom SVG icon sets. **Pros:** Pre-bundled with Expo; zero additional native setup. Supports 10+ popular icon libraries from a single import path. Tree-shakeable — only referenced icons are included. Consistent sizing and color API. **Cons / Risks:** Icon sets are bundled font files, slightly increasing app size. Less flexibility than custom SVG icons for brand-specific shapes. **Design Justification:** Chosen as the zero-configuration icon solution that integrates directly with Expo. Avoids the native linking overhead of `react-native-vector-icons` while covering all icon needs for the project's current UI scope.
-
-## Expo Location (expo-location)
-**Purpose:** Provides access to the device's GPS/location services, enabling features such as detecting which campus building the user is near, "locate me" map centering, and future turn-by-turn navigation. **Alternatives Researched:** React Native Geolocation Service, browser Geolocation API. **Pros:** Unified API for foreground and background location across iOS and Android. Handles permission requests and status checks. Works within the managed Expo workflow without ejection. Supports geocoding and reverse geocoding. **Cons / Risks:** Requires careful permission handling (foreground vs. background). Battery impact if location is polled too aggressively. iOS and Android have different permission models. **Design Justification:** Chosen because it provides a consistent, permission-aware location API within the Expo ecosystem, directly supporting the app's core use case of mapping campus navigation relative to the user's position.
-
-## Expo Auth Session (expo-auth-session)
-**Purpose:** Implements the OAuth 2.0 / OpenID Connect authorization code flow for authenticating users with external identity providers (e.g., Google, Concordia SSO). Handles redirect URIs, PKCE, token exchange, and secure storage of session tokens within the Expo managed workflow. **Alternatives Researched:** react-native-app-auth, manual OAuth implementation, Clerk. **Pros:** Native support for PKCE and the full OAuth 2.0 flow. Works seamlessly with `expo-crypto` (for PKCE challenge generation) and `expo-web-browser` (for the auth pop-up). No native module ejection required. Maintained by the Expo team. **Cons / Risks:** Redirect URI schemes must be carefully configured per platform. Token refresh logic needs to be implemented separately. Deep-link handling requires consistent scheme setup. **Design Justification:** Chosen to implement university/Google authentication within the Expo managed workflow without requiring native code changes. Its integration with other Expo modules (`expo-crypto`, `expo-web-browser`) keeps the authentication flow self-contained and well-supported.
-
-## Expo Crypto (expo-crypto)
-**Purpose:** Provides cryptographic primitives — specifically SHA-256/SHA-512 hashing and random byte generation — used by `expo-auth-session` to generate PKCE code verifiers and challenges during OAuth flows. **Alternatives Researched:** `crypto` Node.js module (unavailable in React Native), Web Crypto API (inconsistent RN support). **Pros:** Consistent cross-platform cryptographic API within the Expo ecosystem. Required dependency for PKCE-enabled OAuth flows via `expo-auth-session`. No native setup required. **Cons / Risks:** Limited to a subset of cryptographic operations; not a full crypto library. **Design Justification:** Included as a required peer dependency of `expo-auth-session` to support PKCE, which is the recommended secure OAuth flow for mobile clients that cannot keep a client secret.
-
-## Expo Secure Store (expo-secure-store)
-**Purpose:** Provides an encrypted key-value store backed by the device's hardware-level secure storage (iOS Keychain / Android Keystore). Used to persist authentication tokens, refresh tokens, and other sensitive user data between sessions. **Alternatives Researched:** AsyncStorage (unencrypted), MMKV, react-native-keychain. **Pros:** Hardware-backed encryption on supported devices. Unified API for iOS and Android secure storage. First-class Expo integration with no native linking required. **Cons / Risks:** Limited to string values; objects must be serialized. Storage is cleared when the app is uninstalled or the device is reset (expected behavior). Key size and value size limits apply. **Design Justification:** Chosen as the secure credential store for auth tokens because it leverages hardware-backed security without requiring ejection from the managed Expo workflow. Storing tokens in unencrypted AsyncStorage is a known security anti-pattern that this library avoids.
-
-## Expo Web Browser (expo-web-browser)
-**Purpose:** Opens an in-app browser overlay (SFSafariViewController on iOS, Chrome Custom Tabs on Android) for OAuth authorization pages and external links. Works in conjunction with `expo-auth-session` to handle the OAuth redirect flow without leaving the app. **Alternatives Researched:** React Native Linking (opens system browser), WebView. **Pros:** Uses the platform's native in-app browser, which shares cookies and credentials with the system browser, improving OAuth flow reliability. Does not leave the app context. Better UX than a full WebView for transient browsing (e.g., OAuth, privacy policy). **Cons / Risks:** Behavior differences between iOS and Android browsers. Cannot inject custom CSS or JavaScript. **Design Justification:** Chosen because in-app browser tabs are the recommended UX pattern for OAuth redirects on mobile, and this library is the Expo-native way to invoke them without additional native setup.
-
-## Expo Linking (expo-linking)
-**Purpose:** Handles universal links, deep links, and custom URL schemes, enabling the app to respond to incoming links (e.g., OAuth redirect URIs, push notification action URLs, share sheet entries) and to open external URLs programmatically. **Alternatives Researched:** React Native Linking (built-in), react-native-deep-link. **Pros:** Extends React Native's built-in Linking with Expo-specific URL construction helpers. Works with Expo Router's deep-link routing. Simplifies URL scheme registration via `app.json`. **Cons / Risks:** Requires consistent scheme and path configuration across platforms. Universal links (iOS) require an associated domain and AASA file. **Design Justification:** Included as the deep-link handler that complements Expo Router and `expo-auth-session`. Its Expo-integrated URL construction API avoids boilerplate when building redirect URIs for OAuth and in-app notification handling.
-
-## iCal.js (ical.js)
-**Purpose:** A JavaScript parser for the iCalendar (`.ics`) format, used to parse course schedule data from university calendar feeds. Enables the app to read, interpret, and display recurring academic events (lectures, tutorials) exported in standard calendar format. **Alternatives Researched:** node-ical, ical-js, manual regex parsing. **Pros:** Full RFC 5545 (iCalendar) compliance, including recurring event rules (RRULE). Pure JavaScript — no native dependencies. Actively maintained. Widely used in calendar-related JavaScript projects. **Cons / Risks:** Output object model requires familiarity to navigate correctly. Recurring event expansion must be manually triggered for complex RRULE patterns. **Design Justification:** Chosen because university schedule exports in `.ics` format are the most reliable and standardized data source for course timetables, and `ical.js` is the most capable pure-JS parser for handling recurring academic events accurately.
-
-## Expo Font (expo-font)
-**Purpose:** Enables loading and using custom web fonts (e.g., from Google Fonts or bundled asset files) in the React Native app, ensuring consistent typography across platforms. **Alternatives Researched:** @expo-google-fonts packages, react-native-vector-icons font loading, inline StyleSheet fontFamily. **Pros:** Simple async font-loading API with `useFonts` hook. Integrates with `expo-splash-screen` to prevent layout shifts before fonts are ready. Supports all standard font formats. **Cons / Risks:** Fonts must be loaded before first render to avoid fallback font flicker. Adds to initial load time if many fonts are loaded. **Design Justification:** Included to support consistent custom typography across iOS and Android without platform-specific font management. Works in tandem with `expo-splash-screen` to ensure fonts are ready before the UI is displayed.
-
-## Expo Splash Screen (expo-splash-screen)
-**Purpose:** Controls the native splash screen, keeping it visible until the app has finished loading required assets (fonts, images, data) and is ready to render the first screen. Prevents a flash of unstyled content on startup. **Alternatives Researched:** Manual native splash screen configuration, LottieFiles animated splash. **Pros:** Simple API (`preventAutoHideAsync` / `hideAsync`). Works in tandem with `expo-font` and other async loaders. No native configuration required in the managed workflow. **Cons / Risks:** If `hideAsync` is never called due to an error, the splash screen will never dismiss — requires careful error handling in the loading sequence. **Design Justification:** Chosen to ensure a polished first-run experience where the splash screen only disappears once all critical assets are loaded, eliminating layout flicker and perceived loading jank.
-
-## Expo Status Bar (expo-status-bar)
-**Purpose:** Provides a cross-platform API to control the device's status bar style (light/dark content, background color, visibility). Used to match the status bar appearance to each screen's background color or theme. **Alternatives Researched:** React Native's built-in `<StatusBar>` component. **Pros:** Behaves consistently across iOS and Android with a declarative API. Integrates with Expo's managed workflow theme settings. **Cons / Risks:** Minor behavioral differences remain between platforms (e.g., Android translucent status bar requires edge-to-edge flag). **Design Justification:** Chosen over the built-in React Native `StatusBar` because it aligns with Expo's configuration system and correctly handles edge-to-edge display on modern Android devices without extra setup.
-
-## Expo Constants (expo-constants)
-**Purpose:** Exposes app configuration values from `app.json`/`app.config.js` (app name, version, build number, extra environment variables) and device information (device name, OS version, session ID) at runtime. **Alternatives Researched:** `react-native-device-info`, manual environment variable injection. **Pros:** Zero configuration; values are automatically populated from the Expo manifest. Useful for conditional logic based on app version, environment, or device. Available in the managed workflow without ejection. **Cons / Risks:** Only exposes values from the Expo manifest, not arbitrary system constants. **Design Justification:** Included as the standard way to access environment-specific configuration (e.g., API base URLs injected via `app.config.js` `extra` field) without requiring a separate device-info library.
-
-## Expo Haptics (expo-haptics)
-**Purpose:** Provides haptic feedback (light/medium/heavy impact, notification feedback, selection feedback) on supported iOS and Android devices. Used to give tactile confirmation for key user actions (e.g., selecting a route, confirming a building selection). **Alternatives Researched:** React Native Vibration (built-in, limited), react-native-haptic-feedback. **Pros:** Supports the full range of iOS taptic engine feedback types. Degrades gracefully on devices without haptic support. Zero native setup in the Expo managed workflow. **Cons / Risks:** iOS provides richer haptic types than Android; Android implementation is limited to vibration patterns. Must be used sparingly to avoid a distracting experience. **Design Justification:** Chosen to enhance the tactile quality of key interactions without native configuration. The iOS taptic engine integration gives the app a polished feel that aligns with platform conventions.
-
-## Expo Image (expo-image)
-**Purpose:** A performant, cached image component that replaces React Native's built-in `<Image>` for displaying remote and local images. Supports progressive loading, blur hash placeholders, disk and memory caching, and WebP/AVIF formats. **Alternatives Researched:** React Native's built-in `<Image>`, `react-native-fast-image`. **Pros:** Built-in caching reduces repeated network fetches. Blur hash placeholders eliminate blank image slots during loading. Better performance than the built-in component. Maintained by Expo with full managed workflow support. **Cons / Risks:** Slightly different API from the built-in `<Image>`, requiring adaptation for existing code. Larger bundle contribution than the built-in component. **Design Justification:** Chosen to improve image loading performance and perceived quality throughout the app (e.g., building thumbnails, POI images) without requiring a native module like `react-native-fast-image`.
-
-## Expo Intent Launcher (expo-intent-launcher)
-**Purpose:** Allows the app to open specific Android system settings screens (e.g., location permissions, app settings) directly via Android Intents. Used when the user needs to be directed to grant permissions that have been denied or restricted. **Alternatives Researched:** React Native Linking to settings URL, direct `Settings.openURL`. **Pros:** Enables precise navigation to specific settings panels on Android rather than the generic settings app. Improves the UX for permission recovery flows. **Cons / Risks:** Android-only; iOS uses `Linking.openURL('app-settings:')` for the same purpose. **Design Justification:** Included to support the permission recovery flow when users deny location access. Directing users to the exact settings panel significantly reduces friction compared to a generic "go to settings" instruction.
-
-## Expo Symbols (expo-symbols)
-**Purpose:** Provides access to Apple SF Symbols on iOS as React Native components, enabling the use of Apple's native iconography system with variable weight, scale, and color for a platform-native look and feel. **Alternatives Researched:** @expo/vector-icons (cross-platform icon fonts), custom SVG icons. **Pros:** Native rendering of SF Symbols leverages iOS's built-in vector symbol system. Consistent with iOS platform conventions. Supports all SF Symbol rendering modes (monochrome, hierarchical, palette, multicolor). **Cons / Risks:** iOS only; Android fallback must be handled separately or via @expo/vector-icons. Requires iOS 13+ (SF Symbols 1) or iOS 15+ for advanced rendering modes. **Design Justification:** Included to deliver platform-native iconography on iOS where SF Symbols are the expected standard, while `@expo/vector-icons` covers the cross-platform icon baseline. This combination ensures platform-appropriate UI on both iOS and Android.
-
-## Expo System UI (expo-system-ui)
-**Purpose:** Allows setting the background color of the system root view (the area behind the navigation bar and status bar) and controlling the Android navigation bar appearance. Prevents unstyled flickers during app startup and ensures theming is consistent edge-to-edge. **Alternatives Researched:** Manual native color configuration in `styles.xml` / `Info.plist`, React Native's `<StatusBar>`. **Pros:** Declarative API through `app.json` `androidNavigationBar` and `backgroundColor` settings. Eliminates white flash during startup on Android. Integrates with Expo's theme system. **Cons / Risks:** Behavior is platform-specific; iOS and Android require different approaches under the hood. **Design Justification:** Chosen to ensure a polished, themed startup experience across both platforms without manually editing native project files, which would require ejecting from the managed workflow.
-
-## TypeScript (typescript)
-**Purpose:** TypeScript is the statically typed superset of JavaScript used for the entire React Native frontend codebase. It adds compile-time type checking, enabling IDE autocompletion, safer refactoring, and earlier detection of type-related bugs before they reach production. **Alternatives Researched:** Plain JavaScript with JSDoc, Flow. **Pros:** Industry standard for large-scale JavaScript/TypeScript projects. Excellent React and React Native support. Strong IDE tooling (autocompletion, inline error reporting). Reduces runtime type errors. Integrates with ESLint, Prettier, and Babel. Improves code readability and maintainability in a team environment. **Cons / Risks:** Requires type annotations which add initial development overhead. Complex generic types can become difficult to maintain. Requires Babel or `tsc` compilation step. **Design Justification:** Chosen to improve code quality, safety, and developer experience across the team. In a multi-developer capstone project, TypeScript's type system acts as self-documenting code and catches integration bugs between components and API types early in development.
-
-## Babel Preset Expo (babel-preset-expo)
-**Purpose:** The Babel configuration preset provided by Expo that extends `babel-preset-react-native` with additional transforms needed for the Expo ecosystem: JSX support, TypeScript transpilation, Expo Router file-based routing transforms, and Reanimated/Worklets worklet transform. **Alternatives Researched:** `babel-preset-react-native` (bare), `@babel/preset-typescript` (manual). **Pros:** Single preset that covers all Expo-specific Babel needs. Automatically includes the Reanimated Babel plugin. Kept in sync with each Expo SDK release. Eliminates manual Babel configuration for TypeScript, JSX, and Expo-specific syntax. **Cons / Risks:** Tightly coupled to Expo's release cycle — cannot easily mix with arbitrary Babel configurations. Opaque transformations may be harder to debug. **Design Justification:** Chosen as the mandatory Babel preset for the Expo managed workflow. It ensures compatibility between TypeScript, JSX, Expo Router, and Reanimated without requiring manual Babel plugin management.
-
-## Prettier (prettier)
-**Purpose:** An opinionated code formatter that enforces a consistent code style (indentation, line length, quote style, trailing commas) automatically across JavaScript, TypeScript, JSX, JSON, CSS, and Markdown files in the project. Integrated into the pre-commit hook via `lint-staged`. **Alternatives Researched:** ESLint formatting rules, EditorConfig, Biome. **Pros:** Zero-configuration "opinionated" formatting eliminates style debates. IDE integration formats on save. Automatically enforced on every commit via Husky + lint-staged. Supports all file types in the project. **Cons / Risks:** Can conflict with ESLint formatting rules if not properly configured (requires `eslint-config-prettier`). Initial adoption in an existing codebase can produce large diffs. **Design Justification:** Chosen to eliminate code style inconsistencies in pull requests and allow developers to focus on logic rather than formatting. The integration with Husky ensures formatting standards are enforced before code reaches the repository.
-
-## Husky (husky)
-**Purpose:** Manages Git hooks (pre-commit, commit-msg, pre-push) in the repository. Used to automatically run `lint-staged` before each commit, ensuring that only correctly formatted and lint-passing code is committed. **Alternatives Researched:** Manual `.git/hooks` scripts, lefthook, pre-commit (Python). **Pros:** Zero-boilerplate Git hook management via npm. Works cross-platform (Unix/Windows). Integrates seamlessly with lint-staged. Prevents bad code from entering the repository without CI intervention. **Cons / Risks:** Hooks can be bypassed with `--no-verify`. Initial setup requires `husky install` (automated via the `prepare` script). **Design Justification:** Chosen to automate code quality enforcement at the commit boundary, ensuring that Prettier formatting and ESLint checks run consistently for every developer without relying on individual discipline or CI-only feedback loops.
-
-## lint-staged
-**Purpose:** Runs specified commands (Prettier formatting, ESLint checks) only on the Git-staged files in a commit rather than the entire codebase. Works in conjunction with Husky's pre-commit hook to keep pre-commit checks fast regardless of project size. **Alternatives Researched:** Running Prettier/ESLint on the full codebase in a pre-commit hook, nano-staged. **Pros:** Dramatically reduces pre-commit hook execution time by limiting linting/formatting to changed files only. Integrates trivially with Husky and Prettier. Configurable per file type. **Cons / Risks:** Only checks staged files — unstaged changes are not validated. Incremental approach could theoretically miss whole-codebase issues. **Design Justification:** Chosen to keep pre-commit hooks acceptably fast as the codebase grows. Running Prettier and ESLint across the entire project on every commit would create unacceptably slow commits; `lint-staged` solves this by scoping checks to only the files being committed.
-
-## dotenv-cli (dotenv-cli)
-**Purpose:** A command-line tool that injects environment variables from `.env` files into any shell command. Used in npm scripts to pass environment-specific configuration (e.g., API keys, backend URLs) into Detox build and test commands without hardcoding secrets in scripts. **Alternatives Researched:** `cross-env`, shell-level `export`, Expo's built-in `.env` support. **Pros:** Simple `dotenv -e .env.local -- <command>` syntax works across Unix and Windows. Supports multiple `.env` file targets. Integrates with any npm script without code changes. **Cons / Risks:** `.env` files must be excluded from version control to avoid secret leakage. Does not replace a proper secrets management solution for production. **Design Justification:** Chosen to securely inject environment-specific configuration (Detox build targets, backend URLs) into CI and local scripts without hardcoding values, following the twelve-factor app configuration pattern.
-
-## eslint-plugin-sonarjs (eslint-plugin-sonarjs)
-**Purpose:** An ESLint plugin that adds SonarJS static analysis rules for detecting bugs and code smells specific to JavaScript/TypeScript — such as cognitive complexity, duplicated strings, no-all-duplicated-branches, and no-identical-functions — directly in the developer's IDE and CI pipeline. **Alternatives Researched:** Full SonarQube server scan only, CodeClimate, custom ESLint rules. **Pros:** Brings a meaningful subset of SonarQube's JavaScript rules into the ESLint workflow, providing immediate IDE feedback without a server. Complements the full SonarQube analysis for deeper code quality enforcement. Reduces cognitive complexity in functions by flagging violations early. **Cons / Risks:** Some SonarQube rules are not available as ESLint rules (e.g., security hotspots, test coverage gates). May require fine-tuning severity levels to avoid false positives. **Design Justification:** Chosen to extend the ESLint pipeline with SonarJS-quality checks at development time, bridging the gap between real-time IDE feedback (ESLint) and the deeper analysis provided by the SonarQube server. Together, they form a two-layer code quality enforcement strategy.
-
-## jest-expo
-**Purpose:** The official Jest preset for Expo projects, pre-configuring module name mappers, transform settings, and mocks for Expo modules (fonts, assets, `expo-constants`, `expo-linking`, etc.) to enable Jest to run in a Node.js environment without native dependencies. **Alternatives Researched:** Manual Jest configuration for React Native, `react-native` Jest preset. **Pros:** Eliminates hours of manual Jest configuration for Expo projects. Pre-mocks all core Expo modules consistently. Kept in sync with each Expo SDK release. Supports multi-platform test environments (iOS, Android, web) via the `projects` config. **Cons / Risks:** Must be kept version-locked with the Expo SDK to avoid preset/module mismatches. Hides some Jest configuration that may need to be overridden for edge cases. **Design Justification:** Chosen as the mandatory Jest integration layer for the Expo workflow. Configuring Jest manually for Expo's module resolution and asset transforms is complex and fragile; `jest-expo` solves this as a first-party preset that is always compatible with the installed SDK version.
+**Purpose:** Used to render and manipulate indoor floor plans.  
+**Alternatives Researched:** Static images, canvas rendering.  
+**Pros:** Scalable, interactive, high-quality rendering.  
+**Cons / Risks:** Requires mapping logic for rooms.  
+**Design Justification:** Best fit for indoor navigation visualization.
 
 ---
 
-# External APIs
+## Expo Ecosystem Modules
 
-## Google Maps API (Visualization)
-**Purpose:** Used for map visualization and supporting map-related features through Google services. **Alternatives Researched:** Mapbox, OpenStreetMap, Apple Maps. **Pros:** Reliable, accurate, and widely supported mapping platform. Strong ecosystem and tooling support. Familiar to most users. Comprehensive geographic data. **Cons / Risks:** API usage limits and possible costs. Dependency on third-party service availability and terms. **Design Justification:** Chosen due to reliability, accuracy, and alignment with outdoor map requirements. The free tier covers development and expected usage levels.
+**Libraries Used:**  
+`expo`, `expo-router`, `expo-auth-session`, `expo-constants`, `expo-crypto`, `expo-font`, `expo-haptics`, `expo-image`, `expo-intent-launcher`, `expo-linking`, `expo-location`, `expo-secure-store`, `expo-splash-screen`, `expo-status-bar`, `expo-system-ui`, `expo-web-browser`, `expo-symbols`  
 
----
-
-# Backend Technology Decisions
-
-## Spring Boot
-**Purpose:** Backend framework for REST APIs serving building data and business logic. **Alternatives Researched:** Node.js/Express, Django, .NET Core. **Pros:** Mature Java ecosystem. Dependency injection. Spring Data JPA integration. Team familiarity. **Cons / Risks:** Heavier footprint. Longer build times. **Design Justification:** Chosen for maturity, Java expertise, and scalable REST support.
-
-## PostgreSQL
-**Purpose:** Relational database for buildings and rooms. **Alternatives Researched:** MySQL, MongoDB, SQLite. **Pros:** Open-source, geospatial support, ACID compliance. **Cons / Risks:** Requires proper configuration. Steeper learning curve. **Design Justification:** Chosen for reliability and future geospatial needs.
-
-## JUnit & Mockito
-**Purpose:** Backend unit testing. **Alternatives Researched:** TestNG, Spock. **Pros:** Industry standard. Spring Boot integration. Powerful mocking. **Cons / Risks:** Verbose mocks. Coverage discipline required. **Design Justification:** Chosen due to tooling maturity and team familiarity.
-
-## Jest & React Native Testing Library
-**Purpose:** Frontend unit/component testing. `jest` is the test runner and assertion framework; `@testing-library/react-native` provides component-level render utilities; `@testing-library/jest-native` extends Jest's `expect` with additional DOM/component matchers (e.g., `toBeVisible`, `toHaveTextContent`). **Alternatives Researched:** Mocha, Jasmine, Enzyme. **Pros:** Default RN framework. Fast execution. Snapshot support. `@testing-library/jest-native` matchers align with Testing Library's accessibility-first philosophy. **Cons / Risks:** Native mocking complexity. Async setup. **Design Justification:** Chosen as React Native standard with strong community support.
-
-## Detox
-**Purpose:** End-to-end testing. **Alternatives Researched:** Maestro, Appium. **Pros:** Built for React Native. Grey-box testing. Emulator/device support. **Cons / Risks:** Setup complexity. Potential flakiness. **Design Justification:** Chosen for superior RN integration and mature tooling.
-
-## SonarQube
-**Purpose:** Static code analysis. **Alternatives Researched:** ESLint only, CodeClimate, Checkmarx. **Pros:** Bug/vulnerability detection. Java + JS support. Free community edition. **Cons / Risks:** Separate server setup. Initial configuration. **Design Justification:** Chosen to enforce code quality across frontend and backend.
-
-## Expo
-**Purpose:** Expo is the foundational development platform and toolchain for building the React Native mobile application. It provides a managed workflow with pre-configured native modules, simplifies the build process, and enables rapid development and testing across iOS, Android, and web platforms. **Alternatives Researched:** React Native CLI (bare workflow), Ignite CLI. **Pros:** Significantly reduces native configuration complexity and setup time. Provides a comprehensive suite of pre-built, well-maintained native modules (camera, fonts, constants, haptics, etc.). Enables development without requiring Xcode or Android Studio for most workflows. Over-the-air (OTA) updates capability for faster iteration. Built-in development tools (Expo Go app for testing, Dev Client). Simplified build process with EAS (Expo Application Services). Strong documentation and active community support. Web support out-of-the-box via React Native Web integration. Consistent API across platforms. **Cons / Risks:** Less control over native code compared to bare React Native. Larger initial app bundle size due to included Expo modules. Dependency on Expo's release cycle for React Native version updates. Some third-party native libraries may require custom dev clients or ejection. Potential vendor lock-in, though ejection to bare workflow is possible. **Design Justification:** Chosen to accelerate development velocity and reduce the complexity of managing native iOS and Android configurations. The managed workflow allows the team to focus on feature development rather than native tooling. Expo's comprehensive module ecosystem (vector icons, fonts, haptics, image optimization, linking, splash screens, etc.) provides production-ready functionality that would otherwise require significant integration effort. The ability to test on physical devices via Expo Go without builds, combined with TypeScript support and hot reloading, makes it ideal for rapid prototyping and iteration in an academic capstone environment.
+**Purpose:** Provides native APIs and development tooling for cross-platform mobile development.  
+**Alternatives Researched:** Bare React Native CLI.  
+**Pros:** Rapid development, minimal native setup, rich API ecosystem (location, auth, storage, UI).  
+**Cons / Risks:** Limited low-level control, dependency on Expo ecosystem.  
+**Design Justification:** Chosen to maximize development speed and reduce native complexity.
 
 ---
 
-## ESLint (with eslint-config-expo)
-**Purpose:** JavaScript and TypeScript linting tool used to enforce code quality standards, catch potential bugs, and maintain consistent coding style across the frontend codebase. **Alternatives Researched:** JSHint, StandardJS, Biome. **Pros:** Industry standard for JavaScript/TypeScript linting. Highly configurable with extensive rule sets. Integrates seamlessly with TypeScript and React Native. Expo's configuration preset provides sensible defaults for React Native development. Catches common errors and anti-patterns during development. Enforces consistent code style across team members. IDE integration provides real-time feedback. Can auto-fix many issues automatically. Supports custom rules for project-specific requirements. **Cons / Risks:** Can be overly strict or noisy without proper configuration. May slow down development if rules are too restrictive. Requires team consensus on rule configuration. Some rules may conflict with prettier or other formatting tools. Can produce false positives that need to be explicitly ignored. **Design Justification:** Chosen as the standard linting solution for the React Native frontend to maintain code quality and consistency, particularly important in a team environment. The `eslint-config-expo` preset provides React Native-specific rules that are already optimized for Expo projects, reducing configuration overhead. ESLint catches common JavaScript/TypeScript errors early in development, reducing bugs and improving code review efficiency. Its wide adoption means team members are likely already familiar with it, and it integrates well with the existing TypeScript and Expo development workflow. While SonarQube provides broader static analysis, ESLint serves as the first line of defense with immediate IDE feedback.
+## Expo Router
+
+**Purpose:** File-based routing system built on top of Expo.  
+**Alternatives Researched:** Traditional React Navigation setup.  
+**Pros:** Simplifies navigation structure using file-based routing. Reduces boilerplate.  
+**Cons / Risks:** Less explicit control compared to manual navigation setup.  
+**Design Justification:** Improves developer experience and consistency in navigation structure.
+
+---
+
+## React Native Reanimated & Worklets
+
+**Libraries Used:** `react-native-reanimated`, `react-native-worklets`  
+**Purpose:** Enables smooth animations and gesture-driven UI interactions.  
+**Alternatives Researched:** Animated API.  
+**Pros:** High-performance animations using native thread execution.  
+**Cons / Risks:** Complex setup and debugging.  
+**Design Justification:** Required for performant UI interactions.
+
+---
+
+## React Native Web
+
+**Library Used:** `react-native-web`  
+**Purpose:** Enables running the app in web environments.  
+**Alternatives Researched:** Separate web app.  
+**Pros:** Code reuse across mobile and web.  
+**Cons / Risks:** Platform inconsistencies.  
+**Design Justification:** Allows cross-platform support with minimal duplication.
+
+---
+
+## Vector Icons (@expo/vector-icons)
+
+**Purpose:** Provides a wide set of customizable icons for UI components.  
+**Alternatives Researched:** Custom SVG icons.  
+**Pros:** Easy to use, large icon library, consistent UI integration.  
+**Cons / Risks:** Slight increase in bundle size.  
+**Design Justification:** Speeds up UI development and ensures visual consistency.
+
+---
+
+## iCal Parsing (ical.js)
+
+**Purpose:** Parses calendar data (ICS format) for class schedule integration.  
+**Alternatives Researched:** Manual parsing.  
+**Pros:** Lightweight and purpose-built.  
+**Cons / Risks:** Limited to ICS format.  
+**Design Justification:** Supports Google Calendar integration for the “Next Class” feature.
+
+---
+
+## Authentication & Web Browser Integration
+
+**Libraries Used:** `expo-auth-session`, `expo-web-browser`  
+**Purpose:** Handles OAuth authentication (Google Sign-In).  
+**Alternatives Researched:** Firebase Auth.  
+**Pros:** Secure, easy integration with Expo.  
+**Cons / Risks:** Dependency on external providers.  
+**Design Justification:** Enables seamless Google authentication.
+
+---
+
+## Location Services (expo-location)
+
+**Purpose:** Retrieves user GPS location for navigation features.  
+**Alternatives Researched:** Native APIs.  
+**Pros:** Simple API, cross-platform support.  
+**Cons / Risks:** Requires permission handling.  
+**Design Justification:** Core requirement for navigation and POI features.
+
+---
+
+## Secure Storage (expo-secure-store)
+
+**Purpose:** Stores sensitive data securely on device.  
+**Alternatives Researched:** AsyncStorage.  
+**Pros:** Encrypted storage.  
+**Cons / Risks:** Slight performance overhead.  
+**Design Justification:** Required for secure authentication handling.
+
+---
+
+## Gesture Handling (react-native-gesture-handler)
+
+**Purpose:** Enables advanced gesture interactions.  
+**Alternatives Researched:** Default touch handling.  
+**Pros:** Better performance and flexibility.  
+**Cons / Risks:** Setup complexity.  
+**Design Justification:** Necessary for interactive UI and navigation gestures.
+
+---
+
+## Testing Libraries (Frontend)
+
+**Libraries Used:**  
+`jest`, `jest-expo`, `@testing-library/react-native`, `@testing-library/jest-native`  
+
+**Purpose:** Unit and component testing.  
+**Alternatives Researched:** Mocha, Jasmine.  
+**Pros:** Fast, widely used, strong ecosystem.  
+**Cons / Risks:** Requires mocking native modules.  
+**Design Justification:** Standard testing setup for React Native.
+
+---
+
+## Development Tooling
+
+### TypeScript
+**Purpose:** Static typing for JavaScript.  
+**Pros:** Improved maintainability and error detection.  
+**Design Justification:** Essential for large-scale development.
+
+### Prettier
+**Purpose:** Code formatting.  
+**Pros:** Consistent code style.
+
+### Husky + lint-staged
+**Purpose:** Git hooks for enforcing code quality before commits.  
+**Pros:** Prevents bad code from entering repository.
+
+### dotenv-cli
+**Purpose:** Environment variable management.  
+**Pros:** Simplifies configuration.
+
+### ESLint + eslint-plugin-sonarjs
+**Purpose:** Code linting and static analysis.  
+**Pros:** Detects bugs and enforces best practices.
