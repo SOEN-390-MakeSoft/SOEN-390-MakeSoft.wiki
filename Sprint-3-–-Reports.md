@@ -1,11 +1,28 @@
+# Table of Contents
+
+1. [Defect Tracking Report – Sprint 3](#defect-tracking-report--sprint-3)  
+   1.1 [Overview](#overview)  
+   1.2 [Sprint 3 Closed Bugs](#sprint-3-closed-bugs)  
+   1.3 [Defect Summary & Analysis](#defect-summary--analysis)  
+
+2. [Sprint 3 – Refactoring Report](#sprint-3--refactoring-report)  
+   2.1 [Refactoring Summary Table](#refactoring-summary-table)  
+
+
 # Defect Tracking Report – Sprint 3
 
+## Overview
+
 This report summarizes all defects identified and resolved during Sprint 3. Bugs were tracked using GitHub Issues and labeled with `bug`. Only issues associated with the **Sprint 3 milestone** are included. A review of the milestone shows **8 closed bug issues (BUG-10 through BUG-17)**, all marked as completed.
+
+## Sprint 3 Closed Bugs
 
 All Sprint 3 bug reports can be accessed using the following GitHub query link:
 
 🔗 **Sprint 3 Closed Bugs**  
 https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues?q=label%3Abug%20milestone%3A%22Sprint%203%22
+
+## Defect Summary & Analysis
 
 During Sprint 3, defects primarily related to **navigation and routing UI behavior**, **map interaction consistency**, and **state synchronization**. The resolved bugs include issues such as trip information not updating after route input changes (BUG-10), destination autofill behavior (BUG-11), header overlap blocking the campus toggle (BUG-12), an iOS building-selection TypeError (BUG-13), a non-scrollable directions panel covering the map (BUG-14), a stale pin marker after using directions (BUG-15), incorrect destination availability for Loyola buildings (BUG-16), and a frontend terminal runtime/startup error (BUG-17).
 
@@ -14,6 +31,8 @@ Most defects appeared during **feature integration, UI testing, and application 
 ---
 
 # Sprint 3 – Refactoring Report
+
+## Refactoring Summary Table
 
 | # | Issue | Refactoring Type | Commit | Reason |
 |---|------|------------------|--------|--------|
