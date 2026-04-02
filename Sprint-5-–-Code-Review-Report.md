@@ -56,6 +56,3 @@ Below are the **top 5 pull requests** in `SOEN-390-MakeSoft/SOEN-390-MakeSoft` f
 - **Routing preference:** Verifying that the hook actually prefers the tunnel over the outdoor route when applicable (e.g., Hall to EV).
 **How it was resolved:**
 - Expanded the parser tests to cover line strings and corridors. System-level indoor navigation tests were updated to enforce tunnel routing logic. Merged after the CI pipeline passed the newly added assertions.
-
-## Team involvement confirmation
-Across these PRs, reviews and approvals include **multiple distinct team members** (e.g., DaniK1001, Anthony4044, Lemonada10, ammarranko, markantoun0, menaboulus, MassPaol, RyanCheung03, leonlolleonlol, Reuven01), satisfying the requirement that the team participates in code reviews (not just a single reviewer).
