@@ -55,7 +55,7 @@
 ## Expo Ecosystem Modules
 
 **Libraries Used:**  
-`expo`, `expo-router`, `expo-auth-session`, `expo-constants`, `expo-crypto`, `expo-font`, `expo-haptics`, `expo-image`, `expo-intent-launcher`, `expo-linking`, `expo-location`, `expo-secure-store`, `expo-splash-screen`, `expo-status-bar`, `expo-system-ui`, `expo-web-browser`, `expo-symbols`  
+`expo`, `expo-router`, `expo-auth-session`, `expo-constants`, `expo-font`, `expo-haptics`, `expo-image`, `expo-intent-launcher`, `expo-linking`, `expo-location`, `expo-secure-store`, `expo-splash-screen`, `expo-status-bar`, `expo-system-ui`, `expo-web-browser`, `expo-symbols`  
 
 **Purpose:** Provides native APIs and development tooling for cross-platform mobile development.  
 **Alternatives Researched:** Bare React Native CLI.  
