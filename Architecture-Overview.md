@@ -44,7 +44,7 @@ This approach directly supports the course’s emphasis on iterative improvement
 ### Suitability for a Course Project
 Finally, the layered architecture is well known for its **simplicity, clarity, and low implementation cost**, making it particularly suitable for an academic project. The inclusion of a dedicated infrastructure and repository layer further improves modularity while keeping the design understandable and manageable within the scope of a university project.
 
----
+--- 
 
 
 <img width="771" height="1151" alt="Package diagram drawio" src="https://github.com/user-attachments/assets/2e9dc1c7-c31c-4982-8739-9685be6f5294" />
