@@ -79,6 +79,8 @@
 ### Sprint 5
 - [[Sprint 5 – Summary]]
 - [[Sprint 5 – Reports]]
+- [[Sprint 5 – Bug report]]
+- [[Sprint 5 – Refactoring report]]
 - [[Sprint 5 – Retrospective]]
 - [[Sprint 5 – Unit Testing]]
 - [[Sprint 5 – Test Code Coverage]]
