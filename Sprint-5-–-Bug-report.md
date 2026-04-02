@@ -32,6 +32,6 @@ During Sprint 5, defects primarily focused on **final feature integration**, **e
   - Restored correct API host ports after an incorrect configuration caused the mobile app to fail connecting to the backend ([#282](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/282)).
 
 ### Impact & Discovery
-Most defects were discovered during **system testing, usability testing, and final validation phases**, where multiple features (e.g., indoor navigation, POIs, and routing) interacted simultaneously. This stage revealed integration-related issues that were not apparent during earlier isolated feature development. 
+Most defects were discovered and reported during **Pull Request (PR) reviews, system testing, and final validation phases**, where multiple features (e.g., indoor navigation, POIs, and routing) interacted simultaneously. This stage revealed integration-related issues that were not apparent during earlier isolated feature development. 
 
 All issues were tracked using GitHub with milestone and label metadata, ensuring full traceability from identification to resolution. The systematic handling of these defects contributed significantly to improving overall application reliability and readiness for final delivery.
