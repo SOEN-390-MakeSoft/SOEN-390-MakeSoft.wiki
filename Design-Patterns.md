@@ -176,23 +176,23 @@ Without Strategy, the planner would likely become a large if/else block that is 
 
 ### 3. Which files serve which role in the pattern
 Core contract and orchestrator:
-- mobile-app/services/navigation/strategies/ModeRouteStrategy.ts: Strategy interface and shared execution context.
-- mobile-app/services/navigation/RoutePlanner.ts: Context/orchestrator that runs strategies and resolves preferred walking variant.
+- [mobile-app/services/navigation/strategies/ModeRouteStrategy.ts](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/services/navigation/strategies/ModeRouteStrategy.ts): Strategy interface and shared execution context.
+- [mobile-app/services/navigation/RoutePlanner.ts](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/services/navigation/RoutePlanner.ts): Context/orchestrator that runs strategies and resolves preferred walking variant.
 
 Concrete strategy implementations:
-- mobile-app/services/navigation/strategies/DrivingRouteStrategy.ts: Concrete strategy for driving.
-- mobile-app/services/navigation/strategies/OutdoorWalkingRouteStrategy.ts: Concrete strategy for outdoor walking.
-- mobile-app/services/navigation/strategies/TunnelWalkingRouteStrategy.ts: Concrete strategy for tunnel walking.
+- [mobile-app/services/navigation/strategies/DrivingRouteStrategy.ts](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/services/navigation/strategies/DrivingRouteStrategy.ts): Concrete strategy for driving.
+- [mobile-app/services/navigation/strategies/OutdoorWalkingRouteStrategy.ts](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/services/navigation/strategies/OutdoorWalkingRouteStrategy.ts): Concrete strategy for outdoor walking.
+- [mobile-app/services/navigation/strategies/TunnelWalkingRouteStrategy.ts](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/services/navigation/strategies/TunnelWalkingRouteStrategy.ts): Concrete strategy for tunnel walking.
 
 Client/composition:
-- mobile-app/hooks/useNavigationBetweenBuildings.ts: Instantiates RoutePlanner with the strategy set and uses it in feature flow.
+- [mobile-app/hooks/useNavigationBetweenBuildings.ts](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/hooks/useNavigationBetweenBuildings.ts): Instantiates RoutePlanner with the strategy set and uses it in feature flow.
 
 Related Strategy usage (shuttle):
-- mobile-app/services/navigation/strategies/ShuttleStrategy.ts: Shuttle strategy interface.
-- mobile-app/services/navigation/strategies/ShuttleRouteStrategy.ts: Default shuttle strategy implementation.
+- [mobile-app/services/navigation/strategies/ShuttleStrategy.ts](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/services/navigation/strategies/ShuttleStrategy.ts): Shuttle strategy interface.
+- [mobile-app/services/navigation/strategies/ShuttleRouteStrategy.ts](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/services/navigation/strategies/ShuttleRouteStrategy.ts): Default shuttle strategy implementation.
 
 Verification and behavior tests:
-- mobile-app/__tests__/RoutePlanner.strategy.test.ts: Validates orchestration, failure handling, duplicate-key guard, and fallback behavior.
+- [mobile-app/__tests__/RoutePlanner.strategy.test.ts](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/__tests__/RoutePlanner.strategy.test.ts): Validates orchestration, failure handling, duplicate-key guard, and fallback behavior.
 
 ---
 
@@ -221,20 +221,20 @@ Without the pattern, IndoorMapOverlay would need direct new calls and renderer w
 
 ### 3. Which files serve which role in the pattern
 Factory contract and implementation:
-- mobile-app/components/indoor/renderers/FeatureRenderer.ts: Product interface (FeatureRenderer) and shared params contract.
-- mobile-app/components/indoor/renderers/FeatureRendererFactory.ts: Factory class and creator registry API.
+- [mobile-app/components/indoor/renderers/FeatureRenderer.ts](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/components/indoor/renderers/FeatureRenderer.ts): Product interface (FeatureRenderer) and shared params contract.
+- [mobile-app/components/indoor/renderers/FeatureRendererFactory.ts](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/components/indoor/renderers/FeatureRendererFactory.ts): Factory class and creator registry API.
 
 Factory configuration and default product set:
-- mobile-app/components/indoor/renderers/defaultIndoorFeatureRenderers.ts: Registers concrete creators and exposes default creation order.
+- [mobile-app/components/indoor/renderers/defaultIndoorFeatureRenderers.ts](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/components/indoor/renderers/defaultIndoorFeatureRenderers.ts): Registers concrete creators and exposes default creation order.
 
 Client/composition:
-- mobile-app/components/indoor/IndoorMapOverlay.tsx: Requests default renderers and delegates rendering to each renderer instance.
+- [mobile-app/components/indoor/IndoorMapOverlay.tsx](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/components/indoor/IndoorMapOverlay.tsx): Requests default renderers and delegates rendering to each renderer instance.
 
 Concrete products created by factory:
-- mobile-app/components/indoor/renderers/RoomFeatureRenderer.tsx: Room renderer.
-- mobile-app/components/indoor/renderers/StairsFeatureRenderer.tsx: Stairs renderer.
-- mobile-app/components/indoor/renderers/VerticalTransportFeatureRenderer.tsx: Elevator/escalator renderer.
-- mobile-app/components/indoor/renderers/PoiFeatureRenderer.tsx: POI renderer.
+- [mobile-app/components/indoor/renderers/RoomFeatureRenderer.tsx](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/components/indoor/renderers/RoomFeatureRenderer.tsx): Room renderer.
+- [mobile-app/components/indoor/renderers/StairsFeatureRenderer.tsx](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/components/indoor/renderers/StairsFeatureRenderer.tsx): Stairs renderer.
+- [mobile-app/components/indoor/renderers/VerticalTransportFeatureRenderer.tsx](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/components/indoor/renderers/VerticalTransportFeatureRenderer.tsx): Elevator/escalator renderer.
+- [mobile-app/components/indoor/renderers/PoiFeatureRenderer.tsx](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/components/indoor/renderers/PoiFeatureRenderer.tsx): POI renderer.
 
 Verification and behavior tests:
-- mobile-app/__tests__/FeatureRendererFactory.test.ts: Confirms ordered creation and expected error on missing registration.
+- [mobile-app/__tests__/FeatureRendererFactory.test.ts](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/__tests__/FeatureRendererFactory.test.ts): Confirms ordered creation and expected error on missing registration.
