@@ -21,7 +21,7 @@
 
 ## Axios
 
-**Purpose:** Performs REST API calls from the mobile app to the backend.  
+**Purpose:** Performs REST API calls from the mobile app to the backend and external services (e.g., Google APIs).  
 **Pros:** Cleaner API than fetch. Supports interceptors and better error handling.  
 **Cons / Risks:** Additional dependency.  
 **Design Justification:** Chosen for maintainability and ease of API integration.
@@ -50,10 +50,10 @@
 ## Expo Ecosystem Modules
 
 **Libraries Used:**  
-`expo`, `expo-router`, `expo-auth-session`, `expo-constants`, `expo-font`, `expo-haptics`, `expo-image`, `expo-intent-launcher`, `expo-linking`, `expo-location`, `expo-secure-store`, `expo-splash-screen`, `expo-status-bar`, `expo-system-ui`, `expo-web-browser`, `expo-symbols`  
+`expo`, `expo-router`, `expo-constants`, `expo-font`, `expo-haptics`, `expo-image`, `expo-intent-launcher`, `expo-linking`, `expo-location`, `expo-secure-store`, `expo-splash-screen`, `expo-status-bar`, `expo-system-ui`, `expo-web-browser`, `expo-symbols`  
 
 **Purpose:** Provides native APIs and development tooling for cross-platform mobile development.  
-**Pros:** Rapid development, minimal native setup, rich API ecosystem (location, auth, storage, UI).  
+**Pros:** Rapid development, minimal native setup, rich API ecosystem (location, storage, UI).  
 **Cons / Risks:** Limited low-level control, dependency on Expo ecosystem.  
 **Design Justification:** Chosen to maximize development speed and reduce native complexity.
 
@@ -102,17 +102,7 @@
 **Purpose:** Parses calendar data (ICS format) for class schedule integration.  
 **Pros:** Lightweight and purpose-built.  
 **Cons / Risks:** Limited to ICS format.  
-**Design Justification:** Supports Google Calendar integration for the “Next Class” feature.
-
----
-
-## Authentication & Web Browser Integration
-
-**Libraries Used:** `expo-auth-session`, `expo-web-browser`  
-**Purpose:** Handles OAuth authentication (Google Sign-In).  
-**Pros:** Secure, easy integration with Expo.  
-**Cons / Risks:** Dependency on external providers.  
-**Design Justification:** Enables seamless Google authentication.
+**Design Justification:** Supports schedule parsing features within the app.
 
 ---
 
@@ -130,7 +120,7 @@
 **Purpose:** Stores sensitive data securely on device.  
 **Pros:** Encrypted storage.  
 **Cons / Risks:** Slight performance overhead.  
-**Design Justification:** Required for secure authentication handling.
+**Design Justification:** Used for safely storing application data when needed.
 
 ---
 
@@ -182,12 +172,24 @@
 
 # External APIs
 
-## Google Maps Platform
+## Google Maps Platform APIs
 
-**Purpose:** Used to support map-related features including rendering maps, displaying markers, and enabling geographic interactions within the app.  
-**Pros:** Highly reliable and widely adopted mapping platform. Provides accurate geographic data and integrates well with React Native. Strong ecosystem and documentation.  
-**Cons / Risks:** Usage limits and potential costs depending on API usage. Dependency on a third-party service.  
-**Design Justification:** Chosen for its accuracy, reliability, and seamless integration with mobile mapping requirements.
+**Purpose:** Provides mapping, routing, and place discovery capabilities used throughout the application.  
+
+**APIs Used:**
+- **Maps SDK / Map Rendering (via `react-native-maps`)** → Displays the interactive map and building overlays  
+- **Directions API / Routes API** → Generates routes between locations (including cross-campus navigation)  
+- **Places API** → Retrieves nearby points of interest (restaurants, cafes, etc.)  
+- **Geocoding API** → Converts coordinates to readable addresses and vice versa  
+
+**Pros:**  
+Highly accurate geographic data. Industry-standard platform. Strong documentation and ecosystem. Supports all required map, routing, and POI features in one unified platform.  
+
+**Cons / Risks:**  
+Usage quotas and potential costs. Dependency on external service availability. Requires API key management.  
+
+**Design Justification:**  
+Chosen as a complete and reliable solution for all mapping, routing, and POI needs. It allows seamless integration of outdoor navigation, POI discovery, and coordinate-based features within a single ecosystem.
 
 ---
 
@@ -197,15 +199,6 @@
 **Pros:** Structured access to events, reliable synchronization, and strong documentation.  
 **Cons / Risks:** Requires user permissions and depends on Google service availability.  
 **Design Justification:** Enables automatic extraction of class schedules for navigation features.
-
----
-
-## Google OAuth (Authentication)
-
-**Purpose:** Handles user authentication with Google accounts and allows secure access to Google services.  
-**Pros:** Secure and industry-standard authentication mechanism.  
-**Cons / Risks:** Requires token management and dependency on Google auth flow.  
-**Design Justification:** Enables secure user authentication and integration with Google Calendar.
 
 ---
 
