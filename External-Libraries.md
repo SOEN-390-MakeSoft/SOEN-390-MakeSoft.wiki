@@ -145,6 +145,15 @@
 
 ---
 
+## Detox (End-to-End Testing)
+
+**Purpose:** End-to-end (E2E) testing framework used to simulate real user interactions and validate complete application flows on emulators and devices.  
+**Pros:** Specifically designed for React Native. Supports gray-box testing, allowing deeper integration with the app. Enables automated testing of full user journeys (e.g., navigation, routing, feature flows).  
+**Cons / Risks:** Setup complexity and potential flakiness in tests. Requires emulator/device configuration.  
+**Design Justification:** Chosen to ensure reliability of critical user flows by testing the application end-to-end, beyond unit and component testing.
+
+---
+
 ## Development Tooling
 
 ### TypeScript
@@ -189,7 +198,7 @@ Highly accurate geographic data. Industry-standard platform. Strong documentatio
 Usage quotas and potential costs. Dependency on external service availability. Requires API key management.  
 
 **Design Justification:**  
-Chosen as a complete and reliable solution for all mapping, routing, and POI needs. It allows seamless integration of outdoor navigation, POI discovery, and coordinate-based features within a single ecosystem.
+Chosen as a complete and reliable solution for all mapping, routing, and POI needs.
 
 ---
 
