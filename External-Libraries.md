@@ -177,3 +177,70 @@
 ### ESLint + eslint-plugin-sonarjs
 **Purpose:** Code linting and static analysis.  
 **Pros:** Detects bugs and enforces best practices.
+
+---
+
+# External APIs
+
+## Google Maps Platform
+
+**Purpose:** Used to support map-related features including rendering maps, displaying markers, and enabling geographic interactions within the app.  
+**Pros:** Highly reliable and widely adopted mapping platform. Provides accurate geographic data and integrates well with React Native. Strong ecosystem and documentation.  
+**Cons / Risks:** Usage limits and potential costs depending on API usage. Dependency on a third-party service.  
+**Design Justification:** Chosen for its accuracy, reliability, and seamless integration with mobile mapping requirements.
+
+---
+
+## Google Calendar API
+
+**Purpose:** Used to fetch and manage user calendar events from the “Classes” calendar. Enables the “Next Class” feature.  
+**Pros:** Structured access to events, reliable synchronization, and strong documentation.  
+**Cons / Risks:** Requires user permissions and depends on Google service availability.  
+**Design Justification:** Enables automatic extraction of class schedules for navigation features.
+
+---
+
+## Google OAuth (Authentication)
+
+**Purpose:** Handles user authentication with Google accounts and allows secure access to Google services.  
+**Pros:** Secure and industry-standard authentication mechanism.  
+**Cons / Risks:** Requires token management and dependency on Google auth flow.  
+**Design Justification:** Enables secure user authentication and integration with Google Calendar.
+
+---
+
+# Backend Technology Decisions
+
+## Java + Spring Boot
+
+**Purpose:** Backend framework for building REST APIs and handling business logic.  
+**Pros:** Mature ecosystem, strong dependency injection support, scalable architecture.  
+**Cons / Risks:** Heavier footprint compared to lightweight frameworks.  
+**Design Justification:** Chosen for reliability, scalability, and team familiarity with Java-based backend development.
+
+---
+
+## PostgreSQL
+
+**Purpose:** Relational database used to store buildings, rooms, and related data.  
+**Pros:** Open-source, reliable, supports complex queries and geospatial data.  
+**Cons / Risks:** Requires proper configuration and database management.  
+**Design Justification:** Chosen for robustness and ability to support future geospatial features.
+
+---
+
+## JUnit & Mockito
+
+**Purpose:** Backend unit testing and mocking.  
+**Pros:** Industry standard, integrates well with Spring Boot.  
+**Cons / Risks:** Can be verbose when writing mocks.  
+**Design Justification:** Provides reliable backend testing infrastructure.
+
+---
+
+## SonarQube
+
+**Purpose:** Static code analysis and quality assurance.  
+**Pros:** Detects bugs, vulnerabilities, and code smells across frontend and backend.  
+**Cons / Risks:** Requires configuration and maintenance.  
+**Design Justification:** Ensures consistent code quality across the project.
