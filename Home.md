@@ -1,3 +1,10 @@
+
+<img width="1024" height="572" alt="image" src="https://github.com/user-attachments/assets/c283f128-5986-444b-8f66-88af9f53dd1a" />
+
+
+
+
+
 # Project Documentation – SOEN 390
 
 Welcome to the documentation wiki for the **Campus Guide** project developed as part of the SOEN 390 course- MakeSoft Team.
