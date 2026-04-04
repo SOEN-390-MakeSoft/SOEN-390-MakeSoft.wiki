@@ -5,10 +5,22 @@ This page documents the design patterns used in the implementation of the Campus
 
 ## 1. Repository Pattern
 
-###  Intent
-The Repository pattern provides an interface for accessing and persisting domain objects. Instead of letting business/application code talk directly to database APIs (JPA, SQL, etc.), it talks to a repository interface that exposes operations such as “get building by id” or “list buildings”.
+### 1. What the pattern entails and how it was implemented in this codebase
+The Repository pattern provides an abstraction over data access operations. Instead of interacting directly with persistence frameworks (e.g., JPA), the application depends on repository interfaces that expose domain-oriented operations.
 
-### Benefits
+In this project, this abstraction is defined by `BuildingRepository` (application layer interface) which exposes operations such as `Optional<Building> findById(BuildingId buildingId)`. 
+
+More specifically, in this codebase, the repository abstraction is used by `GetBuildingInfoService`.
+
+#### Design Context and Clarification
+Our use of the Repository pattern follows a port-and-adapter structure, where:
+- the application layer defines the repository interface (port)
+- the infrastructure layer provides the implementation (adapter)
+
+This structure is partially aligned with how modern backend frameworks are organized. Therefore, while the pattern is present, it is not a fully custom or novel implementation, but rather a deliberate use of a well-established architectural approach.
+
+### 2. Why this pattern was used vs having no pattern
+Despite being framework-aligned, repositories still provide value in our design by:
 
 * Decouples domain/application logic from persistence technology: the rest of the code does not depend on JPA, SQL queries, table names, or ORM annotations.
 
@@ -18,19 +30,20 @@ The Repository pattern provides an interface for accessing and persisting domain
 
 * Supports maintainability and evolution: changes to schemas, query strategies, caching, or data sources are localized to the repository implementation.
 
-### Usage In This Project
+### 3. Which files serve which role in the pattern
 
-Our backend stores and serves campus data (buildings, accessibility info, etc.) via an API. This data could be accessed across multiple endpoints and services (Only 1 endpoint as of release #1), so we needed a consistent and maintainable way to retrieve it. Using repositories lets us:
+Our backend stores and serves campus data (buildings, accessibility info, etc.) via an API. This data could be accessed across multiple endpoints and services, so we needed a consistent and maintainable way to retrieve it. The repository abstraction is used by Below are links to files that use or benefit from the repository pattern:
 
-* keep business/application logic focused on “what the app does” rather than “how the DB works”,
+Definition of the repository pattern (`BuildingRepository.java`):
+- [src/main/java/com/makesoft/app/application/port/BuildingRepository.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/application/port/BuildingRepository.java): Repository interface for Building model
 
-* make unit testing practical without starting up a database,
+Reception of the BuildingRepository interface through constructor injection (`GetBuildingInfoService.java`):
+- [backend-api/src/main/java/com/makesoft/app/application/service/building/GetBuildingInfoService.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/application/service/building/GetBuildingInfoService.java): the service class that actually uses the repository. This service class can now use the repository without knowing anything about JpaRepository, database tables, JPA entities or SQL.
 
-* reduce the impact of future persistence changes (new fields, changed query logic, or different storage backend).
+Easy mocking of the repository in unit testing (`GetBuildingInfoServiceTest.java`):
+- [src/test/java/com/makesoft/app/application/service/building/GetBuildingInfoServiceTest.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/test/java/com/makesoft/app/application/service/building/GetBuildingInfoServiceTest.java): Example of the repository pattern allowing for easy mocking during unit testing instead of depending on a real database.
 
-In our codebase, repository interfaces define the operations the core code needs, while the actual database access is handled elsewhere (see Adapter Pattern).
-
-### Extension mechanisms we will use as the software evolves
+### 4. Extension mechanisms we will use as the software evolves
 
 Repository interfaces allow us to extend functionality by:
 
