@@ -56,3 +56,17 @@ Below are the **top 5 pull requests** in `SOEN-390-MakeSoft/SOEN-390-MakeSoft` f
 - **Z-Index Wars:** The tutorial overlays were initially conflicting with the campus selector dropdowns, causing rendering bugs on certain mobile screen sizes.
 **How it was resolved:**
 - Settled on an `AsyncStorage` flag for persistent tracking. The Z-index context was strictly layered in the global theme config to prevent overlap issues. A11y labels and focus-traps were added to the guidance modals before final approval.
+
+---
+# ALL Sprint 6 Pull Requests
+
+Below is the complete list of all pull requests merged during Sprint 6 for the `SOEN-390-MakeSoft/SOEN-390-MakeSoft` repository:
+
+- **PR #287**: [[PR] Implement outdoor POI search functionality and map integration (ES-5)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/287) by @DaniK1001
+- **PR #316**: [[T-6.1.1] Display building abbreviations on map #312](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/316) by @menaboulus
+- **PR #317**: [[PR] Implemented indoor map discovery guidance for first-time users](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/317) by @leonlolleonlol
+- **PR #321**: [[PR] Refactor routing to use Strategy pattern](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/321) by @MassPaol
+- **PR #325**: [[PR] Completed onboarding carousel for first time users](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/325) by @leonlolleonlol
+- **PR #329**: [[PR] task/T-6.1.2-reuven  Add outdoor POI category selector to map menu #313](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/329) by @Reuven01
+- **PR #332**: [[PR] Refactors indoor overlay rendering with Factory Method pattern](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/332) by @MassPaol
+- **PR #334**: [[PR] Code Quality Cleanup: Resolve 115 SonarQube Issues](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/334) by @VladShteren
