@@ -56,3 +56,14 @@ Below are the **top 5 pull requests** in `SOEN-390-MakeSoft/SOEN-390-MakeSoft` f
 - **Routing preference:** Verifying that the hook actually prefers the tunnel over the outdoor route when applicable (e.g., Hall to EV).
 **How it was resolved:**
 - Expanded the parser tests to cover line strings and corridors. System-level indoor navigation tests were updated to enforce tunnel routing logic. Merged after the CI pipeline passed the newly added assertions.
+
+
+---
+## Important Note: Workflow Disruption on US-4.4
+**Related PRs:** [#260](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/260), [#264](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/264), [#265](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/265)
+
+During the review process for **"Show indoor points of interest with filter (US-4.4)"**, a workflow disruption occurred. PR #260 was still actively under review when it was accidentally merged into the target branch. 
+
+To correct this, the team immediately reverted the merge. However, due to how Git handles reverted commits in history, subsequent attempts to open a fresh Pull Request for the feature (PR #264 and PR #265) failed, with GitHub incorrectly reporting that there were "no new modifications."
+
+After multiple failed attempts to force the PR workflow through GitHub, the team adapted by conducting the code review manually. Once the necessary fixes and code quality adjustments were agreed upon, the finalized code was pushed directly to the `feature/ES-4` branch. This ensured the feature met our quality standards and was successfully integrated despite the tooling issue.
