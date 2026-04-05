@@ -83,7 +83,6 @@
 - [[Sprint 5 – Bug report]]
 - [[Sprint 5 – Refactoring report]]
 - [[Sprint 5 – Code Review Report]]
-- [[Sprint 5 – Retrospective]]
 - [[Sprint 5 – Unit Testing]]
 - [[Sprint 5 – Test Code Coverage]]
 - [[Sprint 5 – E2E Tests]]
