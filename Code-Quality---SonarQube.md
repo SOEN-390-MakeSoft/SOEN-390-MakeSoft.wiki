@@ -217,27 +217,27 @@ These improvements were achieved through structured SonarQube-driven refactoring
 ---
 ### Appendix: PR #334 Commits
 
-| SHA | Message | Author | Date | Additions | Deletions | Total Changes |
-|-----|---------|--------|------|-----------|-----------|---------------|
-| `d4f025c` | chore: normalize inspect_geo script | Vladimir Shterenkiker | 2026-04-02T21:00:20Z | 0 | 0 | 0 |
-| `a0f7a70` | chore: update scripts and app config | Vladimir Shterenkiker | 2026-04-02T21:01:13Z | 30 | 48 | 78 |
-| `ba06eca` | refactor: update string and map utils | Vladimir Shterenkiker | 2026-04-02T21:01:24Z | 24 | 24 | 48 |
-| `705922d` | refactor: tidy outdoor POI service and tests | Vladimir Shterenkiker | 2026-04-02T21:01:41Z | 15 | 15 | 30 |
-| `ea4b2a0` | refactor: improve calendar modal and hooks | Vladimir Shterenkiker | 2026-04-02T21:01:53Z | 16 | 16 | 32 |
-| `d3dc30d` | refactor: make small component props readonly | Vladimir Shterenkiker | 2026-04-02T21:02:08Z | 12 | 11 | 23 |
-| `7637c9d` | refactor: simplify map and quick pick UI | Vladimir Shterenkiker | 2026-04-02T21:02:19Z | 137 | 132 | 269 |
-| `9fff5bd` | refactor: clean up next class modal | Vladimir Shterenkiker | 2026-04-02T21:02:29Z | 72 | 73 | 145 |
-| `0237152` | refactor: simplify indoor services | Vladimir Shterenkiker | 2026-04-02T21:02:41Z | 546 | 386 | 932 |
-| `77c7c05` | chore: tidy tests and e2e | Vladimir Shterenkiker | 2026-04-02T21:02:56Z | 11 | 10 | 21 |
-| `012b862` | fix: handle indoor navigation errors | Vladimir Shterenkiker | 2026-04-02T21:04:19Z | 3 | 5 | 8 |
-| `2fbc60e` | test: stabilize calendar validation and modal tests | Vladimir Shterenkiker | 2026-04-02T21:11:28Z | 32 | 7 | 39 |
-| `63b262b` | test: avoid loading .env in test profile | Vladimir Shterenkiker | 2026-04-02T21:13:41Z | 7 | 3 | 10 |
-| `6e5dd9e` | Fix system tests to use H2 datasource | Vladimir Shterenkiker | 2026-04-02T21:20:28Z | 27 | 0 | 27 |
-| `b6f7751` | Add local SonarQube scanner config | Vladimir Shterenkiker | 2026-04-02T21:29:17Z | 12 | 0 | 12 |
-| `880fd8a` | update | Vladimir Shterenkiker | 2026-04-02T21:39:01Z | 0 | 12 | 12 |
-| `4786711` | Fix SonarCloud findings in mobile app | Vladimir Shterenkiker | 2026-04-02T21:44:20Z | 95 | 63 | 158 |
-| `230e7e2` | Reduce geojson parser complexity | Vladimir Shterenkiker | 2026-04-02T21:46:58Z | 29 | 13 | 42 |
-| `228f4a8` | Avoid regex backtracking in MapScreen | Vladimir Shterenkiker | 2026-04-02T21:50:51Z | 11 | 2 | 13 |
-| `783d2bc` | Avoid regex backtracking in location parsing | Vladimir Shterenkiker | 2026-04-02T21:58:59Z | 51 | 6 | 57 |
-| `24d24d0` | Avoid regex backtracking in resolve rows | Vladimir Shterenkiker | 2026-04-02T22:05:15Z | 33 | 23 | 56 |
-| `3810539` | Replace regex code check in resolve rows | Vladimir Shterenkiker | 2026-04-02T22:05:38Z | 2 | 2 | 4 |
+| Commit | Message | Description of Changes |
+|---|---|---|
+| `d4f025c` | chore: normalize inspect_geo script | Updated script to use node:fs, Number.parseInt, and optional chaining. |
+| `a0f7a70` | chore: update scripts and app config | Restructured functions in extractLoyola.js, added optional chaining in extract.js, fixed node:fs module imports in reset-project.js. |
+| `ba06eca` | refactor: update string and map utils | Replaced replace() with replaceAll(), match() with RegExp.exec(), and added safe array length/null checks. |
+| `705922d` | refactor: tidy outdoor POI service and tests | Replaced global with globalThis in tests, stripped zero-fractions in numbers, and swapped replace() for replaceAll() in POI string formatting. |
+| `ea4b2a0` | refactor: improve calendar modal and hooks | Removed unused handleCopy assignment and Alert imports, updated RegExp.exec() for regex calendar URL matching, and streamlined JSX rendering logic. |
+| `d3dc30d` | refactor: make small component props readonly | Updated functional component props interfaces to be Readonly (e.g. CampusSwitch, LocationButton, POIMarker). |
+| `7637c9d` | refactor: simplify map and quick pick UI | Substantially reduced cognitive complexity in MapScreen by breaking out parseHoursMinutes. Cleaned up nested ternaries in NavigationScreen and simplified QuickPickPanel. |
+| `9fff5bd` | refactor: clean up next class modal | Extracted UI rendering logic out of nested ternaries, converted regex calls to RegExp.exec(), and removed redundant React assignment in test. |
+| `0237152` | refactor: simplify indoor services | Split complex loops inside IndoorGraph, geojsonParser, and pathfinder into focused helper methods to eliminate critical cognitive complexity issues. Adopted .at(-1). |
+| `77c7c05` | chore: tidy tests and e2e | Purged unused imports in test suites. Migrated fs and path to node:fs/node:path. Replaced global with globalThis in E2E setup. |
+| `012b862` | fix: handle indoor navigation errors | Handled exceptions properly inside useIndoorNavigation.ts instead of ignoring the catch block payload. |
+| `2fbc60e` | test: stabilize calendar validation and modal tests | Added setup/teardown logic for environment variables to test suites and resolved the pending TODO item in CalendarModal.tsx. |
+| `63b262b` | test: avoid loading .env in test profile | Modified application.yml logic in the backend to cleanly bypass .env imports during test profile execution. |
+| `6e5dd9e` | Fix system tests to use H2 datasource | Bound proper embedded H2 @TestPropertySource settings into backend system test classes. |
+| `b6f7751` | Add local SonarQube scanner config | Added sonar-project.properties locally for standardizing local checks. |
+| `880fd8a` | update | Removed local sonar-project.properties. |
+| `4786711` | Fix SonarCloud findings in mobile app | Addressed remaining replaceAll patterns containing regex literals, extracted building functions in extractLoyola.js, and continued reducing geojsonParser.ts complexity. |
+| `230e7e2` | Reduce geojson parser complexity | Abstracted isPointRoom and applyCentroidMatches helpers to finalize pushing cognitive complexity below threshold in geojsonParser.ts. |
+| `228f4a8` | Avoid regex backtracking in MapScreen | Rewrote room query cleaning with stripTrailingPunctuation to completely avoid using computationally heavy regex replacements for trailing commas/punctuation. |
+| `783d2bc` | Avoid regex backtracking in location parsing | Wrote manual tokenizeWhitespace and stripRoomPrefix string splitting in stringUtils.ts to evade regex backtracking warnings for location strings. |
+| `24d24d0` | Avoid regex backtracking in resolve rows | Modified buildResolveRows string parsers to use manual indexOf and lastIndexOf rather than nested regex capturing groups. |
+| `3810539` | Replace regex code check in resolve rows | Completely removed regex matching for alphabetic strings, switching to .toUpperCase() and length boundaries. |
