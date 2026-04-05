@@ -20,7 +20,9 @@
     - [2.1 Test Setup](#21-test-setup)
     - [2.2 Data Sources](#22-data-sources)
     - [2.3 How Metrics Are Calculated](#23-how-metrics-are-calculated)
-  - [3. Participant Overview](#3-participant-overview)
+  - [3. Participant Overview and Raw Testing Results](#3-participant-overview-and-raw-testing-results)
+    - [3.1 Smartlook Recordings](#31-smartlook-recordings)
+    - [3.2 Google Form Survey Responses](#32-google-form-survey-responses)
   - [4. Tasks & Funnels Overview](#4-tasks--funnels-overview)
   - [5. Quantitative Analysis](#5-quantitative-analysis)
     - [5.1 Task Completion Rates](#51-task-completion-rates)
@@ -219,9 +221,9 @@ Each participant was given a printed task guide with 10 scenario-based tasks to 
 
 | Source | Description |
 |--------|-------------|
-| **Smartlook Event Logs** (`1.txt` – `13.txt`) | Timestamped logs of every click and custom analytics event per user session. Custom events (prefixed `Custom`) are the task-specific events we instrumented; `Click` events capture raw taps; `URL` events indicate screen/activity changes. |
-| **Session Recordings** (`recordings.csv`) | Smartlook session metadata including session duration, device info, and recording URLs for video playback. |
-| **Post-Test Survey** (`form-responses.csv`) | Google Form responses collected immediately after each session, capturing demographics, color-blind mode usage, most confusing tasks, difficulties faced, and improvement suggestions. |
+| **Smartlook Event Logs** (`1.txt`–`13.txt`) | Timestamped logs of every click and custom analytics event for each user session. Custom events (prefixed with `Custom`) represent the task-specific events we instrumented; `Click` events capture raw taps; and `URL` events indicate screen or activity changes. [Smartlook Event Logs.zip](https://github.com/user-attachments/files/26490140/Smartlook.Event.Logs.zip) |
+| **Session Recordings** (`recordings.csv`) | Smartlook session recording videos used to track and review participant sessions during the usability test. |
+| **Post-Test Survey** (`form-responses.csv`) | Google Form responses collected immediately after each session, capturing participant demographics, color-blind mode usage, the most confusing tasks, difficulties faced, and suggested improvements. [form-responses.csv](https://github.com/user-attachments/files/26490228/form-responses.csv) |
 
 ### 2.3 How Metrics Are Calculated
 
@@ -232,16 +234,18 @@ Smartlook records raw event logs - it does not provide pre-computed task complet
 | **Funnel Completion Rate** | For each task, we defined an ordered sequence of custom events (a "funnel"). A user "completes" the funnel if all events in the sequence appear in their log in the correct order at any point during the session. Completion rate = users who completed / 13. |
 | **Step Drop-off Rate** | The percentage of users who triggered step N but did NOT trigger step N+1 afterward. |
 | **Practical Completion** | Whether the user achieved the task's real-world goal regardless of the exact funnel event sequence. For example, a user who found an indoor room by browsing instead of searching still practically completed "Find and navigate to an indoor room." |
-| **Session Duration** | Taken directly from `recordings.csv` `sessionDuration` field (in seconds), converted to minutes and seconds. |
+| **Session Duration** | Taken directly from Smartlook |
 | **Confusing Task Frequency** | Count of how many participants selected each task as "most confusing" in the post-test survey. |
 | **Rage Clicks** | Detected automatically by Smartlook when a user taps the same area rapidly, indicating frustration. |
 
 ---
 
-## 3. Participant Overview
+## 3. Participant Overview and Raw Testing Results
+
+### 3.1 Smartlook Recordings
 
 | UID | Role | Color-Blind Mode | Session Duration | Recording |
-|-----|------|-------------------|-----------------|-----------|
+|-----|------|------------------|------------------|-----------|
 | 1 | Student | No | 10m 28s | [View](https://app.smartlook.com/play/shared/d82841df83ec4c124f88ce9e7310f3e6a0413334?time=0) |
 | 2 | Student | Yes | 10m 26s | [View](https://app.smartlook.com/play/shared/bdbbb244d970b11c6b8ad9921932f193e70b4dec?time=0) |
 | 3 | Student | No | 9m 54s | [View](https://app.smartlook.com/play/shared/0a0ea54f6e1b035a0d6533c82ac3dc4006f982ac?time=0) |
@@ -255,6 +259,24 @@ Smartlook records raw event logs - it does not provide pre-computed task complet
 | 11 | Student | No | 21m 43s | [View](https://app.smartlook.com/play/shared/5efc203d9a5482efa9af956efeec18fb8a47be21?time=0) |
 | 12 | Student | No | 7m 8s | [View](https://app.smartlook.com/play/shared/000db92e3238bba396171de31e4a1eac21676675?time=0) |
 | 13 | Student | Yes | 7m 38s | [View](https://app.smartlook.com/play/shared/e9249a8b20f284e9f7be927db5349e4fcf35a853?time=0) |
+
+### 3.2 Google Form Survey Responses
+
+| UID | Role | Color-Blind Mode | Most Confusing Task / Moment | Biggest Difficulty Faced | Suggested Improvement |
+|-----|------|------------------|------------------------------|--------------------------|----------------------|
+| 1 | Student | No | Task 3 - Get walking directions between two buildings; Task 7 - Find an accessible indoor route | It was hard to understand how to choose a starting position, and the accessible indoor route seemed inefficient. | Make the trip planning easier to use. |
+| 2 | Student | Yes | Task 5 - Cross-campus shuttle navigation | I did not know I had to click on "cancel" right before navigation; the shuttle bus would not activate unless I clicked "cancel" when it prompted me about the floors. | Fully adapt all buttons to color-blind mode. |
+| 3 | Student | No | Task 6 - Find and navigate to an indoor room | Indoor room navigation was difficult. | Make it clearer that room numbers appear when zooming in on a building. |
+| 4 | Visitor | Yes | Task 2 - Switch campuses and select a building | As a non-Concordia student, locating and selecting a building was not obvious. | Add more instructions. |
+| 5 | Student | No | Task 2 - Switch campuses and select a building; Task 10 - Connect calendar and go to your next class | The application was not intuitive; some buttons were not very obvious. | Make the buttons more intuitive and easier to understand. |
+| 6 | Student | No | Task 2 - Switch campuses and select a building; Task 3 - Get walking directions between two buildings; Task 6 - Find and navigate to an indoor room; Task 9 - Search for a nearby outdoor POI; Task 10 - Connect calendar and go to your next class | It was hard to find the correct building when following the guide, and it was also unclear how to connect the Google Calendar schedule. | Label the buildings on the map or add a quick-start guide. |
+| 7 | Student | No | Task 9 - Search for a nearby outdoor POI | The instructions for Task 9 were slightly confusing. I was not sure whether “search for a nearby POI” meant using the search bar or the map. | Improve room visibility on the map because the room color blends with the building color. |
+| 8 | Student | No | Task 9 - Search for a nearby outdoor POI | I was confused about the outdoor POIs and whether they were clickable because there were not enough instructions. | Add more instructions on how to use the app. |
+| 9 | Student | No | Task 3 - Get walking directions between two buildings | I did not know at first that I could zoom in to see building rooms. | Add a message telling users they can navigate inside a building and see the rooms and steps. |
+| 10 | Staff | No | Task 3 - Get walking directions between two buildings; Task 6 - Find and navigate to an indoor room | Finding buildings on the map was difficult because I am not familiar with all building locations and shapes, so I had to click multiple buildings before finding the right one. | Show the building name or abbreviation directly on the map. |
+| 11 | Student | No | Task 9 - Search for a nearby outdoor POI | The search feature was confusing. Typing “restaurant nearby” did not return the expected POI results; I had to type the exact word “restaurants.” | Improve POI search with a checklist, filter, or button instead of relying on exact search words. |
+| 12 | Student | No | Task 3 - Get walking directions between two buildings | It was difficult to locate buildings without searching because the map did not show labels on all buildings. | Make buildings more visible on the map for users unfamiliar with the campuses. |
+| 13 | Student | Yes | Task 10 - Connect calendar and go to your next class | The next class feature was not obvious. After opening the class list, it was unclear which button to press to continue. | Make the next class flow more obvious and intuitive. |
 
 **Demographics:** 11 Students (85%), 1 Staff (8%), 1 Visitor (8%), 1 Teacher (8% - note: Teacher is UID 12 per form self-identification). 3 participants (23%) enabled color-blind mode.
 
