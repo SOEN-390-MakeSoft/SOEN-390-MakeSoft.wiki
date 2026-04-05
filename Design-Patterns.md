@@ -5,7 +5,7 @@ This page documents the design patterns used in the implementation of the Campus
 
 ## 1. Repository Pattern
 
-### 1. What the pattern entails and how it was implemented in this codebase
+### 1.1 What the pattern entails and how it was implemented in this codebase
 The Repository pattern provides an abstraction over data access operations. Instead of interacting directly with persistence frameworks (e.g., JPA), the application depends on repository interfaces that expose domain-oriented operations.
 
 In this project, this abstraction is defined by `BuildingRepository` (application layer interface) which exposes operations such as `Optional<Building> findById(BuildingId buildingId)`. 
@@ -19,7 +19,7 @@ Our use of the Repository pattern follows a port-and-adapter structure, where:
 
 This structure is partially aligned with how modern backend frameworks are organized. Therefore, while the pattern is present, it is not a fully custom or novel implementation, but rather a deliberate use of a well-established architectural approach.
 
-### 2. Why this pattern was used vs having no pattern
+### 1.2. Why this pattern was used vs having no pattern
 Despite being framework-aligned, repositories still provide value in our design by:
 
 * Decouples domain/application logic from persistence technology: the rest of the code does not depend on JPA, SQL queries, table names, or ORM annotations.
@@ -30,7 +30,7 @@ Despite being framework-aligned, repositories still provide value in our design 
 
 * Supports maintainability and evolution: changes to schemas, query strategies, caching, or data sources are localized to the repository implementation.
 
-### 3. Which files serve which role in the pattern
+### 1.3. Which files serve which role in the pattern
 
 Our backend stores and serves campus data (buildings, accessibility info, etc.) via an API. This data could be accessed across multiple endpoints and services, so we needed a consistent and maintainable way to retrieve it. The repository abstraction is used by Below are links to files that use or benefit from the repository pattern:
 
@@ -43,7 +43,7 @@ Reception of the BuildingRepository interface through constructor injection (`Ge
 Easy mocking of the repository in unit testing (`GetBuildingInfoServiceTest.java`):
 - [src/test/java/com/makesoft/app/application/service/building/GetBuildingInfoServiceTest.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/test/java/com/makesoft/app/application/service/building/GetBuildingInfoServiceTest.java): Example of the repository pattern allowing for easy mocking during unit testing instead of depending on a real database.
 
-### 4. Extension mechanisms we will use as the software evolves
+### 1.4. Extension mechanisms we will use as the software evolves
 
 Repository interfaces allow us to extend functionality by:
 
@@ -56,77 +56,118 @@ Repository interfaces allow us to extend functionality by:
 
 ## 2. Adapter Pattern
 
-###  Intent
-The Adapter pattern wraps an existing component with a new interface so it can be used by the rest of the system without exposing the wrapped component’s details. In persistence-heavy systems, an adapter often “translates” between:
+### 2.1. What the pattern entails and how it was implemented in this codebase
+The Adapter pattern is used to translate between two incompatible interfaces so that one component can be used by another without exposing its internal details.
 
-* the interface the application wants (domain-oriented repository methods), and
+In this project, the Adapter pattern is applied at the persistence boundary to connect the application-layer abstraction (`BuildingRepository`) and the Spring Data JPA persistence implementation (`BuildingJPARepository`).
 
-* the interface that an external library/framework provides (Spring Data/JPA repositories, entities, query methods).
+This is implemented through `BuildingRepositoryAdapter`, which implements the `BuildingRepository` interface and internally delegates to JPA components.
 
-### Benefits
+Our use of the Adapter pattern is relatively straightforward. It primarily wraps a framework-provided persistence component and exposes it through an application-defined interface. While this is a valid application of the pattern, it does not involve complex variations (multiple interchangeable adapters or dynamic adaptation strategies). Instead, it serves as a structural boundary within a port-and-adapter architecture.
 
-* Prevents framework leakage: keeps Spring Data/JPA details out of the domain/application logic.
+### 2.2. Why this pattern was used vs having no pattern
 
-* Enables substitution: you can swap the underlying persistence mechanism (or add caching, logging, fallbacks) without changing the code that depends on the interface.
+Without an adapter layer, the application service would directly depend on:
+- JpaRepository
+- JPA entities (`BuildingEntity`)
+- persistence-specific APIs
 
-* Keeps boundaries clean: external concerns (ORM, database, mapping) remain contained in the adapter layer.
+This would tightly couple business logic to the persistence framework.
 
-### Usage In This Project
+By introducing the adapter:
+- the application layer depends only on `BuildingRepository`
+- persistence details remain confined to the infrastructure layer
+- domain logic is not influenced by database structure or ORM constraints
 
-We use Spring Boot and persistence libraries that are very convenient, but we don’t want our core code tightly coupled to those APIs. Implementing repository interfaces via adapters allows us to:
+Even though Spring encourages repository abstractions, the adapter adds an additional level of isolation by ensuring that framework-specific types and APIs do not propagate beyond the infrastructure boundary.
 
-* keep the domain model clean (not shaped by JPA entities),
+### 2.3 Which files serve which role in the pattern
+Target interface (`BuildingRepository`):
+- [src/main/java/com/makesoft/app/application/port/BuildingRepository.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/application/port/BuildingRepository.java): Defines the interface expected by the application layer
 
-* keep changes localized if we refactor how persistence is done,
+Adapter (`BuildingRepositoryAdapter`):
+- [src/main/java/com/makesoft/app/infrastructure/persistence/adapter/BuildingRepositoryAdapter.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/adapter/BuildingRepositoryAdapter.java): Implements `BuildingRepository` and translates calls and delegates to persistence layer
 
-* keep unit tests focused on application logic by mocking the repository interface.
+Adaptee (`BuildingJpaRepository`):
+- [src/main/java/com/makesoft/app/infrastructure/persistence/springdata/BuildingJpaRepository.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/springdata/BuildingJpaRepository.java): Handles actual database access
 
 In our codebase, a class like `BuildingRepositoryAdapter` implements `BuildingRepository` and delegates to Spring Data / persistence components while handling any necessary mapping. By combining the Repository and Adapter patterns, the system ensures that high-level application logic depends on abstractions instead of concrete persistence details, thus enforcing the Dependency Inversion Principle.
 
-### Extension mechanisms we will use as the software evolves
-Adapters provide a controlled point of change where we can:
+### 2.4. Extension mechanisms we will use as the software evolves
+The adapter provides a controlled boundary where future changes can be introduced without impacting the application layer.
 
-* replace or augment persistence (move from one DB provider to another, add caching, add logging),
+Potential extensions include:
 
-* introduce alternative implementations (in-memory adapter for tests or offline mode),
-
-* change underlying query approaches without forcing changes in services/controllers.
-
+- replacing the persistence mechanism (different database or external API)
+- introducing additional behavior (caching, logging, fallback logic)
+- adding alternative implementations of BuildingRepository (in-memory for testing or offline mode)
 
 ## 3. Data Mapper Pattern
 
-###  Intent
-The Mapper pattern encapsulates transformation logic between different object models. In a typical backend, you often have multiple representations of the same conceptual data:
+### 3.1. What the pattern entails and how it was implemented in this codebase
+The Data Mapper pattern is used to translate data between different object models while keeping those models independent of each other.
 
-* Persistence entities (optimized for ORM/database concerns),
+In this project, it is applied across two architectural boundaries:
+- persistence → domain
+- domain → API DTO
 
-* Domain models (optimized for business rules and application logic),
+The primary implementation is:
+- `BuildingMapper` (persistence → domain)
+- `BuildingResponseMapper` (domain → DTO)
 
-* DTOs (optimized for API request/response payloads).
+The most representative example is the persistence-side mapper (`BuildingMapper`), which separates:
 
-A mapper provides a dedicated place to convert between these representations.
+* `BuildingEntity` (database model)
+* `Building` (domain model)
 
-### Benefits
+This mapper performs transformations, including:
 
-* Protects the domain model: avoids contaminating domain objects with persistence annotations or API-specific fields.
+* converting primitive identifiers (Long) into domain types (BuildingId)
+* renaming fields (longName → name, shortCode → code)
+* grouping multiple persistence fields into domain structures (BuildingFeatures)
 
-* Reduces duplication and errors: mapping logic is centralized rather than repeated in controllers/services.
+This implementation uses MapStruct to centralize and standardize the mapping logic.
 
-* Improves readability: conversions become explicit and predictable.
+Overall, this is a standard but intentional use of the Data Mapper pattern, ensuring that domain objects remain independent of persistence concerns.
 
-### Usage In This Project
+### 3.2. Why this pattern was used vs having no pattern
 
-Our API is consumed by a mobile frontend, while our persistence layer uses database entities. We want to avoid directly exposing entities to the API or embedding persistence concerns into domain logic. Mappers let us:
+Without a data mapper, the system would likely:
 
-* maintain a clean separation between stored data and the objects used by the application,
+* expose JPA entities (BuildingEntity) directly to the application layer
+* mix persistence annotations and database concerns into domain objects
+* duplicate transformation logic across services and controllers
 
-* keep controllers thin (controller receives request → calls service → returns DTO),
+By introducing a dedicated mapper layer:
 
-* adapt easily when API contracts or database schemas change.
+* the domain model remains clean and independent
+* persistence structure does not influence business logic
+* transformation logic is centralized and reusable
 
-This is reflected in the dedicated mapper package and mapping between entity/domain/DTO types.
+This is particularly important in this project because the persistence and domain models are intentionally different, rather than simple one-to-one representations.
 
-### Extension mechanisms we will use as the software evolves
+### 3.3. Which files serve which role in the pattern
+
+#### Classes that require mapping
+* Persistence Model (`BuildingEntity`):
+   * [src/main/java/com/makesoft/app/infrastructure/persistence/entity/BuildingEntity.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/entity/BuildingEntity.java): represents database structure
+
+* Domain Model (`Building`):
+   * [src/main/java/com/makesoft/app/domain/model/building/Building.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/domain/model/building/Building.java): used by application services and independent of persistence concerns
+
+* Response DTO Object ('BuildingResponseDTO`):
+   * [src/main/java/com/makesoft/app/api/dto/BuildingResponseDTO.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/api/dto/BuildingResponseDTO.java): Data-Transfer-Object that acts as the response to an API call.
+
+#### Core Data Mappers:
+* [src/main/java/com/makesoft/app/infrastructure/persistence/mapper/BuildingMapper.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/mapper/BuildingMapper.java): converts `BuildingEntity` → `Building`
+* [src/main/java/com/makesoft/app/api/mapper/BuildingResponseMapper.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/api/mapper/BuildingResponseMapper.java): converts `Building` → `BuildingResponseDTO`
+
+#### Usage of mappers:
+* [src/main/java/com/makesoft/app/infrastructure/persistence/adapter/BuildingRepositoryAdapter.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/adapter/BuildingRepositoryAdapter.java): retrieves persistence entities and invokes `BuildingMapper` before returning domain objects to the caller
+* [backend-api/src/main/java/com/makesoft/app/api/controller/BuildingController.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/api/controller/BuildingController.java): invokes `BuildingResponseMapper` to convert `Building` to `BuildingResponseDTO` before sending API response
+
+
+### 3.4 Extension mechanisms we will use as the software evolves
 Mappers let us evolve models independently by:
 
 * changing API response formats (DTOs) without touching persistence entities,
@@ -134,33 +175,6 @@ Mappers let us evolve models independently by:
 * changing persistence schemas/entities without rewriting domain logic,
 
 * adding computed fields or aggregations in DTOs without polluting the domain model.
-
-
-## 4. Builder Pattern
-###  Intent
-The Builder pattern constructs objects step-by-step, making it easier to create complex objects with many fields. When primarily used in tests, it’s often called the Test Data Builder pattern and it's uesd tobprovide default values and override only what a specific test cares about.
-
-### Benefits
-
-* Makes tests easier to read: test setup can focus on what matters  instead of long constructor calls.
-
-* Encourages reuse: common object setups are defined once and reused across test cases.
-
-* Improves consistency: test objects follow valid defaults and constraints.
-
-### Usage In This Project
-Our unit tests need realistic domain and persistent entity objects. To prevent the use of long constructors with many parameters that become noisy and less maintainable, the builder pattern keeps the test code clean and focused on behavior rather than setup. 
-
-### Extension mechanisms we will use as the software evolves
-Builders support test scalability by:
-
-* absorbing future domain-model changes (new fields get defaults in one place),
-
-* enabling reusable “object presets” (accessible building, building with missing fields, edge cases),
-
-* making it easy to add new test scenarios as features grow (directions, amenities, schedules).
-
-# Frontend Design Patterns
 
 ## Strategy Pattern
 
