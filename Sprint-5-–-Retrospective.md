@@ -1,2 +1,1 @@
-[<img width="2558" height="1329" alt="image" src="https://github.com/user-attachments/assets/ae2093e9-6786-4450-a3cc-a03cac3fb400" />
-](https://www.reetro.app/board/697ba614d680939f7b66057e/69b0c59ec5f732ebd2e09abf)
+https://www.reetro.app/board/697ba614d680939f7b66057e/69b0c59ec5f732ebd2e09abf
