@@ -212,3 +212,32 @@ These improvements were achieved through structured SonarQube-driven refactoring
 - [7637c9d](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/commit/7637c9d)
 - [a0f7a70](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/commit/a0f7a70)
 - [d4f025c](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/commit/d4f025c)
+
+
+---
+### Appendix: PR #334 Commits
+
+| SHA | Message | Author | Date | Additions | Deletions | Total Changes |
+|-----|---------|--------|------|-----------|-----------|---------------|
+| `d4f025c` | chore: normalize inspect_geo script | Vladimir Shterenkiker | 2026-04-02T21:00:20Z | 0 | 0 | 0 |
+| `a0f7a70` | chore: update scripts and app config | Vladimir Shterenkiker | 2026-04-02T21:01:13Z | 30 | 48 | 78 |
+| `ba06eca` | refactor: update string and map utils | Vladimir Shterenkiker | 2026-04-02T21:01:24Z | 24 | 24 | 48 |
+| `705922d` | refactor: tidy outdoor POI service and tests | Vladimir Shterenkiker | 2026-04-02T21:01:41Z | 15 | 15 | 30 |
+| `ea4b2a0` | refactor: improve calendar modal and hooks | Vladimir Shterenkiker | 2026-04-02T21:01:53Z | 16 | 16 | 32 |
+| `d3dc30d` | refactor: make small component props readonly | Vladimir Shterenkiker | 2026-04-02T21:02:08Z | 12 | 11 | 23 |
+| `7637c9d` | refactor: simplify map and quick pick UI | Vladimir Shterenkiker | 2026-04-02T21:02:19Z | 137 | 132 | 269 |
+| `9fff5bd` | refactor: clean up next class modal | Vladimir Shterenkiker | 2026-04-02T21:02:29Z | 72 | 73 | 145 |
+| `0237152` | refactor: simplify indoor services | Vladimir Shterenkiker | 2026-04-02T21:02:41Z | 546 | 386 | 932 |
+| `77c7c05` | chore: tidy tests and e2e | Vladimir Shterenkiker | 2026-04-02T21:02:56Z | 11 | 10 | 21 |
+| `012b862` | fix: handle indoor navigation errors | Vladimir Shterenkiker | 2026-04-02T21:04:19Z | 3 | 5 | 8 |
+| `2fbc60e` | test: stabilize calendar validation and modal tests | Vladimir Shterenkiker | 2026-04-02T21:11:28Z | 32 | 7 | 39 |
+| `63b262b` | test: avoid loading .env in test profile | Vladimir Shterenkiker | 2026-04-02T21:13:41Z | 7 | 3 | 10 |
+| `6e5dd9e` | Fix system tests to use H2 datasource | Vladimir Shterenkiker | 2026-04-02T21:20:28Z | 27 | 0 | 27 |
+| `b6f7751` | Add local SonarQube scanner config | Vladimir Shterenkiker | 2026-04-02T21:29:17Z | 12 | 0 | 12 |
+| `880fd8a` | update | Vladimir Shterenkiker | 2026-04-02T21:39:01Z | 0 | 12 | 12 |
+| `4786711` | Fix SonarCloud findings in mobile app | Vladimir Shterenkiker | 2026-04-02T21:44:20Z | 95 | 63 | 158 |
+| `230e7e2` | Reduce geojson parser complexity | Vladimir Shterenkiker | 2026-04-02T21:46:58Z | 29 | 13 | 42 |
+| `228f4a8` | Avoid regex backtracking in MapScreen | Vladimir Shterenkiker | 2026-04-02T21:50:51Z | 11 | 2 | 13 |
+| `783d2bc` | Avoid regex backtracking in location parsing | Vladimir Shterenkiker | 2026-04-02T21:58:59Z | 51 | 6 | 57 |
+| `24d24d0` | Avoid regex backtracking in resolve rows | Vladimir Shterenkiker | 2026-04-02T22:05:15Z | 33 | 23 | 56 |
+| `3810539` | Replace regex code check in resolve rows | Vladimir Shterenkiker | 2026-04-02T22:05:38Z | 2 | 2 | 4 |
