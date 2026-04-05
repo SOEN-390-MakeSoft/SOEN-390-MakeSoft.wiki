@@ -90,8 +90,10 @@
 
 ### Sprint 6
 - [[Sprint 6 – Summary]]
-- [[Sprint 6 – Reports]]
 - [[Sprint 6 – Retrospective]]
+- [[Sprint 5 – Bug report]]
+- [[Sprint 5 – Refactoring report]]
+- [[Sprint 5 – Code Review Report]]
 - [[Sprint 6 – Unit Testing]]
 - [[Sprint 6 – Test Code Coverage]]
 - [[Sprint 6 – E2E Tests]]
