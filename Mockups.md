@@ -1,4 +1,4 @@
-https://www.figma.com/design/ZfUOrBCEXccy08jHc1ySlY/Concordia---Campus-Guide?node-id=0-1&t=xA06U6XoTwXCZTTi-1
+Link to Figma project: https://www.figma.com/design/ZfUOrBCEXccy08jHc1ySlY/Concordia---Campus-Guide?node-id=0-1&t=xA06U6XoTwXCZTTi-1
 
 # Sprint 2
 ## Before PO Meeting
