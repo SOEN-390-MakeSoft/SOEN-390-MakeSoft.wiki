@@ -39,6 +39,7 @@
 - [10. Appendix](#10-appendix)
   - [10.1 Behavioral Indicators](#101-behavioral-indicators)
   - [10.2 UI Before/After Based on Usability Testing Feedback](#102-ui-beforeafter-based-on-usability-testing-feedback)
+  - [10.3 Event Definitions](#103-event-definitions)
 
 ---
 
@@ -627,3 +628,31 @@ Addressed early-session confusion and helped introduce the app’s main features
 <p align="center">
   <img src="https://github.com/user-attachments/assets/17f3e085-63dd-468c-82a1-6df536fa7e57" alt="Onboarding guide for first-time users" width="900" />
 </p>
+
+### 10.3 Event Definitions
+| Event Name | Description |
+|---|---|
+| `get_started_clicked` | The user taps the **"Get Started"** button on the welcome screen to enter the map. |
+| `locate_me_clicked` | The user taps the location/GPS button to center the map on their current position. |
+| `campus_switched` | The user taps the campus toggle to switch between SGW and Loyola campuses. |
+| `building_selected` | The user taps on a building polygon on the map, opening the building info card. |
+| `building_directions_tapped` | The user taps the **"Directions"** button on the building info card. |
+| `navigation_opened` | The navigation panel opens with start/destination fields and transport options. |
+| `transport_mode_selected` | The user taps a transport mode icon: walking, driving, transit, or shuttle. |
+| `walking_variant_selected` | The user selects between **"outdoor"** and **"underground tunnel"** walking route options. |
+| `route_preview_opened` | The route preview screen opens, showing the route on the map with trip details. |
+| `indoor_map_activated` | The indoor map overlay appears when the user zooms into a building. |
+| `indoor_room_searched` | The user types a room number in the search bar and a matching indoor room is found. |
+| `indoor_room_selected` | The user taps on a specific room on the indoor map or from search results. |
+| `indoor_navigate_tapped` | The user taps the **"Navigate"** button on the indoor room info bubble. |
+| `accessible_route_toggled` | The user taps the accessibility icon to toggle step-free/accessible routing on or off. |
+| `indoor_poi_category_filtered` | The user taps a POI category filter, such as washrooms, elevators, or water fountains, on the indoor map. |
+| `indoor_poi_tapped` | The user taps on a specific indoor POI marker on the map. |
+| `outdoor_poi_searched` | The user types a POI category keyword, such as **"restaurants"**, in the search bar. |
+| `outdoor_poi_selected` | The user taps on a specific outdoor POI from the search results list. |
+| `outdoor_poi_directions_tapped` | The user taps the **"Directions"** button on the outdoor POI info card. |
+| `calendar_modal_opened` | The user opens the Google Calendar connection modal from the menu or next class panel. |
+| `calendar_connected` | The user submits their Google Calendar iCal URL and the calendar is successfully linked. |
+| `next_class_info_clicked` | The user taps on the next class card to view class details such as room, time, and building. |
+| `next_class_directions_tapped` | The user taps **"Directions"** on the next class card to generate a route to the classroom. |
+| `next_class_go_tapped` | The user taps **"Go"** to start navigation to their next class. |
