@@ -8,12 +8,12 @@ No user stories were pushed to the next sprint or removed from the backlog. All 
 
 | Story ID | Planned USP | Status |
 |----------|-------------|--------|
-| US-4.1   | 5           | DONE   |
-| US-4.2   | 5           | DONE   |
-| US-4.3   | 8           | DONE   |
-| US-4.4   | 8           | DONE   |
-| US-4.5   | 19          | DONE   |
-| US-4.6   | 26          | DONE   |
+| [#40 (US-4.1)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/40)   | 5           | DONE   |
+| [#41 (US-4.2)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/41)   | 5           | DONE   |
+| [#42 (US-4.3)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/42)   | 8           | DONE   |
+| [#43 (US-4.4)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/43)   | 8           | DONE   |
+| [#245 (US-4.5)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/245)  | 19          | DONE   |
+| [#45 (US-4.6)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/45)   | 26          | DONE   |
 | **Total**| **71**      | **71** |
 
 Project velocity for Sprint 5: 71 USPs completed out of 71 planned (100% completion rate). 
