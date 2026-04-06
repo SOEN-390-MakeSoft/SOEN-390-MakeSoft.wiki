@@ -1,4 +1,4 @@
-# Release 3 Usability Testing Report
+# Release 3 Usability Testing Report 
 
 ## Table of Contents
 
