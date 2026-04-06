@@ -76,6 +76,7 @@
 ## Release 3
 - [[Release 3 Overview]]
 - [[Code Quality - SonarQube]]
+- [[Usability Testing]]
 
 ### Sprint 5
 - [[Sprint 5 – Summary]]
