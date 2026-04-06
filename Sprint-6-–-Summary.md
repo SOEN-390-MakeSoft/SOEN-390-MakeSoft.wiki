@@ -6,16 +6,17 @@ Because this was our final sprint, the vast majority of our work was dedicated t
 
 No planned user stories were pushed to the next sprint. All planned work for ES-5, final usability testing, and all critical refactoring tasks were completed successfully, delivering a polished, fully functional Campus Guide application.
 
+
 | Story ID / Task | Planned USP | Status |
 |-----------------|-------------|--------|
-| US-5.1          | 5           | DONE   |
-| US-5.2          | 3           | DONE   |
-| UT-6.1 (#288)   | 11          | DONE   |
-| T-6.1.1 (#312)  | 5           | DONE   |
-| T-6.1.2 (#313)  | 3           | DONE   |
-| T-6.1.3 (#314)  | 3           | DONE   |
-| T-6.1.4 (#315)  | 3           | DONE   |
-| SonarQube (#333)| 8           | DONE   |
+| [#47 (US-5.1)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/47) | 5           | DONE   |
+| [#48 (US-5.2)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/48) | 3           | DONE   |
+| [#288 (UT-6.1)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/288) | 11          | DONE   |
+| [#312 (T-6.1.1)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/312) | 5           | DONE   |
+| [#313 (T-6.1.2)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/313) | 3           | DONE   |
+| [#314 (T-6.1.3)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/314) | 3           | DONE   |
+| [#315 (T-6.1.4)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/315) | 3           | DONE   |
+| [#333 (SonarQube)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/333)| 8           | DONE   |
 | **Total**       | **41**      | **41** |
 
 Project velocity for Sprint 6: 41 USPs completed out of 41 planned (100% completion rate for pointed user stories), alongside the successful completion of all final release tasks.### 
