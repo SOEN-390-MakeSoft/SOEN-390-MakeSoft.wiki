@@ -8,34 +8,38 @@ The project requirements span multiple domains, such as map visualization, routi
 - **Presentation Layer**  
   Handles map rendering and user interactions, such as campus toggling, building pop-ups, and point-of-interest selection.  
   *Examples:*  
-  - https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/app/(tabs)/Map.tsx  
-  - https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/components/BuildingInfoCard.tsx  
-  - https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/components/OutdoorPOIInfoCard.tsx  
+  - `mobile-app/app/(tabs)/Map.tsx`  
+  - `mobile-app/components/BuildingInfoCard.tsx`  
+  - `mobile-app/components/OutdoorPOIInfoCard.tsx`  
 
 - **API Layer**  
   Coordinates communication between the frontend and backend using controllers and Data Transfer Objects (DTOs) to send and receive responses.  
   *Examples:*  
-  - https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/tree/main/backend-api/src/main/java/com/makesoft/app/api/controller  
-  - https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/tree/main/backend-api/src/main/java/com/makesoft/app/api/dto  
+  - `backend-api/src/main/java/com/makesoft/app/api/controller/BuildingController.java`  
+  - `backend-api/src/main/java/com/makesoft/app/api/controller/ShuttleController.java`  
+  - `backend-api/src/main/java/com/makesoft/app/api/dto/`  
 
 - **Application Layer**  
   Encapsulates the core business logic of the system, including route generation, indoor navigation logic, accessibility-aware routing, and coordination between domain entities.  
   *Examples:*  
-  - https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/tree/main/backend-api/src/main/java/com/makesoft/app/application/service  
-  - https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/hooks/useNavigationBetweenBuildings.ts  
-  - https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/hooks/useIndoorNavigation.ts  
+  - `backend-api/src/main/java/com/makesoft/app/application/service/building/GetBuildingInfoService.java`  
+  - `backend-api/src/main/java/com/makesoft/app/application/service/shuttle/GetNextShuttleService.java`  
+  - `mobile-app/hooks/useNavigationBetweenBuildings.ts`  
+  - `mobile-app/hooks/useIndoorNavigation.ts`  
 
 - **Domain Layer**  
   Represents the core concepts of the system, such as buildings, rooms, floors, paths, schedules, and accessibility constraints. This layer is independent of external frameworks and technologies.  
   *Examples:*  
-  - https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/tree/main/backend-api/src/main/java/com/makesoft/app/domain/model  
+  - `backend-api/src/main/java/com/makesoft/app/domain/model/building/Building.java`  
+  - `backend-api/src/main/java/com/makesoft/app/domain/model/building/BuildingId.java`  
+  - `backend-api/src/main/java/com/makesoft/app/domain/model/building/BuildingFeatures.java`  
 
 - **Infrastructure Layer**  
   Handles data persistence and external integrations, including database access, Google Maps API, Google Calendar API, and other third-party services.  
   *Examples:*  
-  - https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/tree/main/backend-api/src/main/java/com/makesoft/app/infrastructure  
-  - https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/services/outdoorPOIService.ts  
-  - https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/services/googleCalendar.ts  
+  - `backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/adapter/BuildingRepositoryAdapter.java`  
+  - `mobile-app/services/googleCalendar.ts`  
+  - `mobile-app/services/outdoorPOIService.ts`  
 
 This separation prevents UI logic, routing algorithms, and external API concerns from becoming tightly coupled, which is critical given the breadth and complexity of the required features. In addition, it establishes a clear path between frontend and backend through well-defined layer transitions, which significantly simplifies debugging and reasoning about system behavior.
 
@@ -49,8 +53,8 @@ The layered architecture aligns well with the maintainability and testability re
 - **Testability**  
   Domain and service layers can be unit tested independently of the UI, database, and external APIs by mocking repository implementations.  
   *Examples:*  
-  - https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/__tests__/useNavigationBetweenBuildings.test.ts  
-  - https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/mobile-app/__tests__/outdoorPOIService.test.ts  
+  - `mobile-app/__tests__/useNavigationBetweenBuildings.test.ts`  
+  - `mobile-app/__tests__/outdoorPOIService.test.ts`  
 
 - **Maintainability**  
 Changes in one layer (e.g., modifying indoor routing logic or replacing a mapping API) have minimal impact on other layers. Since this is a learning project in which team members may not be fully familiar with certain frameworks, libraries, or their feasibility at the outset, the development process follows a learn-as-you-go approach. As a result, changes may occur during development, and the chosen architecture is designed to accommodate such mid-course adjustments with minimal disruption.
