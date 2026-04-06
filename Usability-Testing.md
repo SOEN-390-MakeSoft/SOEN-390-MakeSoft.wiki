@@ -223,7 +223,7 @@ Each participant was given a printed task guide with 10 scenario-based tasks to 
 |--------|-------------|
 | **Smartlook Event Logs** (`1.txt`–`13.txt`) | Timestamped logs of every click and custom analytics event for each user session. Custom events (prefixed with `Custom`) represent the task-specific events we instrumented; `Click` events capture raw taps; and `URL` events indicate screen or activity changes. [Smartlook Event Logs.zip](https://github.com/user-attachments/files/26490140/Smartlook.Event.Logs.zip) |
 | **Session Recordings** (`recordings.csv`) | Smartlook session recording videos used to track and review participant sessions during the usability test. |
-| **Post-Test Survey** (`form-responses.csv`) | Google Form responses collected immediately after each session, capturing participant demographics, color-blind mode usage, the most confusing tasks, difficulties faced, and suggested improvements. [form-responses.csv](https://github.com/user-attachments/files/26490228/form-responses.csv) |
+| **Post-Test Survey** (`form-responses.csv`) | Google Form responses collected immediately after each session, capturing participant demographics, color-blind mode usage, the most confusing tasks, difficulties faced, and suggested improvements. [Google Form](https://docs.google.com/forms/d/e/1FAIpQLSdQ7mZmuoHcGEvtWDvOE9lvzucgPyoB76vKzIJCIek3n2F8pg/viewform) · [form-responses.csv](https://github.com/user-attachments/files/26490228/form-responses.csv) |
 
 ### 2.3 How Metrics Are Calculated
 
