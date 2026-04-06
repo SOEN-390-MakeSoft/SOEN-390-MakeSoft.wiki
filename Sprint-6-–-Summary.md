@@ -16,8 +16,8 @@ No planned user stories were pushed to the next sprint. All planned work for ES-
 | [#313 (T-6.1.2)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/313) | 3           | DONE   |
 | [#314 (T-6.1.3)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/314) | 3           | DONE   |
 | [#315 (T-6.1.4)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/315) | 3           | DONE   |
-| [#333 (SonarQube)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/333)| 8           | DONE   |
-| **Total**       | **41**      | **41** |
+| [#333 (SonarQube)](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/333)| 11           | DONE   |
+| **Total**       | **44**      | **44** |
 
 Project velocity for Sprint 6: 41 USPs completed out of 41 planned (100% completion rate for pointed user stories), alongside the successful completion of all final release tasks.### 
 
