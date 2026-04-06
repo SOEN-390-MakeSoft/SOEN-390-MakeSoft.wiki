@@ -22,7 +22,16 @@ A task is considered **Done** when:
 * PR summary should be big enough to reflect all the tasks that were worked on
 
 ---
+## SonarQube
 
+- All team members must install and use the SonarQube plugin in their IDE before pushing code.
+- Before each push, developers should:
+  - Review SonarQube feedback
+  - Minimize code duplication where possible
+- SonarQube findings should be considered and addressed when feasible.
+- Due to time constraints, not all reported issues may be resolved before pushing, but efforts should be made to improve overall code quality.
+
+---
 # Unit Testing Standards
 
 ## Purpose
