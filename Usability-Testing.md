@@ -35,7 +35,7 @@
     - [7.2 What Users Struggled With](#72-what-users-struggled-with)
     - [7.3 Improvement Suggestions (Summary)](#73-improvement-suggestions-summary)
   - [8. Key Findings](#8-key-findings)
-  - [9. User Stories](#9-user-stories)
+  - [9. Enhancements and Improvements](#9-Enhancements and Improvements)
   - [10. Appendix: Behavioral Indicators](#10-appendix-behavioral-indicators)
 
 ---
@@ -551,29 +551,29 @@ The two longest sessions (U6: 17m 20s, U11: 21m 43s) came from users who self-re
 
 ---
 
-## 9. User Stories
+## 9. Enhancements and Improvements
 
-The following four user stories represent the most impactful improvements identified through this analysis.
+The following four tasks  represent the most impactful improvements identified through this analysis.
 
-### User Story 1: Add building labels or clearer building identification
+### Enhancement 1: [Add building labels or clearer building identification](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/312)
 
 **As a** user trying to navigate on campus, **I want** buildings to be clearly labeled or easier to identify on the map **so that** I can quickly find the correct destination without randomly tapping multiple buildings.
 
 Finding buildings was the most frequently reported challenge in both the survey and the session analysis. Six users explicitly mentioned struggling to locate the correct building, and tasks involving building selection (especially T2 and T3) frequently involved repeated campus switching, map exploration, and trial-and-error tapping. Adding visible building labels, abbreviations, or a clearer selection/highlight state would make the navigation entry flow much easier.
 
-### User Story 2: Replace exact-keyword outdoor POI search with visible filter options
+### Enhancement 2: [Replace exact-keyword outdoor POI search with visible filter options](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/313)
 
 **As a** user looking for nearby places, **I want** to choose POI categories from visible options instead of guessing the correct keyword **so that** I can find places like restaurants or cafes more easily.
 
 Outdoor POI (T9) had the lowest completion of any task: only 23% completed the full funnel and 38% of users never reached POI directions at all. The main problem is that the current search bar requires users to type exact category keywords (e.g., "restaurants"), but users naturally typed phrases like "restaurant nearby" and got no results. Many users did not even attempt the search and instead tried to find POIs by browsing the map. Replacing the keyword search with a toggle menu or checklist of supported categories (restaurants, cafes, pharmacies, etc.) would let users see what is available and select with a single tap.
 
-### User Story 3: Make it clear that zooming in reveals indoor details
+### Enhancement 3: [Make it clear that zooming in reveals indoor details](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/314)
 
 **As a** user exploring buildings, **I want** a visual indicator that I can zoom in to see room numbers and indoor details **so that** I do not miss this feature.
 
 Indoor room navigation (T6) had 92% practical completion, but several users struggled because they did not realize that room numbers and floor details only become visible when zooming into a building. U3 discovered this by accident and found rooms by browsing, while U10 noted they "only noticed labels on EV and Vanier Library." U11 spent over 12 minutes between first searching for a room and actually navigating to it. A tooltip, prompt, or subtle animation encouraging users to zoom in when they tap a building would help users discover the indoor map without confusion.
 
-### User Story 4: Add an onboarding guide to introduce app features
+### Enhancement 4: [Add an onboarding guide to introduce app features](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/issues/315)
 
 **As a** first-time user, **I want** a brief walkthrough of the app's main features when I open it **so that** I understand how to use each functionality before starting.
 
