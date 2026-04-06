@@ -4,7 +4,10 @@ This sprint focused on delivering ES-5: Points of Interest, alongside finalizing
 
 Because this was our final sprint, the vast majority of our work was dedicated to finding bugs, addressing technical debt, and extensive refactoring rather than large-scale feature development. We conducted a comprehensive sweep to address all SonarQube code quality issues and vulnerabilities. As the team engaged in final testing and polish, new tasks and bug reports were created gradually throughout the sprint. This meant the team was constantly triaging and resolving newly discovered edge cases, UI inconsistencies, and reactive state issues to ensure a stable, highly maintainable final product.
 
+As a result, this sprint did not follow a strictly traditional planning structure. Only the core deliverables listed below were formally planned and assigned story points, while a significant portion of the team's effort was dedicated to unplanned but necessary work such as bug fixing, edge-case handling, usability-driven UI improvements, and addressing SonarQube issues. These tasks emerged dynamically throughout the sprint as part of the final stabilization phase. Consequently, the burndown chart and planned USP totals reflect only the initially scoped work and do not fully capture the total volume of work completed.
+
 No planned user stories were pushed to the next sprint. All planned work for ES-5, final usability testing, and all critical refactoring tasks were completed successfully, delivering a polished, fully functional Campus Guide application.
+
 
 
 | Story ID / Task | Planned USP | Status |
