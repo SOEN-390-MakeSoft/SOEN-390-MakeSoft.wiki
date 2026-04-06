@@ -590,3 +590,20 @@ Several users showed signs of confusion in the first minutes of their session. U
 | 10 | 5:20 | During campus/building exploration, frustrated finding the correct building |
 | 12 | 6:44 | In the calendar/next class area, frustrated finding the next class button |
 | 13 | 7:11 | In the calendar/next class area, similar frustration with next class flow |
+
+
+### UI Before/After Based on Usability Testing Feedback
+
+The following UI improvements were implemented after Release 3 usability testing:
+
+1. **Building labels added on the map**  
+   Addressed repeated difficulty identifying buildings during campus exploration and navigation tasks.
+
+2. **Outdoor POI keyword search replaced with visible category filters**  
+   Addressed confusion caused by exact-keyword matching in outdoor POI search.
+
+3. **Zoom-in hint added for indoor room discovery**  
+   Addressed the fact that several users did not realize indoor details appear only after zooming in.
+
+4. **Onboarding guide added for first-time users**  
+   Addressed early-session confusion and helped introduce the app’s main features more clearly.
