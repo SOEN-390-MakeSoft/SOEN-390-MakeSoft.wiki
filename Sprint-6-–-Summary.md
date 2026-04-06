@@ -31,4 +31,4 @@ The Sprint 6 burndown chart demonstrates a highly successful and efficient sprin
 - **Steady Completion & Early Finish (March 28 - April 5):** The team maintained excellent momentum for the remainder of the sprint, staying consistently ahead of the ideal trendline. A final major wave of completions occurred on April 1st, bringing the backlog down to a single issue. By April 3rd, the team hit 0 outstanding issues, finishing the sprint's goals two full days before the target end date of April 5th. 
 
 Overall, the chart reflects strong velocity, excellent task management, and successful integration and testing phases that allowed the team to deliver the final product ahead of schedule.
-<img width="2555" height="1331" alt="image" src="https://github.com/user-attachments/assets/eedf76f2-8b24-493c-ac4c-bf40869ec137" />
+<img alt="image" src="https://github.com/user-attachments/assets/eedf76f2-8b24-493c-ac4c-bf40869ec137" />
