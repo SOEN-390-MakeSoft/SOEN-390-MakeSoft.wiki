@@ -598,12 +598,19 @@ The following UI improvements were implemented after Release 3 usability testing
 
 1. **Building labels added on the map**  
    Addressed repeated difficulty identifying buildings during campus exploration and navigation tasks.
+<img width="1847" height="1032" alt="image" src="https://github.com/user-attachments/assets/875b254f-441e-46ac-9eb1-e06636c77e3c" />
+
 
 2. **Outdoor POI keyword search replaced with visible category filters**  
    Addressed confusion caused by exact-keyword matching in outdoor POI search.
+<img width="1853" height="906" alt="image" src="https://github.com/user-attachments/assets/1875cd0e-667e-4584-8136-7f18196939fb" />
+
 
 3. **Zoom-in hint added for indoor room discovery**  
    Addressed the fact that several users did not realize indoor details appear only after zooming in.
+<img width="1842" height="901" alt="image" src="https://github.com/user-attachments/assets/64563372-c92a-45b5-a88b-eb537407963b" />
+
 
 4. **Onboarding guide added for first-time users**  
    Addressed early-session confusion and helped introduce the app’s main features more clearly.
+<img width="1856" height="894" alt="image" src="https://github.com/user-attachments/assets/17f3e085-63dd-468c-82a1-6df536fa7e57" />
