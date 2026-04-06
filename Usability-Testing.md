@@ -281,7 +281,7 @@ Smartlook records raw event logs - it does not provide pre-computed task complet
 | 12 | Student | No | Task 3 - Get walking directions between two buildings | It was difficult to locate buildings without searching because the map did not show labels on all buildings. | Make buildings more visible on the map for users unfamiliar with the campuses. |
 | 13 | Student | Yes | Task 10 - Connect calendar and go to your next class | The next class feature was not obvious. After opening the class list, it was unclear which button to press to continue. | Make the next class flow more obvious and intuitive. |
 
-**Demographics:** 11 Students (85%), 1 Staff (8%), 1 Visitor (8%), 1 Teacher (8% - note: Teacher is UID 12 per form self-identification). 3 participants (23%) enabled color-blind mode.
+**Demographics:** 11 Students (85%), 1 Staff (8%), 1 Visitor (8%),. 3 participants (23%) enabled color-blind mode.
 
 ---
 
