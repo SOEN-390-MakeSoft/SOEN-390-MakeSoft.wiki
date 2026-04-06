@@ -97,7 +97,7 @@
 - [[Sprint 6 – Unit Testing]]
 - [[Sprint 6 – Test Code Coverage]]
 - [[Sprint 6 – E2E Tests]]
-- [[Usability Testing]]
+
 
 ---
 
