@@ -32,16 +32,16 @@ Despite being framework-aligned, repositories still provide value in our design 
 
 ### 1.3. Which files serve which role in the pattern
 
-Our backend stores and serves campus data (buildings, accessibility info, etc.) via an API. This data could be accessed across multiple endpoints and services, so we needed a consistent and maintainable way to retrieve it. The repository abstraction is used by Below are links to files that use or benefit from the repository pattern:
+Our backend stores and serves campus data (buildings, accessibility info, etc.) via an API. This data could be accessed across multiple endpoints and services, so we needed a consistent and maintainable way to retrieve it. Below are links to files that use or benefit from the repository pattern:
 
 Definition of the repository pattern (`BuildingRepository.java`):
-- [src/main/java/com/makesoft/app/application/port/BuildingRepository.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/application/port/BuildingRepository.java): Repository interface for Building model
+- [backend-api/src/main/java/com/makesoft/app/application/port/BuildingRepository.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/application/port/BuildingRepository.java): Repository interface for Building model
 
 Reception of the BuildingRepository interface through constructor injection (`GetBuildingInfoService.java`):
 - [backend-api/src/main/java/com/makesoft/app/application/service/building/GetBuildingInfoService.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/application/service/building/GetBuildingInfoService.java): the service class that actually uses the repository. This service class can now use the repository without knowing anything about JpaRepository, database tables, JPA entities or SQL.
 
 Easy mocking of the repository in unit testing (`GetBuildingInfoServiceTest.java`):
-- [src/test/java/com/makesoft/app/application/service/building/GetBuildingInfoServiceTest.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/test/java/com/makesoft/app/application/service/building/GetBuildingInfoServiceTest.java): Example of the repository pattern allowing for easy mocking during unit testing instead of depending on a real database.
+- [backend-api/src/test/java/com/makesoft/app/application/service/building/GetBuildingInfoServiceTest.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/test/java/com/makesoft/app/application/service/building/GetBuildingInfoServiceTest.java): Example of the repository pattern allowing for easy mocking during unit testing instead of depending on a real database.
 
 ### 1.4. Extension mechanisms we will use as the software evolves
 
@@ -83,13 +83,13 @@ Even though Spring encourages repository abstractions, the adapter adds an addit
 
 ### 2.3 Which files serve which role in the pattern
 Target interface (`BuildingRepository`):
-- [src/main/java/com/makesoft/app/application/port/BuildingRepository.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/application/port/BuildingRepository.java): Defines the interface expected by the application layer
+- [backend-api/src/main/java/com/makesoft/app/application/port/BuildingRepository.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/application/port/BuildingRepository.java): Defines the interface expected by the application layer
 
 Adapter (`BuildingRepositoryAdapter`):
-- [src/main/java/com/makesoft/app/infrastructure/persistence/adapter/BuildingRepositoryAdapter.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/adapter/BuildingRepositoryAdapter.java): Implements `BuildingRepository` and translates calls and delegates to persistence layer
+- [backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/adapter/BuildingRepositoryAdapter.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/adapter/BuildingRepositoryAdapter.java): Implements `BuildingRepository` and translates calls and delegates to persistence layer
 
 Adaptee (`BuildingJpaRepository`):
-- [src/main/java/com/makesoft/app/infrastructure/persistence/springdata/BuildingJpaRepository.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/springdata/BuildingJpaRepository.java): Handles actual database access
+- [backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/springdata/BuildingJpaRepository.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/springdata/BuildingJpaRepository.java): Handles actual database access
 
 In our codebase, a class like `BuildingRepositoryAdapter` implements `BuildingRepository` and delegates to Spring Data / persistence components while handling any necessary mapping. By combining the Repository and Adapter patterns, the system ensures that high-level application logic depends on abstractions instead of concrete persistence details, thus enforcing the Dependency Inversion Principle.
 
@@ -150,20 +150,20 @@ This is particularly important in this project because the persistence and domai
 
 #### Classes that require mapping
 * Persistence Model (`BuildingEntity`):
-   * [src/main/java/com/makesoft/app/infrastructure/persistence/entity/BuildingEntity.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/entity/BuildingEntity.java): represents database structure
+   * [backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/entity/BuildingEntity.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/entity/BuildingEntity.java): represents database structure
 
 * Domain Model (`Building`):
-   * [src/main/java/com/makesoft/app/domain/model/building/Building.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/domain/model/building/Building.java): used by application services and independent of persistence concerns
+   * [backend-api/src/main/java/com/makesoft/app/domain/model/building/Building.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/domain/model/building/Building.java): used by application services and independent of persistence concerns
 
 * Response DTO Object ('BuildingResponseDTO`):
-   * [src/main/java/com/makesoft/app/api/dto/BuildingResponseDTO.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/api/dto/BuildingResponseDTO.java): Data-Transfer-Object that acts as the response to an API call.
+   * [backend-api/src/main/java/com/makesoft/app/api/dto/BuildingResponseDTO.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/api/dto/BuildingResponseDTO.java): Data-Transfer-Object that acts as the response to an API call.
 
 #### Core Data Mappers:
-* [src/main/java/com/makesoft/app/infrastructure/persistence/mapper/BuildingMapper.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/mapper/BuildingMapper.java): converts `BuildingEntity` → `Building`
-* [src/main/java/com/makesoft/app/api/mapper/BuildingResponseMapper.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/api/mapper/BuildingResponseMapper.java): converts `Building` → `BuildingResponseDTO`
+* [backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/mapper/BuildingMapper.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/mapper/BuildingMapper.java): converts `BuildingEntity` → `Building`
+* [backend-api/src/main/java/com/makesoft/app/api/mapper/BuildingResponseMapper.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/api/mapper/BuildingResponseMapper.java): converts `Building` → `BuildingResponseDTO`
 
 #### Usage of mappers:
-* [src/main/java/com/makesoft/app/infrastructure/persistence/adapter/BuildingRepositoryAdapter.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/adapter/BuildingRepositoryAdapter.java): retrieves persistence entities and invokes `BuildingMapper` before returning domain objects to the caller
+* [backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/adapter/BuildingRepositoryAdapter.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/infrastructure/persistence/adapter/BuildingRepositoryAdapter.java): retrieves persistence entities and invokes `BuildingMapper` before returning domain objects to the caller
 * [backend-api/src/main/java/com/makesoft/app/api/controller/BuildingController.java](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/blob/main/backend-api/src/main/java/com/makesoft/app/api/controller/BuildingController.java): invokes `BuildingResponseMapper` to convert `Building` to `BuildingResponseDTO` before sending API response
 
 
