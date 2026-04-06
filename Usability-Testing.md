@@ -36,7 +36,9 @@
   - [7.3 Improvement Suggestions (Summary)](#73-improvement-suggestions-summary)
 - [8. Key Findings](#8-key-findings)
 - [9. Enhancements and Improvements](#9-enhancements-and-improvements)
-- [10. Appendix: Behavioral Indicators](#10-appendix-behavioral-indicators)
+- [10. Appendix](#10-appendix)
+  - [10.1 Behavioral Indicators](#101-behavioral-indicators)
+  - [10.2 UI Before/After Based on Usability Testing Feedback](#102-ui-beforeafter-based-on-usability-testing-feedback)
 
 ---
 
@@ -581,36 +583,47 @@ Several users showed signs of confusion in the first minutes of their session. U
 
 ---
 
-## 10. Appendix: Behavioral Indicators
+## 10. Appendix
 
-### Rage Clicks Detected
+### 10.1 Behavioral Indicators
+
+#### Rage Clicks Detected
 
 | UID | Timestamp | Context |
 |-----|-----------|---------|
-| 10 | 5:20 | During campus/building exploration, frustrated finding the correct building |
-| 12 | 6:44 | In the calendar/next class area, frustrated finding the next class button |
-| 13 | 7:11 | In the calendar/next class area, similar frustration with next class flow |
+| 10 | 5:20 | During campus/building exploration, frustrated while trying to find the correct building |
+| 12 | 6:44 | In the calendar/next class area, frustrated while trying to find the Next Class button |
+| 13 | 7:11 | In the calendar/next class area, showed similar frustration with the Next Class flow |
 
 
-### UI Before/After Based on Usability Testing Feedback
+### 10.2 UI Before/After Based on Usability Testing Feedback
 
 The following UI improvements were implemented after Release 3 usability testing:
 
-1. **Building labels added on the map**  
-   Addressed repeated difficulty identifying buildings during campus exploration and navigation tasks.
-<img width="1847" height="1032" alt="image" src="https://github.com/user-attachments/assets/875b254f-441e-46ac-9eb1-e06636c77e3c" />
+#### 1. Building labels added on the map
+Addressed repeated difficulty identifying buildings during campus exploration and navigation tasks.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/875b254f-441e-46ac-9eb1-e06636c77e3c" alt="Building labels added on the map" width="900" />
+</p>
 
-2. **Outdoor POI keyword search replaced with visible category filters**  
-   Addressed confusion caused by exact-keyword matching in outdoor POI search.
-<img width="1853" height="906" alt="image" src="https://github.com/user-attachments/assets/1875cd0e-667e-4584-8136-7f18196939fb" />
+#### 2. Outdoor POI keyword search replaced with visible category filters
+Addressed confusion caused by exact-keyword matching in outdoor POI search.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/1875cd0e-667e-4584-8136-7f18196939fb" alt="Outdoor POI category filters" width="900" />
+</p>
 
-3. **Zoom-in hint added for indoor room discovery**  
-   Addressed the fact that several users did not realize indoor details appear only after zooming in.
-<img width="1842" height="901" alt="image" src="https://github.com/user-attachments/assets/64563372-c92a-45b5-a88b-eb537407963b" />
+#### 3. Zoom-in hint added for indoor room discovery
+Addressed the fact that several users did not realize indoor details appear only after zooming in.
 
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/64563372-c92a-45b5-a88b-eb537407963b" alt="Zoom-in hint for indoor room discovery" width="900" />
+</p>
 
-4. **Onboarding guide added for first-time users**  
-   Addressed early-session confusion and helped introduce the app’s main features more clearly.
-<img width="1856" height="894" alt="image" src="https://github.com/user-attachments/assets/17f3e085-63dd-468c-82a1-6df536fa7e57" />
+#### 4. Onboarding guide added for first-time users
+Addressed early-session confusion and helped introduce the app’s main features more clearly.
+
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/17f3e085-63dd-468c-82a1-6df536fa7e57" alt="Onboarding guide for first-time users" width="900" />
+</p>
