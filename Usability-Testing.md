@@ -29,14 +29,14 @@
     - [5.2 Funnel Drop-off Analysis](#52-funnel-drop-off-analysis)
     - [5.3 Session Duration Analysis](#53-session-duration-analysis)
     - [5.4 Per-User Performance Summary](#54-per-user-performance-summary)
-  - [6. User Behavior Analysis](#6-user-behavior-analysis)
-  - [7. Qualitative Feedback Analysis](#7-qualitative-feedback-analysis)
-    - [7.1 Most Confusing Tasks (Self-Reported)](#71-most-confusing-tasks-self-reported)
-    - [7.2 What Users Struggled With](#72-what-users-struggled-with)
-    - [7.3 Improvement Suggestions (Summary)](#73-improvement-suggestions-summary)
-  - [8. Key Findings](#8-key-findings)
-  - [9. Enhancements and Improvements](#9-Enhancements and Improvements)
-  - [10. Appendix: Behavioral Indicators](#10-appendix-behavioral-indicators)
+- [6. User Behavior Analysis](#6-user-behavior-analysis)
+- [7. Qualitative Feedback Analysis](#7-qualitative-feedback-analysis)
+  - [7.1 Most Confusing Tasks (Self-Reported)](#71-most-confusing-tasks-self-reported)
+  - [7.2 What Users Struggled With](#72-what-users-struggled-with)
+  - [7.3 Improvement Suggestions (Summary)](#73-improvement-suggestions-summary)
+- [8. Key Findings](#8-key-findings)
+- [9. Enhancements and Improvements](#9-enhancements-and-improvements)
+- [10. Appendix: Behavioral Indicators](#10-appendix-behavioral-indicators)
 
 ---
 
