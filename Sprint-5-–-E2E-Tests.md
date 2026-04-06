@@ -8,6 +8,7 @@ Run:
 ---
 
 E2E Test — US‑4.1 Locate rooms on an indoor map
+
 Test file: mobile-app\e2e\indoor-room.e2e.js
 
 Steps / Checks:
