@@ -59,13 +59,11 @@ Below are the **top 5 pull requests** in `SOEN-390-MakeSoft/SOEN-390-MakeSoft` f
 
 
 ---
-## ⚠️ Note to the Grading Team Regarding US-4.4 PRs
-**Related PRs:** [#260](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/260), [#264](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/264), and [#265](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/265)
+## Important Note: Workflow Disruption on US-4.4
+**Related PRs:** [#260](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/260), [#264](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/264), [#265](https://github.com/SOEN-390-MakeSoft/SOEN-390-MakeSoft/pull/265)
 
-Please **do not grade or deduct points** based on the PR history for US-4.4 ("Show indoor points of interest with filter"). 
+During the review process for **"Show indoor points of interest with filter (US-4.4)"**, a workflow disruption occurred. PR #260 was still actively under review when it was accidentally merged into the target branch. 
 
-During the review process, PR #260 was accidentally merged before the review was complete. To correct this, we immediately reverted the merge commit. However, because of how Git handles reverted history, when we tried to open new Pull Requests with the necessary fixes (PR #264 and PR #265), GitHub repeatedly bugged out and claimed there were "no new modifications" to show in the diffs.
+To correct this, the team immediately reverted the merge. However, due to how Git handles reverted commits in history, subsequent attempts to open a fresh Pull Request for the feature (PR #264 and PR #265) failed, with GitHub incorrectly reporting that there were "no new modifications."
 
-After multiple failed attempts to force a clean PR workflow through GitHub, our team adapted by conducting a manual, synchronous code review. We discussed the required fixes, corrected the code locally, and pushed directly to the `feature/ES-4` branch to ensure the feature was integrated properly and met our quality standards. 
-
-We kindly ask that you evaluate our code review practices based on the 5 detailed Pull Requests documented above, as these accurately represent our team's standard review workflow.
+After multiple failed attempts to force the PR workflow through GitHub, the team adapted by conducting the code review manually. Once the necessary fixes and code quality adjustments were agreed upon, the finalized code was pushed directly to the `feature/ES-4` branch. This ensured the feature met our quality standards and was successfully integrated despite the tooling issue.
