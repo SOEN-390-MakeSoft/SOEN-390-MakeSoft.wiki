@@ -20,5 +20,7 @@ Project velocity for Sprint 5: 71 USPs completed out of 71 planned (100% complet
 
 The burndown chart clearly reflects the sprint's progression and the team's reality during this iteration. As seen in the chart, the first week (March 9 to March 14) shows a flat plateau with almost no closed issues. This initial delay was due to a combination of midterms and our release meetings with the TA and professor. Following a tough meeting with the professor, the team took necessary time to reflect and discuss how to improve our processes moving forward (with specific action items detailed in our retrospective). Additionally, the heavy technical nature of the indoor navigation tasks required a slight learning curve. However, once the team aligned and overcame these initial hurdles, we established steady progress starting March 14. This momentum continued to build, culminating in a steep, successful burndown that closed out all remaining tasks by the end of the sprint on March 22.
 
-<img alt="image" src="https://github.com/user-attachments/assets/9b4ff9a4-750b-40a6-a7e3-ff6b948c676e" />
+<p align="center">
+  <img src="https://github.com/user-attachments/assets/9b4ff9a4-750b-40a6-a7e3-ff6b948c676e" alt="image" width="900" />
+</p>
 
